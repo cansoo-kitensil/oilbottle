@@ -85,8 +85,8 @@ COLORS = [("블랙", "#1f1f1f"), ("그레이", "#9b9b9b"), ("크림 화이트", 
           ("로즈 핑크", "#ecaaa6"), ("코랄", "#e8655e"), ("샌드", "#e6b98d"), ("우드", "#7a4a33"), ("버건디", "#8e2027"),
           ("옐로우", "#f2c230"), ("딥그린", "#24533f"), ("네이비", "#1f2a4d")]
 
-SRC_DETAIL = "키텐실 공식몰 컬러 에디션 오일병(122번) 상품 상세와 제품 사양"
-SRC_SPRAY = "키텐실 공식몰 버티컬 오일스프레이(166번) 상품 상세"
+SRC_DETAIL = "키텐실 공식몰 컬러 에디션 오일병 상품 상세와 제품 사양"
+SRC_SPRAY = "키텐실 공식몰 버티컬 오일스프레이 상품 상세"
 SRC_DECK = "키텐실(주식회사 캔수) 자체 집계 자료(2026년)"
 SRC_AS = "키텐실 구매고객 혜택 안내(평생 무상 교환)"
 SRC_QA = "키텐실 상품 상세 공식 Q&A"
@@ -364,8 +364,8 @@ P133 = "https://kitensil.co.kr/product/detail.html?product_no=133"
 P140 = "https://kitensil.co.kr/product/detail.html?product_no=140"
 P99 = "https://kitensil.co.kr/product/detail.html?product_no=99"
 NAVER_GRINDER = "https://brand.naver.com/kitensil/products/12106526174"
-SRC_G = "키텐실 공식몰 충전식 전동 후추 그라인더(133번) 상품 상세"
-SRC_G99 = "키텐실 공식몰 통후추 소금 깨 그라인더(99번) 상품 정보"
+SRC_G = "키텐실 공식몰 충전식 전동 후추 그라인더 상품 상세"
+SRC_G99 = "키텐실 공식몰 통후추 소금 깨 그라인더 상품 정보"
 SRC_GTV = "키텐실TV 공식 영상 설명"
 
 VIDEOS.update({

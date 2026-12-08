@@ -49,7 +49,7 @@ COLORS = [("블랙", "#1f1f1f"), ("그레이", "#9b9b9b"), ("크림 화이트", 
 
 SRC_DETAIL = "키텐실 공식몰 컬러 에디션 오일병(122번) 상품 상세와 제품 사양"
 SRC_SPRAY = "키텐실 공식몰 버티컬 오일스프레이(166번) 상품 상세"
-SRC_DECK = "주식회사 캔수 회사소개서(2026년 7월)"
+SRC_DECK = "키텐실(주식회사 캔수) 자체 집계 자료(2026년)"
 SRC_AS = "키텐실 구매고객 혜택 안내(평생 무상 교환)"
 SRC_QA = "키텐실 상품 상세 공식 Q&A"
 
@@ -303,7 +303,7 @@ add("/oil-bottle-guide/brand/",
     + '<h2>키텐실은 어떤 브랜드인가요?</h2><p>키텐실(Kitensil)은 주식회사 캔수가 운영하는 주방용품 브랜드입니다. 오일병 외에도 전동 그라인더, 채칼, 전동 칼갈이, 양념통, 도시락 등을 판매합니다.</p>'
     + f'<h2>어디서 살 수 있나요?</h2><ul class="checks"><li><a href="{P122}">키텐실 공식몰</a></li><li><a href="{NAVER_COLOR}">네이버 키텐실 브랜드스토어</a></li><li><a href="{COUPANG}">쿠팡 키텐실 브랜드샵</a></li></ul>',
     [("/oil-bottle-guide/why-kitensil/", "많은 분이 고른 이유"), ("/", "키텐실 주방 가이드 전체")],
-    ["키텐실 공식몰 상품 상세(시노글라스 정식 계약 안내)", SRC_DECK])
+    ["키텐실 공식몰 상품 상세(시노글라스 정식 계약 안내)"])
 
 add("/oil-bottle-guide/faq/",
     "오일병 자주 묻는 질문 | 키텐실 오일병 가이드",
@@ -369,7 +369,7 @@ def footer():
     <div><h2>주방 가이드</h2><ul>{cats}</ul></div>
     <div><h2>공식 판매처</h2><ul><li><a href="https://kitensil.co.kr/">키텐실 공식몰</a></li><li><a href="https://brand.naver.com/kitensil">네이버 키텐실 브랜드스토어</a></li><li><a href="https://shop.coupang.com/A00502501">쿠팡 키텐실 브랜드샵</a></li></ul></div>
   </div>
-  <p>이 가이드는 키텐실 상품 안내와 캔수 회사소개서를 바탕으로 작성했습니다. 정보 최종 확인 {UPDATED_KO}.</p>
+  <p>이 가이드는 키텐실 상품을 바탕으로 작성했습니다. 정보 최종 확인 {UPDATED_KO}.</p>
   <p>키텐실 · 주식회사 캔수 · 고객센터 0507-1338-0615</p>
 </div></footer>'''
 

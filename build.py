@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-08"
 UPDATED_KO = "2026년 12월 8일"
-ASSET_V = "20261208-3"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261208-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -22,6 +22,34 @@ SHOPS = [("키텐실 스마트스토어", "https://brand.naver.com/kitensil"),
          ("쿠팡 키텐실 브랜드샵", "https://shop.coupang.com/A00502501"),
          ("키텐실 공식몰", "https://kitensil.co.kr/")]
 SOCIAL = [("유튜브", "https://www.youtube.com/@kitensil"), ("인스타그램", "https://www.instagram.com/kitensil/")]
+
+VIDEOS = {
+    "1hHanQlT7lE": ("섬세한 취향과 감성을 담은 키친 브랜드 - 키텐실", "18가지 컬러와 다양한 병 모양, 용량을 고르는 키텐실 오일병 브랜드 영상", "2026-10-07T01:56:23-07:00", 67),
+    "6EEQFlmlDFQ": ("18가지 컬러로 골라보는 키텐실 시노글라스 오일병", "뚜껑 색 18가지를 조합하는 키텐실 시노글라스 오일병 쇼츠", "2025-03-30T21:53:14-07:00", 11),
+    "4zlImlukL5w": ("[키텐실] 수직 하향분사 오일 스프레이 | 제품 사용 가이드", "노즐이 아래에 있는 하향분사 구조와 360° 원형분사 사용법", "2026-09-13T17:27:34-07:00", 46),
+    "Ty18zoH-VZU": ("키텐실 by 시노글라스", "키텐실 by 시노글라스 오일병 소개 영상", "2024-03-11T20:05:37-07:00", 15),
+}
+
+
+def video(vid):
+    name, desc, _, sec = VIDEOS[vid]
+    return (f'<figure class="video"><a href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-yt="{vid}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{e(name)} 영상" loading="lazy" width="480" height="360">'
+            f'<span class="play" aria-hidden="true">▶</span></a><figcaption>{e(name)} · {sec // 60}:{sec % 60:02d} · 키텐실TV</figcaption></figure>')
+
+
+VIDEO_JS = """<script>{document.querySelectorAll('.video a[data-yt]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0';f.title=a.querySelector('img').alt;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;a.replaceWith(f);}));}</script>"""
+
+
+def video_ld(ids):
+    out = []
+    for vid in ids:
+        name, desc, up, sec = VIDEOS[vid]
+        out.append({"@type": "VideoObject", "name": name, "description": desc, "uploadDate": up, "duration": f"PT{sec // 60}M{sec % 60}S",
+                    "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "contentUrl": f"https://www.youtube.com/watch?v={vid}",
+                    "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "publisher": {"@id": "https://kitensil.co.kr/#org"}})
+    return out
+
 
 # 검색 등록 후 받은 확인 코드를 여기에 넣으면 모든 페이지 <head>에 들어갑니다.
 VERIFY = {"google-site-verification": "", "naver-site-verification": ""}
@@ -134,6 +162,11 @@ HUB_BODY = f'''
 </div></section>
 
 <section class="block"><div class="wrap-wide">
+  <h2>영상으로 보기</h2>
+  <div class="videos">{video("1hHanQlT7lE")}{video("6EEQFlmlDFQ")}</div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
   <h2>주제별로 알아보기</h2>
   <ul class="topics">
     <li><a href="/oil-bottle-guide/capacity/"><b>용량 고르기</b><span>100ml와 300ml 중 무엇을 살까? 사용량 계산기 포함</span><em>자세히 보기 →</em></a></li>
@@ -167,10 +200,10 @@ HUB_BODY = f'''
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
   <ul class="cards">
-    <li><a href="{P122}"><strong>키텐실 by 시노글라스 컬러 에디션 오일병</strong><span>병 7종 · S·M·G캡 · 뚜껑 18색 라인업 · 키텐실 공식몰</span></a></li>
-    <li><a href="{P166}"><strong>키텐실 버티컬 오일스프레이 100ml</strong><span>팬 위로 바로 뿌리는 수직분사 · 키텐실 공식몰</span></a></li>
-    <li><a href="{NAVER_COLOR}"><strong>네이버 키텐실 브랜드스토어</strong><span>컬러 오일병 · 병·노즐·색 선택</span></a></li>
-    <li><a href="{COUPANG}"><strong>쿠팡 키텐실 브랜드샵</strong><span>오일병·세트·오일스프레이</span></a></li>
+    <li><a href="{P122}" target="_blank" rel="noopener"><strong>키텐실 by 시노글라스 컬러 에디션 오일병</strong><span>병 7종 · S·M·G캡 · 뚜껑 18색 라인업 · 키텐실 공식몰</span></a></li>
+    <li><a href="{P166}" target="_blank" rel="noopener"><strong>키텐실 버티컬 오일스프레이 100ml</strong><span>팬 위로 바로 뿌리는 수직분사 · 키텐실 공식몰</span></a></li>
+    <li><a href="{NAVER_COLOR}" target="_blank" rel="noopener"><strong>네이버 키텐실 브랜드스토어</strong><span>컬러 오일병 · 병·노즐·색 선택</span></a></li>
+    <li><a href="{COUPANG}" target="_blank" rel="noopener"><strong>쿠팡 키텐실 브랜드샵</strong><span>오일병·세트·오일스프레이</span></a></li>
   </ul>
 </div></section>
 '''
@@ -244,7 +277,7 @@ add("/oil-bottle-guide/colors/",
         ["I 보틀", "100 · 170 · 300ml", "일자형 바디라 좁은 공간에 나란히 두기 좋음"],
         ["A 보틀", "160 · 320 · 500ml", "몸체의 곡선 홈으로 손에 잡기 편함"],
         ["O 보틀", "300ml", "라운드 바디, 미끄럼 방지 바닥면"]], row_head=True)
-    + '<h2>뚜껑 색 18가지 (S캡·M캡)</h2>' + colors_list()
+    + '<h2>뚜껑 색 18가지 (S캡·M캡)</h2>' + colors_list() + '<h2>영상으로 보기</h2>' + video("6EEQFlmlDFQ")
     + '<h2>색 조합 예시</h2><ul class="checks"><li>차분한 톤: 버건디·우드·딥그린·네이비·블랙</li><li>파스텔 톤: 세이지·버터 옐로우·로즈 핑크</li><li>공동구매 인기 5색: 크림 화이트·버터 옐로우·라벤더·로즈 핑크·코랄</li><li>내용물 구분: 기름마다 뚜껑 색을 다르게 정하면 한눈에 구분돼요</li></ul>'
     + '<p class="note">컬러칩은 화면 표시용이라 실제 색과 다를 수 있습니다. 구매처마다 판매 중인 색과 조합이 다를 수 있으니 상품 옵션에서 확인해 주세요. G캡은 화이트·블랙·옐로우 3색입니다.</p>',
     [("/oil-bottle-guide/nozzle/", "노즐 3종 비교"), ("/oil-bottle-guide/capacity/", "병 용량 고르기"), ("/oil-bottle-guide/", "색까지 골라 추천받기")],
@@ -270,7 +303,7 @@ add("/oil-bottle-guide/pour-or-spray/",
         ["잘 맞는 요리", "무침, 드레싱, 볶음, 튀김", "팬 코팅, 구이, 계란 프라이"],
         ["양 조절", "노즐로 붓는 양 조절", "얇고 넓게 분사"],
         ["키텐실 제품", "컬러 에디션, 5개 세트", "버티컬 오일스프레이 100ml"]], row_head=True)
-    + f'<h2>키텐실 버티컬 오일스프레이 100ml</h2><p>팬 위에서 아래로 바로 뿌리는 수직분사 방식입니다. 용량은 100ml이고, 색상은 스노우화이트와 샌드베이지 두 가지입니다. <a href="{P166}">공식몰에서 보기</a></p>',
+    + f'<h2>키텐실 버티컬 오일스프레이 100ml</h2><p>팬 위에서 아래로 바로 뿌리는 수직분사 방식입니다. 용량은 100ml이고, 색상은 스노우화이트와 샌드베이지 두 가지입니다. 노즐이 아래쪽에 있는 하향분사 구조라 세워둔 그대로 쓸 수 있고, 360° 원형으로 분사됩니다. <a href="{P166}" target="_blank" rel="noopener">공식몰에서 보기</a></p>' + video("4zlImlukL5w"),
     [("/oil-bottle-guide/nozzle/", "따르는 오일병의 노즐 고르기"), ("/oil-bottle-guide/", "사용 방식으로 추천받기")],
     [SRC_SPRAY])
 
@@ -304,9 +337,9 @@ add("/oil-bottle-guide/brand/",
     "키텐실 오일병과 시노글라스 오일병 | 키텐실 by 시노글라스",
     "키텐실 오일병과 시노글라스 오일병은 같은 ‘키텐실 by 시노글라스’ 제품입니다. 브랜드 관계와 판매처 안내.",
     "키텐실 오일병과 시노글라스 오일병", "키텐실 by 시노글라스 오일병은 주방 브랜드 키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 유리 오일병입니다.",
-    '<p>‘키텐실 오일병’, ‘시노글라스 오일병’ 어느 이름으로 찾으셔도 같은 제품 라인입니다. 판매처 상품명에는 키텐실과 시노글라스가 함께 표기됩니다.</p>'
+    '<p>‘키텐실 오일병’, ‘시노글라스 오일병’ 어느 이름으로 찾으셔도 같은 제품 라인입니다. 판매처 상품명에는 키텐실과 시노글라스가 함께 표기됩니다.</p>' + video("Ty18zoH-VZU") + video("1hHanQlT7lE")
     + '<h2>키텐실은 어떤 브랜드인가요?</h2><p>키텐실(Kitensil)은 주식회사 캔수가 운영하는 주방용품 브랜드입니다. 오일병 외에도 전동 그라인더, 채칼, 전동 칼갈이, 양념통, 도시락 등을 판매합니다.</p>'
-    + f'<h2>어디서 살 수 있나요?</h2><ul class="checks"><li><a href="{P122}">키텐실 공식몰</a></li><li><a href="{NAVER_COLOR}">네이버 키텐실 브랜드스토어</a></li><li><a href="{COUPANG}">쿠팡 키텐실 브랜드샵</a></li></ul>',
+    + f'<h2>어디서 살 수 있나요?</h2><ul class="checks"><li><a href="{P122}" target="_blank" rel="noopener">키텐실 공식몰</a></li><li><a href="{NAVER_COLOR}" target="_blank" rel="noopener">네이버 키텐실 브랜드스토어</a></li><li><a href="{COUPANG}" target="_blank" rel="noopener">쿠팡 키텐실 브랜드샵</a></li></ul>',
     [("/oil-bottle-guide/why-kitensil/", "많은 분이 고른 이유"), ("/", "키텐실 주방 가이드 전체")],
     ["키텐실 공식몰 상품 상세(시노글라스 정식 계약 안내)"])
 
@@ -354,7 +387,7 @@ def header(active):
     <nav class="gnav" aria-label="전체 메뉴">
       <a href="/oil-bottle-guide/"{' aria-current="page"' if active == "oil" else ''}>오일병</a>
       <a class="hide-m" href="/"{' aria-current="page"' if active == "home" else ''}>전체 가이드</a>
-      <details class="shopmenu"><summary>구매처</summary><ul>{"".join(f'<li><a href="{h}" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul></details>
+      <details class="shopmenu"><summary>구매처</summary><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul></details>
     </nav>
   </div>
 </header>'''
@@ -372,8 +405,8 @@ def footer():
   <div class="foot-grid">
     <div><h2>오일병 가이드</h2><ul>{oil}</ul></div>
     <div><h2>주방 가이드</h2><ul>{cats}</ul></div>
-    <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for n, h in SHOPS)}</ul>
-      <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
+    <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul>
+      <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" target="_blank" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
   </div>
   <p>이 가이드는 키텐실 상품을 바탕으로 작성했습니다. 정보 최종 확인 {UPDATED_KO}.</p>
   <p>키텐실 · 주식회사 캔수 · 고객센터 0507-1338-0615</p>
@@ -383,7 +416,7 @@ def footer():
 SCRIPTS = f'<script src="/assets/oil-config.js?v={ASSET_V}"></script>\n<script src="/assets/oil-finder.js?v={ASSET_V}" defer></script>'
 
 
-def ld_for(path, name, faq, crumbs):
+def ld_for(path, name, faq, crumbs, vids=()):
     graph = [
         {"@type": "Organization", "@id": "https://kitensil.co.kr/#org", "name": "키텐실", "alternateName": ["Kitensil", "키텐실 by 시노글라스"],
          "url": "https://kitensil.co.kr/", "parentOrganization": {"@type": "Organization", "name": "주식회사 캔수"},
@@ -392,6 +425,7 @@ def ld_for(path, name, faq, crumbs):
          "publisher": {"@id": "https://kitensil.co.kr/#org"}},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (h, n) in enumerate(crumbs)]},
     ]
+    graph += video_ld(vids)
     if faq:
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     return {"@context": "https://schema.org", "@graph": graph}
@@ -415,11 +449,11 @@ def build():
     write("/oil-bottle-guide/",
           head("오일병 고르는 법 | 병·노즐·18색 비교와 맞춤 추천 | 키텐실",
                "오일병 용량은 몇 ml가 좋을까? 키텐실 by 시노글라스 오일병의 병 7종·노즐 3종(S캡·M캡·자동개폐 G캡)·뚜껑 18색을 비교하고, 질문 몇 개로 내 주방에 맞는 조합을 추천받으세요.",
-               "/oil-bottle-guide/", ld_for("/oil-bottle-guide/", "오일병 고르는 법", hub_faq, base))
+               "/oil-bottle-guide/", ld_for("/oil-bottle-guide/", "오일병 고르는 법", hub_faq, base, ["1hHanQlT7lE", "6EEQFlmlDFQ"]))
           + header("oil") + subnav("/oil-bottle-guide/") + '<main id="main">'
           + f'<div class="wrap-wide">{crumbs_html(base)}</div>' + HUB_BODY
           + f'<section class="block"><div class="wrap-wide"><div class="cta-band"><p>아직 고민되시나요? 질문 몇 개면 충분해요.</p><a href="#finder">추천 다시 받기</a></div><p class="sources" style="margin-top:20px">정보 최종 확인 {UPDATED_KO} · 근거: {SRC_DETAIL}, {SRC_DECK}</p></div></section>'
-          + "</main>" + footer() + SCRIPTS + "</body></html>")
+          + "</main>" + footer() + SCRIPTS + VIDEO_JS + "</body></html>")
     # 하위 페이지
     for p in PAGES:
         crumbs = base + [(p["path"], p["label"])]
@@ -428,13 +462,13 @@ def build():
         rel = "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in p["related"])
         src = "".join(f"<li>{s}</li>" for s in p["sources"])
         write(p["path"],
-              head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs))
+              head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]))
               + header("oil") + subnav(p["path"]) + '<main id="main">'
               + f'<div class="wrap">{crumbs_html(crumbs)}<div class="page-head"><h1>{p["h1"]}</h1><span class="verified">정보 최종 확인 {UPDATED_KO}</span><p class="answer">{p["answer"]}</p></div>'
               + f'<div class="page-body">{body}</div></div>' + calc
               + f'<section class="block"><div class="wrap"><div class="cta-band"><p>내 주방에 맞는 조합이 궁금하다면</p><a href="/oil-bottle-guide/#finder">오일병 추천받기</a></div></div></section>'
               + f'<section class="block related"><div class="wrap"><h2>함께 보면 좋은 글</h2><ul>{rel}</ul><div class="sources" style="margin-top:20px"><strong>근거</strong><ul>{src}</ul></div></div></section>'
-              + "</main>" + footer() + "</body></html>")
+              + "</main>" + footer() + (VIDEO_JS if 'data-yt=' in body else "") + "</body></html>")
     # 전체 가이드 홈
     cats = "".join((f'<li><a href="{c["href"]}"><b>{c["name"]}</b><span>{c["desc"]}</span></a></li>' if c["live"]
                     else f'<li><div class="soon"><b>{c["name"]}</b><span>{c["desc"]} · 준비 중</span></div></li>') for c in CATEGORIES)

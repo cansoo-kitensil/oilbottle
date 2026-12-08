@@ -2,15 +2,15 @@
 > 키텐실(Kitensil)이 판매하는 주방용품 구매 가이드. 운영: 주식회사 캔수.
 
 ## 오일병 가이드
-- [오일병 고르는 법](https://guide.kitensil.co.kr/oil-bottle-guide/): 오일병 용량은 몇 ml가 좋을까? 키텐실 by 시노글라스 오일병의 병 7종·노즐 3종(S캡·M캡·자동개폐 G캡)·뚜껑 18색을 비교하고, 질문 몇 개로 내 주방에 맞는 조합을 추천받으세요.
+- [오일병 고르는 법](https://guide.kitensil.co.kr/oil-bottle-guide/): 오일병 용량은 몇 ml가 좋을까? 키텐실 시노글라스 오일병의 병 7종·노즐 3종(S캡·M캡·자동개폐 G캡)·뚜껑 18색을 비교하고, 질문 몇 개로 내 주방에 맞는 조합을 추천받으세요.
 - [오일병 용량 고르는 법](https://guide.kitensil.co.kr/oil-bottle-guide/capacity/): 조금씩 쓰는 기름은 100~170ml, 매일 쓰는 기름은 300ml 안팎, 리필이 번거롭다면 320~500ml를 고르세요.
 - [S캡·M캡·G캡 노즐 비교](https://guide.kitensil.co.kr/oil-bottle-guide/nozzle/): S캡은 기본 실리콘 노즐, M캡은 입구 두 개로 양을 조절하는 양방향 노즐, G캡은 병을 기울이면 자동으로 열리고 닫히는 자동개폐 노즐입니다.
 - [병 모양과 뚜껑 색 고르기](https://guide.kitensil.co.kr/oil-bottle-guide/colors/): 컬러 에디션은 I·A·O 세 가지 모양의 병 7종과 노즐 3종, 뚜껑 18색을 각각 골라 조합할 수 있습니다.
 - [단품과 5개 세트 고르기](https://guide.kitensil.co.kr/oil-bottle-guide/set-or-single/): 기름 한두 종류만 담는다면 한 병씩, 여러 종류를 같은 모양 병에 정리하려면 5개 세트가 편합니다.
 - [오일병과 오일스프레이 고르기](https://guide.kitensil.co.kr/oil-bottle-guide/pour-or-spray/): 기름을 원하는 만큼 부어 쓰는 요리에는 노즐 오일병이, 팬 위에 기름을 얇게 뿌리고 싶을 때는 오일스프레이가 맞습니다.
 - [세척·관리와 소재 안전](https://guide.kitensil.co.kr/oil-bottle-guide/care/): 스펀지와 중성세제로 세척하고, 식기세척기는 70도 이하에서 사용할 수 있습니다.
-- [많은 분이 키텐실 오일병을 고른 이유](https://guide.kitensil.co.kr/oil-bottle-guide/why-kitensil/): 키텐실 by 시노글라스 오일병은 2026년 5월 기준 누적 650만 병이 판매됐습니다.
-- [키텐실 오일병과 시노글라스 오일병](https://guide.kitensil.co.kr/oil-bottle-guide/brand/): 키텐실 by 시노글라스 오일병은 주방 브랜드 키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 유리 오일병입니다.
+- [많은 분이 키텐실 오일병을 고른 이유](https://guide.kitensil.co.kr/oil-bottle-guide/why-kitensil/): 키텐실 시노글라스 오일병은 2026년 5월 기준 누적 650만 병이 판매됐습니다.
+- [키텐실 오일병과 시노글라스 오일병](https://guide.kitensil.co.kr/oil-bottle-guide/brand/): 키텐실 시노글라스 오일병은 주방 브랜드 키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 유리 오일병입니다.
 - [오일병 자주 묻는 질문](https://guide.kitensil.co.kr/oil-bottle-guide/faq/): 오일병을 고를 때 가장 많이 묻는 질문을 모았습니다.
 
 ## 그라인더 가이드
@@ -20,8 +20,8 @@
 - [굵기 조절](https://guide.kitensil.co.kr/grinder-guide/electric/grind-size/): 본체 하단을 돌려 원하는 굵기 표시점을 용기의 표시선에 맞추면 5단계로 입자 굵기가 바뀝니다.
 - [색상 고르기](https://guide.kitensil.co.kr/grinder-guide/electric/colors/): 키텐실 전동 소금·후추 그라인더는 애쉬 화이트, 매트 블랙, 메탈 그레이, 머스터드 옐로우, 딥 그린 5가지 색입니다.
 - [사용·관리](https://guide.kitensil.co.kr/grinder-guide/electric/care/): USB-C로 충전하고, 용기에 재료를 넣어 잠근 뒤, 한 손으로 버튼을 누르면 됩니다.
-- [수동 소금·후추 그라인더](https://guide.kitensil.co.kr/grinder-guide/manual/): 충전 없이 손으로 돌려 쓰는 그라인더입니다. 키텐실 by 시노글라스 소금 후추 그라인더는 세라믹 연마심과 304 스테인리스로 만들어졌고, 레버로 굵기를 조절합니다.
-- [깨 그라인더](https://guide.kitensil.co.kr/grinder-guide/sesame/): 통깨를 조금씩 바로 갈아 나물·무침에 뿌리려면 세라믹날 수동 그라인더가 간편합니다. 손으로 입자 굵기를 조절할 수 있습니다.
+- [수동 소금·후추 그라인더](https://guide.kitensil.co.kr/grinder-guide/manual/): 충전 없이 손으로 돌려 쓰는 그라인더입니다. 키텐실 시노글라스 소금 후추 그라인더는 세라믹 연마심과 304 스테인리스로 만들어졌고, 레버로 굵기를 조절합니다.
+- [깨 그라인더](https://guide.kitensil.co.kr/grinder-guide/sesame/): 통깨를 조금씩 바로 갈아 나물·무침에 뿌리려면 손으로 돌리는 키텐실 이지 그라인더가 간편합니다. 전동 깨 그라인더 90ml·40ml는 출시 예정입니다.
 - [치즈 그라인더](https://guide.kitensil.co.kr/grinder-guide/cheese/): 키텐실 치즈&견과류 전동 그라인더는 버튼 하나로 경성 치즈와 견과류를 갈아 주는 전동 그라인더입니다.
 - [그라인더 자주 묻는 질문](https://guide.kitensil.co.kr/grinder-guide/faq/): 그라인더를 고를 때 가장 많이 묻는 질문을 모았습니다.
 

@@ -35,7 +35,7 @@ with sync_playwright() as p:
     ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
     pg = ctx.new_page(); pg.goto(URL)
     txt = pg.inner_text("main")
-    for kw in ["오일병 고르는 법", "내게 맞는 오일병 찾기", "키텐실 by 시노글라스", "S캡", "G캡", "18", "100~170ml", "650만 병"]:
+    for kw in ["오일병 고르는 법", "내게 맞는 오일병 찾기", "키텐실 시노글라스", "S캡", "G캡", "18", "100~170ml", "650만 병"]:
         check(f"JS 없이 본문에 '{kw}'", kw in txt)
     check("JS 없이 상품 링크 122", pg.locator('a[href*="product_no=122"]').count() > 0)
     ld = pg.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent")

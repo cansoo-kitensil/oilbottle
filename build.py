@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-08"
 UPDATED_KO = "2026년 12월 8일"
-ASSET_V = "20261208-9"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261208-10"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -27,7 +27,7 @@ VIDEOS = {
     "1hHanQlT7lE": ("섬세한 취향과 감성을 담은 키친 브랜드 - 키텐실", "18가지 컬러와 다양한 병 모양, 용량을 고르는 키텐실 오일병 브랜드 영상", "2026-10-07T01:56:23-07:00", 67),
     "6EEQFlmlDFQ": ("18가지 컬러로 골라보는 키텐실 시노글라스 오일병", "뚜껑 색 18가지를 조합하는 키텐실 시노글라스 오일병 쇼츠", "2025-03-30T21:53:14-07:00", 11),
     "4zlImlukL5w": ("[키텐실] 수직 하향분사 오일 스프레이 | 제품 사용 가이드", "노즐이 아래에 있는 하향분사 구조와 360° 원형분사 사용법", "2026-09-13T17:27:34-07:00", 46),
-    "Ty18zoH-VZU": ("키텐실 by 시노글라스", "키텐실 by 시노글라스 오일병 소개 영상", "2024-03-11T20:05:37-07:00", 15),
+    "Ty18zoH-VZU": ("키텐실 시노글라스", "키텐실 시노글라스 오일병 소개 영상", "2024-03-11T20:05:37-07:00", 15),
 }
 
 
@@ -114,15 +114,24 @@ def qa_block(q, a, body=""):
 FAQ_ALL = [
     ("오일병 용량은 몇 ml가 좋나요?", "참기름·들기름처럼 조금씩 쓰는 기름은 100~170ml, 매일 쓰는 식용유·올리브유는 300ml 안팎, 리필을 자주 하기 어렵다면 320~500ml가 알맞습니다.", "/oil-bottle-guide/capacity/"),
     ("S캡·M캡·G캡은 어떻게 다른가요?", "S캡(싱글캡)은 기본 실리콘 노즐, M캡(멀티캡)은 입구 두 개로 양을 조절하는 양방향 노즐, G캡(그래비티캡)은 기울이면 자동으로 열리고 닫히는 뚜껑 일체형 노즐입니다.", "/oil-bottle-guide/nozzle/"),
-    ("자동개폐 오일병도 있나요?", "있습니다. 키텐실 by 시노글라스 컬러 에디션의 G캡(그래비티캡)은 병을 기울이면 열리고 세우면 닫힙니다. 뚜껑 색은 화이트·블랙·옐로우 3가지입니다.", "/oil-bottle-guide/nozzle/"),
-    ("색상이 다양한 오일병이 있나요?", "키텐실 by 시노글라스 컬러 에디션은 S캡·M캡 기준 뚜껑 색 18가지 라인업이 있어 병마다 색을 다르게 조합할 수 있습니다.", "/oil-bottle-guide/colors/"),
+    ("자동개폐 오일병도 있나요?", "있습니다. 키텐실 시노글라스 컬러 에디션의 G캡(그래비티캡)은 병을 기울이면 열리고 세우면 닫힙니다. 뚜껑 색은 화이트·블랙·옐로우 3가지입니다.", "/oil-bottle-guide/nozzle/"),
+    ("색상이 다양한 오일병이 있나요?", "키텐실 시노글라스 컬러 에디션은 S캡·M캡 기준 뚜껑 색 18가지 라인업이 있어 병마다 색을 다르게 조합할 수 있습니다.", "/oil-bottle-guide/colors/"),
     ("오일병 병 모양도 고를 수 있나요?", "I 보틀(100·170·300ml), A 보틀(160·320·500ml), O 보틀(300ml) 중에서 고를 수 있습니다.", "/oil-bottle-guide/colors/"),
     ("오일병은 한 병씩 살까요, 5개 세트를 살까요?", "기름 한두 종류만 담는다면 한 병씩, 여러 종류를 같은 모양 병에 정리하려면 5개 세트가 편합니다.", "/oil-bottle-guide/set-or-single/"),
     ("오일병과 오일스프레이는 언제 쓰나요?", "부어 쓰는 요리에는 노즐 오일병이, 팬 위에 기름을 얇게 뿌릴 때는 오일스프레이가 맞습니다. 키텐실 버티컬 오일스프레이 100ml는 팬 위에서 아래로 뿌리는 수직분사 방식입니다.", "/oil-bottle-guide/pour-or-spray/"),
     ("유리 오일병은 식기세척기에 넣어도 되나요?", "키텐실 상품 안내에 따르면 70도 이하에서 식기세척기 사용이 가능합니다. 냉동실 보관, 전자레인지·오븐 사용은 하지 않습니다.", "/oil-bottle-guide/care/"),
     ("오일병 소재는 안전한가요?", "병은 유리이며, 키텐실은 납·유해물질 미검출 시험성적서와 한국기능식품연구원 유해물질 시험 통과 내용을 안내합니다.", "/oil-bottle-guide/care/"),
     ("노즐이 낡거나 병이 깨지면 어떻게 하나요?", "키텐실은 실리콘 노즐 평생 무상 교환과 오일병 파손 시 평생 무상 교환을 안내합니다. 발송 택배비는 고객 부담이고 파손 사진을 고객센터에 접수하면 됩니다.", "/oil-bottle-guide/why-kitensil/"),
-    ("키텐실 오일병과 시노글라스 오일병은 같은 제품인가요?", "네. 키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 ‘키텐실 by 시노글라스’ 오일병입니다.", "/oil-bottle-guide/brand/"),
+    ("키텐실 오일병과 시노글라스 오일병은 같은 제품인가요?", "네. 키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 ‘키텐실 시노글라스’ 오일병입니다.", "/oil-bottle-guide/brand/"),
+    ('오일병은 무엇을 보고 골라야 하나요?', '자주 쓰는 기름 양에 맞는 용량, 따르는 방식(노즐), 세척이 쉬운지, 뒤집어도 새지 않는 밀폐력, 소재 안전성 다섯 가지를 보면 됩니다.', '/oil-bottle-guide/'),
+    ('오일병에서 기름이 새거나 병에 묻어 흐르지 않나요?', '키텐실 시노글라스 오일병은 실리콘 노즐이 뚜껑과 밀착되어 뒤집고 흔들어도 새지 않고, 따른 뒤 입구에 기름이 묻어 흐르지 않도록 만들었다고 안내합니다.', '/oil-bottle-guide/nozzle/'),
+    ('오일병에 눈금이 있나요?', '네. 병에 25ml 단위 도트 눈금이 있어 남은 양과 쓰는 양을 확인할 수 있습니다.', '/oil-bottle-guide/capacity/'),
+    ('오일병에 소금·설탕 같은 가루도 담을 수 있나요?', 'S캡은 안쪽 실리콘을 빼면 소금·설탕 같은 가루나 큰 알갱이도 담아 쓸 수 있습니다. 입구가 넓어 옮겨 담기도 편합니다.', '/oil-bottle-guide/nozzle/'),
+    ('오일병 입구는 얼마나 넓나요?', '170·300·500ml 오일병의 입구 안지름은 38mm로, 기름이나 곡류·조미료를 옮겨 담기 편합니다.', '/oil-bottle-guide/capacity/'),
+    ('오일병 높이는 얼마나 되나요?', '뚜껑 포함 높이는 170ml 약 14cm, 300ml 약 19.5cm, 500ml 약 23cm입니다. 조리대 위 선반 높이와 비교해 고르세요.', '/oil-bottle-guide/capacity/'),
+    ('오일병은 어떻게 세척하나요?', '5단으로 분리해 스펀지와 중성세제로 씻습니다. 거친 수세미나 연마제는 쓰지 않습니다. 식기세척기는 70도 이하에서 쓸 수 있습니다.', '/oil-bottle-guide/care/'),
+    ('유리 오일병을 열탕 소독해도 되나요?', '네. 열탕 소독할 수 있으며, 키텐실은 소독 중 깨질 경우 무상 교환해 준다고 안내합니다.', '/oil-bottle-guide/care/'),
+    ('오일병을 냉동실이나 전자레인지에 넣어도 되나요?', '아니요. 냉동실 보관과 전자레인지·오븐 등 가열 조리에는 쓸 수 없습니다.', '/oil-bottle-guide/care/'),
 ]
 
 
@@ -132,12 +141,12 @@ def faq_of(urls, src=None):
 
 HUB_BODY = f'''
 <section class="hub-hero"><div class="wrap-wide">
-  <p class="eyebrow">키텐실 by 시노글라스 오일병 가이드</p>
+  <p class="eyebrow">키텐실 시노글라스 오일병 가이드</p>
   <h1>오일병 고르는 법</h1>
   <p class="lead">따르는 방식부터 병 용량, 뚜껑 색까지. 질문에 답하면 내 주방에 맞는 조합을 골라드려요.</p>
   <div class="finder-hero" id="finder">
     <div class="finder-photo">
-      <img src="{IMG_COLOR}" alt="키텐실 by 시노글라스 컬러 에디션 오일병과 여러 색 뚜껑" width="1000" height="1000" fetchpriority="high">
+      <img src="{IMG_COLOR}" alt="키텐실 시노글라스 컬러 에디션 오일병과 여러 색 뚜껑" width="1000" height="1000" fetchpriority="high">
       <span class="tag">병 7종 · 노즐 3종 · 뚜껑 18색</span>
     </div>
     <div class="finder-panel">
@@ -205,7 +214,7 @@ HUB_BODY = f'''
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
   <ul class="cards">
-    <li><a href="{P122}" target="_blank" rel="noopener"><strong>키텐실 by 시노글라스 컬러 에디션 오일병</strong><span>병 7종 · S·M·G캡 · 뚜껑 18색 라인업 · 키텐실 공식몰</span></a></li>
+    <li><a href="{P122}" target="_blank" rel="noopener"><strong>키텐실 시노글라스 컬러 에디션 오일병</strong><span>병 7종 · S·M·G캡 · 뚜껑 18색 라인업 · 키텐실 공식몰</span></a></li>
     <li><a href="{P166}" target="_blank" rel="noopener"><strong>키텐실 버티컬 오일스프레이 100ml</strong><span>팬 위로 바로 뿌리는 수직분사 · 키텐실 공식몰</span></a></li>
     <li><a href="{NAVER_COLOR}" target="_blank" rel="noopener"><strong>네이버 키텐실 브랜드스토어</strong><span>컬러 오일병 · 병·노즐·색 선택</span></a></li>
     <li><a href="{COUPANG}" target="_blank" rel="noopener"><strong>쿠팡 키텐실 브랜드샵</strong><span>오일병·세트·오일스프레이</span></a></li>
@@ -276,7 +285,7 @@ add("/oil-bottle-guide/nozzle/",
 
 add("/oil-bottle-guide/colors/",
     "색상 다양한 오일병: 병 모양 3종과 뚜껑 18색 | 키텐실",
-    "키텐실 by 시노글라스 컬러 에디션은 I·A·O 보틀 7종과 뚜껑 18색을 각각 골라 조합합니다. 병 모양별 특징과 색 조합 예시.",
+    "키텐실 시노글라스 컬러 에디션은 I·A·O 보틀 7종과 뚜껑 18색을 각각 골라 조합합니다. 병 모양별 특징과 색 조합 예시.",
     "병 모양과 뚜껑 색 고르기", "컬러 에디션은 I·A·O 세 가지 모양의 병 7종과 노즐 3종, 뚜껑 18색을 각각 골라 조합할 수 있습니다.",
     table("병 모양별 특징", ["병", "용량", "특징"], [
         ["I 보틀", "100 · 170 · 300ml", "일자형 바디라 좁은 공간에 나란히 두기 좋음"],
@@ -325,10 +334,10 @@ add("/oil-bottle-guide/care/",
 
 add("/oil-bottle-guide/why-kitensil/",
     "많은 분이 키텐실 오일병을 고른 이유 | 650만 병 판매",
-    "키텐실 by 시노글라스 오일병 누적 650만 병 판매(2026년 5월), SNS 공동구매 22회, TV 요리 프로그램 노출, 백화점 입점, 평생 무상 교환.",
-    "많은 분이 키텐실 오일병을 고른 이유", "키텐실 by 시노글라스 오일병은 2026년 5월 기준 누적 650만 병이 판매됐습니다.",
+    "키텐실 시노글라스 오일병 누적 650만 병 판매(2026년 5월), SNS 공동구매 22회, TV 요리 프로그램 노출, 백화점 입점, 평생 무상 교환.",
+    "많은 분이 키텐실 오일병을 고른 이유", "키텐실 시노글라스 오일병은 2026년 5월 기준 누적 650만 병이 판매됐습니다.",
     '<ul class="proof">'
-    '<li><b>누적 650만 병 판매</b>키텐실 by 시노글라스 오일병 · 2026년 5월 기준, 캔수 집계</li>'
+    '<li><b>누적 650만 병 판매</b>키텐실 시노글라스 오일병 · 2026년 5월 기준, 캔수 집계</li>'
     '<li><b>SNS 공동구매 22회 · 누적 4.6만 건 이상</b>인스타그램 공동구매 진행 실적</li>'
     '<li><b>TV 요리 프로그램 노출</b>편스토랑, 냉장고를 부탁해, 현무카세 등 · 협찬 아님</li>'
     '<li><b>백화점 입점</b>현대백화점, 신세계백화점</li>'
@@ -339,9 +348,9 @@ add("/oil-bottle-guide/why-kitensil/",
     [SRC_DECK, SRC_AS, SRC_DETAIL], faq_urls=["/oil-bottle-guide/why-kitensil/"])
 
 add("/oil-bottle-guide/brand/",
-    "키텐실 오일병과 시노글라스 오일병 | 키텐실 by 시노글라스",
-    "키텐실 오일병과 시노글라스 오일병은 같은 ‘키텐실 by 시노글라스’ 제품입니다. 브랜드 관계와 판매처 안내.",
-    "키텐실 오일병과 시노글라스 오일병", "키텐실 by 시노글라스 오일병은 주방 브랜드 키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 유리 오일병입니다.",
+    "키텐실 오일병과 시노글라스 오일병 | 키텐실 시노글라스",
+    "키텐실 오일병과 시노글라스 오일병은 같은 ‘키텐실 시노글라스’ 제품입니다. 브랜드 관계와 판매처 안내.",
+    "키텐실 오일병과 시노글라스 오일병", "키텐실 시노글라스 오일병은 주방 브랜드 키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 유리 오일병입니다.",
     '<p>‘키텐실 오일병’, ‘시노글라스 오일병’ 어느 이름으로 찾으셔도 같은 제품 라인입니다. 판매처 상품명에는 키텐실과 시노글라스가 함께 표기됩니다.</p>' + video("Ty18zoH-VZU") + video("1hHanQlT7lE")
     + '<h2>키텐실은 어떤 브랜드인가요?</h2><p>키텐실(Kitensil)은 주식회사 캔수가 운영하는 주방용품 브랜드입니다. 오일병 외에도 전동 그라인더, 채칼, 전동 칼갈이, 양념통, 도시락 등을 판매합니다.</p>'
     + f'<h2>어디서 살 수 있나요?</h2><ul class="checks"><li><a href="{P122}" target="_blank" rel="noopener">키텐실 공식몰</a></li><li><a href="{NAVER_COLOR}" target="_blank" rel="noopener">네이버 키텐실 브랜드스토어</a></li><li><a href="{COUPANG}" target="_blank" rel="noopener">쿠팡 키텐실 브랜드샵</a></li></ul>',
@@ -406,6 +415,16 @@ FAQ_G = [
     ("깨는 어떤 그라인더로 가나요?", "통깨는 세라믹날 수동 그라인더로 조금씩 바로 갈아 쓰면 편합니다. 손으로 입자 굵기를 조절할 수 있습니다.", "/grinder-guide/sesame/"),
     ("치즈 그라인더로 무엇을 갈 수 있나요?", "키텐실 치즈&견과류 전동 그라인더는 파르미지아노 레지아노, 그라나파다노 같은 경성 치즈와 둥글고 단단한 견과류를 갈 수 있습니다.", "/grinder-guide/cheese/"),
     ("전동 그라인더 크기와 무게는 어떻게 되나요?", "지름 3.8cm, 높이 15.4cm, 무게 164g이며 용기 용량은 28ml입니다.", "/grinder-guide/electric/"),
+    ('전동 그라인더가 작동하지 않아요.', '충전 중에는 작동하지 않습니다. 충전 케이블을 뺐는지, 컨테이너를 잠금 표시에 맞춰 닫았는지 확인하세요.', '/grinder-guide/electric/care/'),
+    ('전동 그라인더에 충전 어댑터가 들어 있나요?', '아니요. 구성품은 그라인더, USB 충전 케이블, 설명서이며 어댑터는 포함되지 않습니다.', '/grinder-guide/electric/charging/'),
+    ('통후추를 넣은 채로 굵기를 바꿔도 되나요?', '권하지 않습니다. 내용물이 든 상태에서 굵기를 바꾸면 기기가 파손될 수 있어, 넣기 전에 굵기를 먼저 정합니다.', '/grinder-guide/electric/grind-size/'),
+    ('전동 그라인더 용기는 어떤 소재인가요?', '투명한 트라이탄 소재이며 상품 안내에 BPA Free로 표기되어 있습니다.', '/grinder-guide/electric/care/'),
+    ('그라인더 2개를 세워 둘 받침대가 있나요?', '네. 전용 2구 받침대(11.3 × 5.6 × 3cm)를 따로 판매합니다.', '/grinder-guide/electric/care/'),
+    ('수동 그라인더 굵기는 어떻게 조절하나요?', '시노글라스 소금 후추 그라인더는 레버를 왼쪽으로 돌리면 굵게, 오른쪽으로 돌리면 곱게 갈립니다.', '/grinder-guide/manual/'),
+    ('수동 그라인더도 식기세척기에 넣을 수 있나요?', '시노글라스 소금 후추 그라인더는 연마헤드까지 분리해 씻을 수 있고, 70도 이하라면 식기세척기와 열탕 소독이 가능합니다.', '/grinder-guide/manual/'),
+    ('참깨를 그라인더에 그대로 넣어도 되나요?', '참깨와 산초는 잘 볶아 말린 뒤 넣고, 팔각은 잘게 부숴 넣는 것이 좋습니다.', '/grinder-guide/sesame/'),
+    ('전동 깨 그라인더도 있나요?', '키텐실 전동 깨 그라인더 90ml·40ml가 출시 예정입니다. 지금은 손으로 돌리는 이지 그라인더로 깨를 갈 수 있습니다.', '/grinder-guide/sesame/'),
+    ('커피 그라인더도 있나요?', '키텐실 커피 그라인더는 출시 예정입니다.', '/grinder-guide/'),
 ]
 
 G_HUB_BODY = f'''
@@ -454,7 +473,7 @@ G_HUB_BODY = f'''
   <ul class="topics">
     <li><a href="/grinder-guide/electric/"><b>전동 소금·후추 그라인더</b><span>버튼 한 번, USB-C 충전, 5가지 색</span><em>자세히 보기 →</em></a></li>
     <li><a href="/grinder-guide/manual/"><b>수동 소금·후추 그라인더</b><span>시노글라스 스테인리스 그라인더, 손으로 돌려 굵기 조절</span><em>자세히 보기 →</em></a></li>
-    <li><a href="/grinder-guide/sesame/"><b>깨 그라인더</b><span>세라믹날 수동, 통깨를 바로 갈아 쓰기</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/grinder-guide/sesame/"><b>깨 그라인더</b><span>수동 이지 그라인더 · 전동 90ml·40ml 출시 예정</span><em>자세히 보기 →</em></a></li>
     <li><a href="/grinder-guide/cheese/"><b>치즈 그라인더</b><span>경성 치즈·견과류, 칼날 2종</span><em>자세히 보기 →</em></a></li>
     <li><div class="soon" style="display:block;height:100%;border-radius:16px;padding:18px"><b>커피 그라인더</b><span style="display:block;font-size:14px;color:var(--ink-2)">출시 예정</span></div></li>
   </ul>
@@ -544,7 +563,7 @@ add("/grinder-guide/electric/care/",
 add("/grinder-guide/manual/",
     "수동 소금 후추 그라인더 | 시노글라스 스테인리스 그라인더 | 키텐실",
     "손으로 돌리는 시노글라스 소금 후추 그라인더: 304 스테인리스, 세라믹 연마심, 레버로 굵기 조절, 분리 세척. 전동 그라인더와 비교.",
-    "수동 소금·후추 그라인더", "충전 없이 손으로 돌려 쓰는 그라인더입니다. 키텐실 by 시노글라스 소금 후추 그라인더는 세라믹 연마심과 304 스테인리스로 만들어졌고, 레버로 굵기를 조절합니다.",
+    "수동 소금·후추 그라인더", "충전 없이 손으로 돌려 쓰는 그라인더입니다. 키텐실 시노글라스 소금 후추 그라인더는 세라믹 연마심과 304 스테인리스로 만들어졌고, 레버로 굵기를 조절합니다.",
     table("시노글라스 소금 후추 그라인더", ["항목", "내용"], [
         ["재질", "유리(소다석회유리), 304 스테인리스, 세라믹, ABS·PE·PP"],
         ["크기", "지름 6.5 × 높이 13.5cm"],
@@ -563,9 +582,10 @@ add("/grinder-guide/manual/",
 add("/grinder-guide/sesame/",
     "깨 그라인더 | 세라믹날 수동 깨갈이 | 키텐실",
     "통깨를 바로 갈아 쓰는 키텐실 세라믹날 수동 그라인더. 손으로 굵기 조절, 화이트·블랙. 깨 외에 통후추·소금도.",
-    "깨 그라인더", "통깨를 조금씩 바로 갈아 나물·무침에 뿌리려면 세라믹날 수동 그라인더가 간편합니다. 손으로 입자 굵기를 조절할 수 있습니다.",
-    table("통후추 소금 깨 그라인더", ["항목", "내용"], [
+    "깨 그라인더", "통깨를 조금씩 바로 갈아 나물·무침에 뿌리려면 손으로 돌리는 키텐실 이지 그라인더가 간편합니다. 전동 깨 그라인더 90ml·40ml는 출시 예정입니다.",
+    table("이지 그라인더(수동 깨 그라인더)", ["항목", "내용"], [
         ["방식", "수동, 세라믹날"], ["굵기", "손으로 조절"], ["색상", "화이트, 블랙"], ["재료", "통깨, 통후추, 소금"]], row_head=True)
+    + '<h2>전동 깨 그라인더 · 출시 예정</h2><p>버튼으로 가는 전동 깨 그라인더가 <b>90ml</b>, <b>40ml</b> 두 가지 용량으로 출시될 예정입니다. 출시되면 이 페이지에 사양과 구매처를 추가합니다.</p>'
     + '<h2>깨를 바로 갈아 쓰면</h2><ul class="checks"><li>먹기 직전에 갈아 고소한 향을 살릴 수 있습니다.</li><li>필요한 만큼만 갈아 쓰면 남는 깨가 줄어듭니다.</li></ul>'
     + video("gv9Uucp_1Ys"),
     [("/grinder-guide/manual/", "수동 소금·후추 그라인더"), ("/grinder-guide/", "내게 맞는 그라인더 추천받기")],
@@ -626,6 +646,15 @@ FAQ_MW = [
     ("자취생에게 필요한 전자레인지 조리도구는?", "불 없이 밥과 라면을 해결하려면 멀티 쿠커, 아침 토스트를 간단히 하려면 샌드위치 메이커가 맞습니다. 둘 다 조리한 그대로 먹거나 분리 세척할 수 있어 설거지가 줄어듭니다.", "/microwave-cooking-guide/single-household/"),
     ("전자레인지로 어떤 요리를 할 수 있나요?", "멀티 쿠커로는 쌀밥, 라면, 떡볶이, 순두부찌개, 삶은 달걀, 달걀찜을, 샌드위치 메이커로는 그릴드 샌드위치, 핫도그 식빵, 가래떡 구이, 붕어빵 같은 간식을 만들 수 있습니다.", "/microwave-cooking-guide/menu/"),
     ("전자레인지 조리도구 소재는 안전한가요?", "키텐실은 멀티 쿠커에 식약처 안전성 확인, LFGB 식품 접촉 안전기준 통과, BPA·PFOS·PFOA 불검출을, 샌드위치 메이커에 FDA·LFGB 인증서와 유해물질 미검출 시험 결과를 안내합니다.", "/microwave-cooking-guide/care/"),
+    ('전자레인지에 금속 조리도구를 넣어도 되나요?', '일반 금속 그릇은 안 되지만, 키텐실 멀티 쿠커와 샌드위치 메이커는 마이크로파를 열로 바꾸도록 전자레인지 전용으로 설계되었습니다. 전자레인지 모드에서만 쓰고 빈 상태로 돌리지 않습니다.', '/microwave-cooking-guide/safety/'),
+    ('멀티 쿠커를 빈 상태로 돌려도 되나요?', '아니요. 내용물 없이 작동하지 않고, 한 번에 15분 넘게 연속 사용하지 않습니다.', '/microwave-cooking-guide/safety/'),
+    ('전자레인지 멀티 쿠커 크기는 어떻게 되나요?', '24 × 16 × 15cm, 베이지 색상입니다.', '/microwave-cooking-guide/multi-cooker/'),
+    ('전자레인지 멀티 쿠커로 감자·고구마도 찔 수 있나요?', '네. 전분이 많은 재료는 바닥에 찬물을 아주 조금 넣고 조리합니다.', '/microwave-cooking-guide/menu/'),
+    ('냉동 음식을 바로 멀티 쿠커에 돌려도 되나요?', '냉장·냉동 음식은 꺼낸 직후 바로 돌리지 말고, 상온에서 온도가 조금 올라간 뒤 조리합니다.', '/microwave-cooking-guide/menu/'),
+    ('전자레인지 샌드위치 메이커 크기와 무게는?', '16.2 × 10.9 × 5.3cm, 약 380g으로 서랍에 넣어 보관할 수 있습니다.', '/microwave-cooking-guide/sandwich-maker/'),
+    ('샌드위치 메이커에는 식빵이 몇 장 들어가나요?', '식빵 한 장에 재료를 올려 접어 넣는 크기입니다.', '/microwave-cooking-guide/sandwich-maker/'),
+    ('샌드위치 메이커로 붕어빵도 만들 수 있나요?', '네. 핫케이크 믹스로 네모난 붕어빵을 만들 수 있습니다. 핫도그 식빵, 가래떡 구이, 초코바나나도 가능합니다.', '/microwave-cooking-guide/menu/'),
+    ('조리 후 바로 꺼내도 되나요?', '본체가 매우 뜨거우니 반드시 주방장갑을 끼고 꺼내고, 충분히 식힌 뒤 세척합니다.', '/microwave-cooking-guide/safety/'),
 ]
 
 MW_HUB_BODY = f'''
@@ -873,7 +902,7 @@ SCRIPTS = f'<script src="/assets/oil-config.js?v={ASSET_V}"></script>\n<script s
 
 def ld_for(path, name, faq, crumbs, vids=()):
     graph = [
-        {"@type": "Organization", "@id": "https://kitensil.co.kr/#org", "name": "키텐실", "alternateName": ["Kitensil", "키텐실 by 시노글라스"],
+        {"@type": "Organization", "@id": "https://kitensil.co.kr/#org", "name": "키텐실", "alternateName": ["Kitensil", "키텐실 시노글라스"],
          "url": "https://kitensil.co.kr/", "parentOrganization": {"@type": "Organization", "name": "주식회사 캔수"},
          "sameAs": [h for _, h in SOCIAL] + [h for _, h in SHOPS[:2]]},
         {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": name, "dateModified": UPDATED, "inLanguage": "ko",
@@ -901,7 +930,7 @@ def build():
     hubs = {
         "oil": dict(body=HUB_BODY, faq=FAQ_ALL, vids=["1hHanQlT7lE", "6EEQFlmlDFQ"],
                     title="오일병 고르는 법 | 병·노즐·18색 비교와 맞춤 추천 | 키텐실",
-                    desc="오일병 용량은 몇 ml가 좋을까? 키텐실 by 시노글라스 오일병의 병 7종·노즐 3종(S캡·M캡·자동개폐 G캡)·뚜껑 18색을 비교하고, 질문 몇 개로 내 주방에 맞는 조합을 추천받으세요.",
+                    desc="오일병 용량은 몇 ml가 좋을까? 키텐실 시노글라스 오일병의 병 7종·노즐 3종(S캡·M캡·자동개폐 G캡)·뚜껑 18색을 비교하고, 질문 몇 개로 내 주방에 맞는 조합을 추천받으세요.",
                     src=f"{SRC_DETAIL}, {SRC_DECK}", img=IMG_COLOR, again="아직 고민되시나요? 질문 몇 개면 충분해요."),
         "grinder": dict(body=G_HUB_BODY, faq=FAQ_G, vids=["lVhilawCXH8", "_eAZKKxicK0"],
                         title="후추 그라인더 고르는 법 | 전동 그라인더 추천·비교 | 키텐실",

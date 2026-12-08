@@ -32,7 +32,7 @@ window.KT_OIL = {
   /* ---------------- 상품 ---------------- */
   products: {
     color: {
-      name: "키텐실 by 시노글라스 컬러 에디션 오일병",
+      name: "키텐실 시노글라스 컬러 에디션 오일병",
       short: "컬러 에디션",
       img: "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg",
       compatVerified: false,
@@ -51,7 +51,7 @@ window.KT_OIL = {
       }
     },
     scap100: {
-      name: "키텐실 by 시노글라스 S-CAP 오일병 100ml",
+      name: "키텐실 시노글라스 S-CAP 오일병 100ml",
       short: "S-CAP 100ml",
       channels: {
         naver: {
@@ -65,7 +65,7 @@ window.KT_OIL = {
       }
     },
     set170: {
-      name: "키텐실 by 시노글라스 오일병 170ml 5개 세트",
+      name: "키텐실 시노글라스 오일병 170ml 5개 세트",
       short: "170ml 5개 세트",
       setCount: 5,
       setColors: "블랙·그레이·베이지·세이지·화이트",
@@ -76,7 +76,7 @@ window.KT_OIL = {
       }
     },
     set300: {
-      name: "키텐실 by 시노글라스 오일병 300ml 5개 세트",
+      name: "키텐실 시노글라스 오일병 300ml 5개 세트",
       short: "300ml 5개 세트",
       setCount: 5,
       setColors: "블랙·그레이·베이지·세이지·화이트",
@@ -87,7 +87,7 @@ window.KT_OIL = {
       }
     },
     set500: {
-      name: "키텐실 by 시노글라스 오일병 500ml 5개 세트",
+      name: "키텐실 시노글라스 오일병 500ml 5개 세트",
       short: "500ml 5개 세트",
       setCount: 5,
       setColors: "블랙·그레이·베이지·세이지·화이트",

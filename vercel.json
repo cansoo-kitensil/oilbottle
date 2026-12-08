@@ -3,7 +3,55 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600, must-revalidate" }] },
-    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/grinder-guide/electric-vs-manual/",
+      "destination": "/grinder-guide/manual/",
+      "permanent": true
+    },
+    {
+      "source": "/grinder-guide/charging/",
+      "destination": "/grinder-guide/electric/charging/",
+      "permanent": true
+    },
+    {
+      "source": "/grinder-guide/grind-size/",
+      "destination": "/grinder-guide/electric/grind-size/",
+      "permanent": true
+    },
+    {
+      "source": "/grinder-guide/what-to-grind/",
+      "destination": "/grinder-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/grinder-guide/colors/",
+      "destination": "/grinder-guide/electric/colors/",
+      "permanent": true
+    },
+    {
+      "source": "/grinder-guide/care/",
+      "destination": "/grinder-guide/electric/care/",
+      "permanent": true
+    }
   ]
 }

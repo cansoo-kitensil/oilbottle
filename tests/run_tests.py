@@ -166,9 +166,14 @@ with sync_playwright() as p:
     gt = gp.inner_text("main")
     for kw in ["후추 그라인더 고르는 법", "내게 맞는 그라인더 찾기", "USB-C", "5단계", "애쉬 화이트"]:
         check(f"그라인더 JS 없이 '{kw}'", kw in gt)
-    check("그라인더 탭 8개", gp.locator(".subnav a").count() == 8)
-    check("상단 메뉴에 그라인더", gp.locator('.gnav a[href="/grinder-guide/"]').count() == 1)
-    for slug, kw in {"electric-vs-manual": "세라믹", "charging": "6개월", "grind-size": "5단계", "what-to-grind": "깨", "colors": "딥 그린", "care": "받침대", "faq": "자주 묻는 질문"}.items():
+    check("그라인더 종류 탭 6개(+커피 출시 예정)", gp.locator(".subnav a").count() == 6 and "커피" in gp.inner_text(".subnav"))
+    check("상품군 메뉴: 그라인더 활성", gp.locator('.catbar a[aria-current=page]').inner_text() == "그라인더")
+    check("상품군 메뉴: 전체·오일병·전자레인지 보임", all(gp.locator(f'.catbar a[href="{h}"]').count() == 1 for h in ["/", "/oil-bottle-guide/", "/microwave-cooking-guide/"]))
+    gp.goto(GURL + "electric/colors/")
+    check("색상은 전동 하위 메뉴", gp.locator('.subnav a[aria-current=page]').inner_text() == "전동 소금·후추" and gp.locator('.subnav2 a[aria-current=page]').inner_text() == "색상 고르기")
+    check("대메뉴에 색상 없음", "색상" not in gp.inner_text(".subnav"))
+    check("브레드크럼: 홈 › 그라인더 › 전동", "주방 가이드 홈" in gp.inner_text(".crumbs") and "전동 소금·후추 그라인더" in gp.inner_text(".crumbs"))
+    for slug, kw in {"electric": "USB-C", "electric/charging": "6개월", "electric/grind-size": "5단계", "electric/colors": "딥 그린", "electric/care": "받침대", "manual": "세라믹", "sesame": "깨", "cheese": "파르미지아노", "faq": "자주 묻는 질문"}.items():
         gp.goto(GURL + slug + "/")
         ldj = json.loads(gp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
         check(f"그라인더 {slug}: 본문·FAQ 구조화", kw in gp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))

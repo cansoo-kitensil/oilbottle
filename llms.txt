@@ -15,13 +15,15 @@
 
 ## 그라인더 가이드
 - [후추 그라인더 고르는 법](https://guide.kitensil.co.kr/grinder-guide/): 전동 후추 그라인더 추천. 충전식 vs 건전지, 전동 vs 수동, 5단계 굵기 조절, 소금·깨·치즈까지. 질문 몇 개로 맞는 키텐실 그라인더를 골라보세요.
-- [전동 그라인더와 수동 그라인더 비교](https://guide.kitensil.co.kr/grinder-guide/electric-vs-manual/): 통후추·소금을 자주 쓴다면 버튼식 전동 그라인더, 깨처럼 가끔 조금씩 쓴다면 손으로 돌리는 수동 그라인더가 편합니다.
-- [충전식 그라인더 고르기](https://guide.kitensil.co.kr/grinder-guide/charging/): 키텐실 전동 그라인더는 USB-C 충전식이며, 상품 안내 기준 1회 완충(약 1시간)으로 6개월 이상 쓸 수 있습니다.
-- [후추 굵기 조절하는 법](https://guide.kitensil.co.kr/grinder-guide/grind-size/): 본체 하단을 돌려 원하는 굵기 표시점을 용기의 표시선에 맞추면 5단계로 입자 굵기가 바뀝니다.
-- [재료별 그라인더 고르기](https://guide.kitensil.co.kr/grinder-guide/what-to-grind/): 통후추와 굵은 소금은 충전식 전동 그라인더, 깨는 세라믹날 수동 그라인더, 경성 치즈와 견과류는 치즈&견과류 전동 그라인더가 맞습니다.
-- [전동 그라인더 색상 고르기](https://guide.kitensil.co.kr/grinder-guide/colors/): 키텐실 전동 그라인더는 애쉬 화이트, 매트 블랙, 메탈 그레이, 머스터드 옐로우, 딥 그린 5가지 색입니다.
-- [전동 그라인더 사용법과 관리](https://guide.kitensil.co.kr/grinder-guide/care/): USB-C로 충전하고, 용기에 재료를 넣어 잠근 뒤, 한 손으로 버튼을 누르면 됩니다.
-- [전동 그라인더 자주 묻는 질문](https://guide.kitensil.co.kr/grinder-guide/faq/): 전동 그라인더를 고를 때 가장 많이 묻는 질문을 모았습니다.
+- [전동 소금·후추 그라인더](https://guide.kitensil.co.kr/grinder-guide/electric/): 버튼만 누르면 통후추와 소금이 갈리는 USB-C 충전식 전동 그라인더입니다. 굵기는 5단계, 색상은 5가지입니다.
+- [충전·배터리](https://guide.kitensil.co.kr/grinder-guide/electric/charging/): 키텐실 전동 그라인더는 USB-C 충전식이며, 상품 안내 기준 1회 완충(약 1시간)으로 6개월 이상 쓸 수 있습니다.
+- [굵기 조절](https://guide.kitensil.co.kr/grinder-guide/electric/grind-size/): 본체 하단을 돌려 원하는 굵기 표시점을 용기의 표시선에 맞추면 5단계로 입자 굵기가 바뀝니다.
+- [색상 고르기](https://guide.kitensil.co.kr/grinder-guide/electric/colors/): 키텐실 전동 소금·후추 그라인더는 애쉬 화이트, 매트 블랙, 메탈 그레이, 머스터드 옐로우, 딥 그린 5가지 색입니다.
+- [사용·관리](https://guide.kitensil.co.kr/grinder-guide/electric/care/): USB-C로 충전하고, 용기에 재료를 넣어 잠근 뒤, 한 손으로 버튼을 누르면 됩니다.
+- [수동 소금·후추 그라인더](https://guide.kitensil.co.kr/grinder-guide/manual/): 충전 없이 손으로 돌려 쓰는 그라인더입니다. 키텐실 by 시노글라스 소금 후추 그라인더는 세라믹 연마심과 304 스테인리스로 만들어졌고, 레버로 굵기를 조절합니다.
+- [깨 그라인더](https://guide.kitensil.co.kr/grinder-guide/sesame/): 통깨를 조금씩 바로 갈아 나물·무침에 뿌리려면 세라믹날 수동 그라인더가 간편합니다. 손으로 입자 굵기를 조절할 수 있습니다.
+- [치즈 그라인더](https://guide.kitensil.co.kr/grinder-guide/cheese/): 키텐실 치즈&견과류 전동 그라인더는 버튼 하나로 경성 치즈와 견과류를 갈아 주는 전동 그라인더입니다.
+- [그라인더 자주 묻는 질문](https://guide.kitensil.co.kr/grinder-guide/faq/): 그라인더를 고를 때 가장 많이 묻는 질문을 모았습니다.
 
 ## 전자레인지 조리 가이드
 - [전자레인지 조리도구 고르는 법](https://guide.kitensil.co.kr/microwave-cooking-guide/): 불 없이 전자레인지로 밥, 라면, 찌개, 샌드위치까지. 키텐실 전자레인지 멀티 쿠커와 미니 샌드위치 메이커 비교, 메뉴, 주의사항과 맞춤 추천.

@@ -17,10 +17,10 @@ def check(name, cond, detail=""):
     print(("PASS " if cond else "FAIL ") + name + (f" — {detail}" if detail else ""))
 
 def pick(page, value):
-    page.locator(f'[data-finder] .kt-option[data-value="{value}"]').click()
+    page.locator(f'.kt-option[data-value="{value}"]').click()
 
 def channels(page):
-    return page.eval_on_selector_all("[data-finder] .kt-buy-btn", "els=>els.map(e=>e.dataset.channel+':'+e.dataset.status)")
+    return page.eval_on_selector_all(".kt-buy-btn", "els=>els.map(e=>e.dataset.channel+':'+e.dataset.status)")
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -158,6 +158,39 @@ with sync_playwright() as p:
     pick(pm, "O300"); pick(pm, "M"); pick(pm, "세이지")
     pm.locator("[data-finder]").screenshot(path=os.path.join(OUT, "mobile_result.png"))
     check("모바일: 결과 표시", pm.locator(".kt-result").count() == 1)
+
+    # 11. 그라인더 가이드
+    GURL = f"http://127.0.0.1:{PORT}/grinder-guide/"
+    gctx = b.new_context(java_script_enabled=False); gctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
+    gp = gctx.new_page(); gp.goto(GURL)
+    gt = gp.inner_text("main")
+    for kw in ["후추 그라인더 고르는 법", "내게 맞는 그라인더 찾기", "USB-C", "5단계", "애쉬 화이트"]:
+        check(f"그라인더 JS 없이 '{kw}'", kw in gt)
+    check("그라인더 탭 8개", gp.locator(".subnav a").count() == 8)
+    check("상단 메뉴에 그라인더", gp.locator('.gnav a[href="/grinder-guide/"]').count() == 1)
+    for slug, kw in {"electric-vs-manual": "세라믹", "charging": "6개월", "grind-size": "5단계", "what-to-grind": "깨", "colors": "딥 그린", "care": "받침대", "faq": "자주 묻는 질문"}.items():
+        gp.goto(GURL + slug + "/")
+        ldj = json.loads(gp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
+        check(f"그라인더 {slug}: 본문·FAQ 구조화", kw in gp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+    gctx.close()
+    g = new_page(); gerr = []; g.on("pageerror", lambda e: gerr.append(str(e))); g.goto(GURL)
+    g.click("[data-start]")
+    pick(g, "pepper"); pick(g, "two"); pick(g, "green")
+    check("그라인더 2개: 결과·색상", "2개" in g.inner_text(".kt-spec") and "딥 그린" in g.inner_text(".kt-spec"))
+    check("그라인더 2개: 세 채널", channels(g) == ["coupang:undefined", "naver:undefined", "cafe24:undefined"] or len(channels(g)) == 3, str(channels(g)))
+    check("그라인더 2개: 받침대 안내", "받침대" in g.inner_text(".kt-caution"))
+    g.click("text=← 이전"); pick(g, "any")
+    check("그라인더 색상 상관없음: 색 줄 없음", "색상" not in g.inner_text(".kt-spec"))
+    g.click("text=처음부터"); pick(g, "sesame")
+    check("깨: 수동 그라인더 결과", "깨 그라인더" in g.inner_text(".kt-step-title") and len(channels(g)) == 3)
+    g.click("text=처음부터"); pick(g, "cheese")
+    check("치즈: 결과 2채널", "치즈" in g.inner_text(".kt-step-title") and len(channels(g)) == 2, str(channels(g)))
+    g.goto(GURL); g.click("text=소금·후추 따로 2개")
+    check("그라인더 바로 추천: 색 단계로", g.locator('[data-step="color2"]').count() == 1)
+    check("그라인더 콘솔 오류 없음", not gerr, str(gerr))
+    gm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); gm.goto(GURL)
+    check("그라인더 모바일 넘침 없음", gm.evaluate("document.documentElement.scrollWidth") <= 375)
+    gm.screenshot(path=os.path.join(OUT, "grinder_mobile.png"))
     b.close()
 
 srv.shutdown()

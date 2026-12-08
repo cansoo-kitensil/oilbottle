@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-08"
 UPDATED_KO = "2026년 12월 8일"
-ASSET_V = "20261208-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261208-5"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -57,7 +57,7 @@ VERIFY = {"google-site-verification": "", "naver-site-verification": ""}
 # ---------------------------------------------------------------- 가이드 목록 (확장용)
 CATEGORIES = [
     {"name": "오일병", "desc": "병·노즐·18색 비교와 맞춤 추천", "href": "/oil-bottle-guide/", "live": True},
-    {"name": "전동 그라인더", "desc": "소금·후추 충전식 그라인더 고르는 법", "href": None, "live": False},
+    {"name": "전동 그라인더", "desc": "소금·후추 충전식 그라인더 고르는 법과 맞춤 추천", "href": "/grinder-guide/", "live": True},
     {"name": "양념통", "desc": "원터치 양념통·선반 세트로 양념 정리", "href": None, "live": False},
     {"name": "쌀통", "desc": "밀폐 내열유리 쌀통과 보관용기 고르기", "href": None, "live": False},
     {"name": "캠핑 양념통 세트", "desc": "100ml 오일병 8개와 전용 가방", "href": None, "live": False},
@@ -126,8 +126,8 @@ FAQ_ALL = [
 ]
 
 
-def faq_of(urls):
-    return [(q, a) for q, a, u in FAQ_ALL if u in urls]
+def faq_of(urls, src=None):
+    return [(q, a) for q, a, u in (src or FAQ_ALL) if u in urls]
 
 
 HUB_BODY = f'''
@@ -240,9 +240,9 @@ if(f){f.addEventListener('change',calc);calc();}}
 PAGES = []
 
 
-def add(path, title, desc, h1, answer, body, related, sources, faq_urls=None, label=None):
-    PAGES.append(dict(path=path, title=title, desc=desc, h1=h1, answer=answer, body=body, related=related,
-                      sources=sources, faq=faq_of(faq_urls or [path]), label=label or h1))
+def add(path, title, desc, h1, answer, body, related, sources, faq_urls=None, label=None, section="oil", faq_src=None):
+    PAGES.append(dict(path=path, title=title, desc=desc, h1=h1, answer=answer, body=body, related=related, section=section,
+                      sources=sources, faq=faq_of(faq_urls or [path], faq_src), label=label or h1))
 
 
 add("/oil-bottle-guide/capacity/",
@@ -357,6 +357,202 @@ add("/oil-bottle-guide/faq/",
     [SRC_DETAIL, SRC_QA, SRC_DECK, SRC_AS], faq_urls=[u for _, _, u in FAQ_ALL])
 
 
+
+# ---------------------------------------------------------------- 전동 그라인더 가이드
+IMG_GRINDER = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20250716/e255957c81481d60644d8256fe9f7db6.jpg"
+P133 = "https://kitensil.co.kr/product/detail.html?product_no=133"
+P140 = "https://kitensil.co.kr/product/detail.html?product_no=140"
+P99 = "https://kitensil.co.kr/product/detail.html?product_no=99"
+NAVER_GRINDER = "https://brand.naver.com/kitensil/products/12106526174"
+SRC_G = "키텐실 공식몰 충전식 전동 후추 그라인더(133번) 상품 상세"
+SRC_G99 = "키텐실 공식몰 통후추 소금 깨 그라인더(99번) 상품 정보"
+SRC_GTV = "키텐실TV 공식 영상 설명"
+
+VIDEOS.update({
+    "lVhilawCXH8": ("키텐실 소금·후추 전동그라인더", "5가지 컬러, USB-C 충전, 1회 충전으로 6개월 이상 사용, 5단계 입자 조절", "2026-09-16T01:04:04-07:00", 24),
+    "_eAZKKxicK0": ("키텐실 프리미엄 전동 그라인더 미니 5가지 컬러 조합", "우리 집 주방에 어울리는 전동 그라인더 컬러 조합 샘플", "2025-07-07T01:43:41-07:00", 27),
+    "gv9Uucp_1Ys": ("키텐실 세라믹 깨갈이 그라인더(블랙, 화이트)", "수동으로 입자 굵기 조절이 가능한 깨갈이 그라인더", "2026-04-09T22:20:15-07:00", 23),
+    "dvOt2cJCo78": ("키텐실 치즈&견과류 전동 그라인더 사용법", "버튼 하나로 자동 분쇄, 갈기용·슬라이스용 칼날 2종, 칼날부 분리 세척", "2026-06-18T16:33:00-07:00", 15),
+})
+
+GRINDER_TABS = [
+    ("/grinder-guide/", "추천받기"),
+    ("/grinder-guide/electric-vs-manual/", "전동·수동"),
+    ("/grinder-guide/charging/", "충전·배터리"),
+    ("/grinder-guide/grind-size/", "굵기 조절"),
+    ("/grinder-guide/what-to-grind/", "무엇을 갈까"),
+    ("/grinder-guide/colors/", "색상"),
+    ("/grinder-guide/care/", "사용·관리"),
+    ("/grinder-guide/faq/", "자주 묻는 질문"),
+]
+
+G_COLORS = [("애쉬 화이트", "#e4e0d6"), ("매트 블랙", "#232323"), ("메탈 그레이", "#8d8a86"), ("머스터드 옐로우", "#e3a94a"), ("딥 그린", "#3f6b55")]
+
+FAQ_G = [
+    ("전동 후추 그라인더와 수동 그라인더는 무엇이 다른가요?", "전동 그라인더는 버튼만 누르면 갈려 한 손으로 쓸 수 있고, 수동 그라인더는 손으로 돌려 조금씩 갈 때 간편합니다. 통후추·소금을 자주 쓰면 전동, 깨처럼 가끔 조금씩 쓰면 수동이 맞습니다.", "/grinder-guide/electric-vs-manual/"),
+    ("전동 그라인더는 충전식이 좋나요, 건전지식이 좋나요?", "충전식은 건전지를 바꿀 필요가 없고 본체가 가볍습니다. 키텐실 전동 그라인더는 USB-C 충전식이며, 상품 안내 기준 1회 완충(약 1시간)으로 6개월 이상 쓸 수 있습니다(사용 횟수에 따라 다름).", "/grinder-guide/charging/"),
+    ("후추 굵기를 조절할 수 있나요?", "키텐실 전동 그라인더는 본체 하단을 돌려 5단계로 입자 굵기를 맞춥니다. 내용물을 넣기 전에 굵기를 먼저 정하는 것이 좋습니다.", "/grinder-guide/grind-size/"),
+    ("전동 그라인더에 무엇을 넣을 수 있나요?", "통후추와 히말라야 핑크솔트 같은 굵은 소금을 갈 수 있습니다. 깨는 세라믹날 수동 그라인더, 경성 치즈와 견과류는 치즈&견과류 전동 그라인더가 맞습니다.", "/grinder-guide/what-to-grind/"),
+    ("키텐실 전동 그라인더 색상은 몇 가지인가요?", "애쉬 화이트, 매트 블랙, 메탈 그레이, 머스터드 옐로우, 딥 그린 5가지입니다.", "/grinder-guide/colors/"),
+    ("그라인더를 세척하거나 보관할 때 주의할 점은?", "충전 중에는 작동하지 않고, 충전할 때 외에는 충전 포트 마개를 끼워 먼지를 막습니다. 하단 전용 커버를 씌우면 가루 날림과 습기를 줄일 수 있습니다.", "/grinder-guide/care/"),
+    ("전동 그라인더 크기와 무게는 어떻게 되나요?", "지름 3.8cm, 높이 15.4cm, 무게 164g이며 용기 용량은 28ml입니다.", "/grinder-guide/electric-vs-manual/"),
+]
+
+G_HUB_BODY = f'''
+<section class="hub-hero"><div class="wrap-wide">
+  <p class="eyebrow">키텐실 전동 그라인더 가이드</p>
+  <h1>후추 그라인더 고르는 법</h1>
+  <p class="lead">무엇을 갈지, 몇 개가 필요한지, 어떤 색이 어울리는지. 질문에 답하면 맞는 그라인더를 골라드려요.</p>
+  <div class="finder-hero" id="finder">
+    <div class="finder-photo">
+      <img src="{IMG_GRINDER}" alt="키텐실 충전식 전동 소금·후추 그라인더" width="1000" height="1000" fetchpriority="high">
+      <span class="tag">USB-C 충전 · 5단계 굵기 · 5가지 색</span>
+    </div>
+    <div class="finder-panel">
+      <h2>내게 맞는 그라인더 찾기</h2>
+      <p class="finder-intro">질문 두세 개에 답하면 맞는 그라인더와 추천 이유를 보여드립니다. 개인정보는 묻지 않습니다.</p>
+      <div data-tree-finder aria-live="polite"><noscript><p>추천 도구는 JavaScript가 필요합니다. 위 메뉴의 주제별 안내를 참고해 주세요.</p></noscript></div>
+      <div class="presets">
+        <p>이런 분께 바로 추천</p>
+        <ul>
+          <li><button type="button" data-tree-preset="pepper,two">소금·후추 따로 2개</button></li>
+          <li><button type="button" data-tree-preset="pepper,one">통후추용 1개</button></li>
+          <li><button type="button" data-tree-preset="sesame">깨 갈기</button></li>
+          <li><button type="button" data-tree-preset="cheese">치즈·견과류</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>세 가지만 정하면 됩니다</h2>
+  <ol class="steps3">
+    <li><b>무엇을 갈지</b><span>통후추·소금은 전동, 깨는 수동, 치즈·견과류는 전용 그라인더</span></li>
+    <li><b>몇 개가 필요한지</b><span>후추 하나면 1개, 소금·후추 따로 쓰면 2개와 받침대</span></li>
+    <li><b>어떤 색이 어울리는지</b><span>애쉬 화이트·매트 블랙·메탈 그레이·머스터드 옐로우·딥 그린</span></li>
+  </ol>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>영상으로 보기</h2>
+  <div class="videos">{video("lVhilawCXH8")}{video("_eAZKKxicK0")}</div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>주제별로 알아보기</h2>
+  <ul class="topics">
+    <li><a href="/grinder-guide/electric-vs-manual/"><b>전동 vs 수동</b><span>버튼식과 손으로 돌리는 방식, 무엇이 맞을까</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/grinder-guide/charging/"><b>충전식 vs 건전지</b><span>USB-C 충전, 한 번 충전으로 얼마나 쓸까</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/grinder-guide/grind-size/"><b>굵기 조절</b><span>5단계 입자 조절과 요리별 굵기</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/grinder-guide/what-to-grind/"><b>무엇을 갈 수 있나</b><span>통후추·소금·깨·치즈·견과류</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/grinder-guide/colors/"><b>색상 5가지</b><span>주방에 맞는 색과 2개 조합</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/grinder-guide/care/"><b>사용·관리</b><span>사용 순서, 충전, 커버와 받침대</span><em>자세히 보기 →</em></a></li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>많이 묻는 질문</h2>
+  <div class="quick">
+    {"".join(f'<details><summary>{q}</summary><p>{a} <a href="{u}">자세히 보기</a></p></details>' for q, a, u in FAQ_G[:5])}
+  </div>
+  <a class="more" href="/grinder-guide/faq/">질문 더 보기 →</a>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>가이드에 나온 상품</h2>
+  <ul class="cards">
+    <li><a href="{P133}" target="_blank" rel="noopener"><strong>키텐실 충전식 전동 소금·후추 그라인더</strong><span>USB-C 충전 · 5단계 굵기 · 5가지 색 · 키텐실 공식몰</span></a></li>
+    <li><a href="{P140}" target="_blank" rel="noopener"><strong>전동 그라인더 전용 받침대</strong><span>2개를 나란히 세우는 2구 받침대 · 키텐실 공식몰</span></a></li>
+    <li><a href="{P99}" target="_blank" rel="noopener"><strong>통후추 소금 깨 그라인더</strong><span>세라믹날 수동 그라인더 · 화이트·블랙 · 키텐실 공식몰</span></a></li>
+    <li><a href="{NAVER_GRINDER}" target="_blank" rel="noopener"><strong>네이버 키텐실 브랜드스토어</strong><span>충전식 전동 그라인더</span></a></li>
+  </ul>
+</div></section>
+'''
+
+add("/grinder-guide/electric-vs-manual/",
+    "전동 vs 수동 후추 그라인더, 무엇을 살까 | 키텐실",
+    "버튼 한 번으로 갈리는 전동 그라인더와 손으로 돌리는 수동 그라인더 비교. 통후추·소금은 전동, 깨는 수동이 편한 이유.",
+    "전동 그라인더와 수동 그라인더 비교", "통후추·소금을 자주 쓴다면 버튼식 전동 그라인더, 깨처럼 가끔 조금씩 쓴다면 손으로 돌리는 수동 그라인더가 편합니다.",
+    table("전동과 수동 비교", ["", "충전식 전동 소금·후추 그라인더", "통후추 소금 깨 그라인더(수동)"], [
+        ["작동", "버튼을 누르면 자동 분쇄, 한 손 사용", "손으로 돌려서 분쇄"],
+        ["굵기 조절", "본체 하단을 돌려 5단계", "손으로 입자 굵기 조절"],
+        ["날", "세라믹 원추형 버", "세라믹날"],
+        ["전원", "USB-C 충전", "필요 없음"],
+        ["크기·무게", "지름 3.8 × 높이 15.4cm · 164g · 용량 28ml", "상품 상세 참조"],
+        ["색상", "5가지", "화이트·블랙"]], row_head=True)
+    + '<h2>전동이 편한 경우</h2><ul class="checks"><li>요리하면서 한 손으로 후추를 갈아야 할 때</li><li>손목에 힘을 주기 불편할 때</li><li>통후추와 소금을 매일 쓸 때</li></ul>'
+    + '<h2>수동이 편한 경우</h2><ul class="checks"><li>깨를 바로 갈아 나물·무침에 뿌릴 때</li><li>충전 없이 가끔만 쓸 때</li></ul>',
+    [("/grinder-guide/charging/", "충전식 그라인더 배터리"), ("/grinder-guide/what-to-grind/", "무엇을 갈 수 있나"), ("/grinder-guide/", "내게 맞는 그라인더 추천받기")],
+    [SRC_G, SRC_G99], section="grinder", faq_src=FAQ_G)
+
+add("/grinder-guide/charging/",
+    "충전식 전동 그라인더 배터리, 한 번 충전으로 얼마나? | 키텐실",
+    "키텐실 전동 그라인더는 USB-C 충전식. 상품 안내 기준 1회 완충(약 1시간)으로 6개월 이상, 1년에 2~3회 충전. 건전지식과 비교.",
+    "충전식 그라인더 고르기", "키텐실 전동 그라인더는 USB-C 충전식이며, 상품 안내 기준 1회 완충(약 1시간)으로 6개월 이상 쓸 수 있습니다.",
+    table("충전식과 건전지식 비교", ["", "USB-C 충전식", "건전지식"], [
+        ["전원 교체", "케이블로 충전", "건전지를 사서 교체"],
+        ["무게", "164g으로 가벼움", "건전지 무게가 더해짐"],
+        ["충전 주기", "1년에 2~3회 정도 (사용 환경·횟수에 따라 다름)", "건전지 수명에 따라 다름"]], row_head=True)
+    + '<h2>충전하는 방법</h2><ol><li>USB-C 충전 케이블을 연결하고 LED가 꺼질 때까지 충전합니다(약 1시간).</li><li>충전 중에는 그라인더가 작동하지 않습니다.</li><li>충전할 때 외에는 포트 마개를 끼워 두면 먼지로 인한 고장을 막을 수 있습니다.</li></ol>'
+    + '<p class="note">구성품: 그라인더, USB 충전 케이블, 설명서. 충전 어댑터는 포함되지 않습니다.</p>',
+    [("/grinder-guide/care/", "사용 순서와 관리"), ("/grinder-guide/electric-vs-manual/", "전동과 수동 비교")],
+    [SRC_G, SRC_GTV], section="grinder", faq_src=FAQ_G)
+
+add("/grinder-guide/grind-size/",
+    "후추 그라인더 굵기 조절 5단계 | 키텐실",
+    "키텐실 전동 그라인더는 본체 하단을 돌려 5단계로 입자 굵기를 조절합니다. 표시점 크기와 굵기, 조절할 때 주의할 점.",
+    "후추 굵기 조절하는 법", "본체 하단을 돌려 원하는 굵기 표시점을 용기의 표시선에 맞추면 5단계로 입자 굵기가 바뀝니다.",
+    '<h2>조절 방법</h2><ol><li>내용물을 넣기 전에 원하는 굵기를 먼저 정합니다.</li><li>하단부를 좌우로 돌려 표시점을 용기 표시선에 맞춥니다. 큰 점일수록 굵게, 작은 점일수록 곱게 갈립니다.</li><li>컨테이너를 닫고 잠금 표시에 맞춘 뒤 버튼을 누릅니다.</li></ol>'
+    + '<p class="note">내용물이 든 상태에서 굵기를 바꾸면 기기가 파손될 수 있다고 상품 안내에 적혀 있습니다.</p>'
+    + '<h2>요리별 굵기 예시</h2><ul class="checks"><li>스테이크·구이: 굵게 갈아 식감을 살리기</li><li>파스타·샐러드: 중간 굵기</li><li>수프·소스: 곱게 갈아 고르게 섞기</li></ul>'
+    + '<p>키텐실 전동 그라인더는 조절 레버가 토출구 안쪽이 아니라 본체 바깥에 있어서, 굵기를 바꿀 때 손이 갈리는 부분에 닿지 않습니다.</p>',
+    [("/grinder-guide/what-to-grind/", "무엇을 갈 수 있나"), ("/grinder-guide/care/", "사용 순서와 관리")],
+    [SRC_G], section="grinder", faq_src=FAQ_G)
+
+add("/grinder-guide/what-to-grind/",
+    "그라인더로 무엇을 갈 수 있나요? 통후추·소금·깨·치즈 | 키텐실",
+    "통후추와 굵은 소금은 전동 그라인더, 깨는 세라믹날 수동 그라인더, 경성 치즈·견과류는 치즈&견과류 전동 그라인더. 재료별 키텐실 그라인더.",
+    "재료별 그라인더 고르기", "통후추와 굵은 소금은 충전식 전동 그라인더, 깨는 세라믹날 수동 그라인더, 경성 치즈와 견과류는 치즈&견과류 전동 그라인더가 맞습니다.",
+    table("재료별 추천", ["재료", "추천 그라인더", "특징"], [
+        ["통후추", "충전식 전동 소금·후추 그라인더", "5단계 굵기 조절, 세라믹 버"],
+        ["히말라야 핑크솔트 등 굵은 소금", "충전식 전동 소금·후추 그라인더", "세라믹 버라 녹이 슬지 않음(상품 안내 기준)"],
+        ["통깨", "통후추 소금 깨 그라인더(수동)", "세라믹날, 손으로 굵기 조절"],
+        ["파르미지아노 같은 경성 치즈, 견과류", "치즈&견과류 전동 그라인더", "갈기용·슬라이스용 칼날 2종"]], row_head=True)
+    + '<h2>소금과 후추를 따로 쓰려면</h2><p>전동 그라인더 2개에 각각 담고 색을 다르게 고르면 구분이 쉽습니다. 2개를 나란히 세워 둘 전용 받침대(2구)는 따로 판매합니다.</p>'
+    + '<h2>영상으로 보기</h2>' + video("gv9Uucp_1Ys") + video("dvOt2cJCo78"),
+    [("/grinder-guide/colors/", "2개 색 조합하기"), ("/grinder-guide/", "재료로 추천받기")],
+    [SRC_G, SRC_G99, SRC_GTV], section="grinder", faq_src=FAQ_G)
+
+add("/grinder-guide/colors/",
+    "전동 그라인더 색상 5가지와 조합 | 키텐실",
+    "애쉬 화이트, 매트 블랙, 메탈 그레이, 머스터드 옐로우, 딥 그린. 주방에 맞는 전동 그라인더 색과 2개 조합 예시.",
+    "전동 그라인더 색상 고르기", "키텐실 전동 그라인더는 애쉬 화이트, 매트 블랙, 메탈 그레이, 머스터드 옐로우, 딥 그린 5가지 색입니다.",
+    '<ul class="colors" aria-label="그라인더 색상 5가지">' + "".join(f'<li><span class="chip" style="--c:{h}"></span>{n}</li>' for n, h in G_COLORS) + "</ul>"
+    + '<h2>2개 조합 예시</h2><ul class="checks"><li>같은 색 2개: 애쉬 화이트+애쉬 화이트, 메탈 그레이+메탈 그레이처럼 깔끔하게</li><li>흑백 대비: 매트 블랙+애쉬 화이트로 소금·후추 구분</li><li>포인트 컬러: 딥 그린+머스터드 옐로우</li></ul>'
+    + '<p class="note">매트 톤 마감이며, 화면 색은 실제와 다를 수 있습니다.</p>'
+    + '<h2>영상으로 보기</h2>' + video("_eAZKKxicK0"),
+    [("/grinder-guide/what-to-grind/", "소금·후추 따로 쓰기"), ("/grinder-guide/", "색까지 골라 추천받기")],
+    [SRC_G, SRC_GTV], section="grinder", faq_src=FAQ_G)
+
+add("/grinder-guide/care/",
+    "전동 그라인더 사용법과 관리 | 키텐실",
+    "충전 → 재료 넣기 → 잠그기 → 버튼 누르기. 전동 그라인더 사용 순서와 충전, 전용 커버·받침대로 위생적으로 보관하는 방법.",
+    "전동 그라인더 사용법과 관리", "USB-C로 충전하고, 용기에 재료를 넣어 잠근 뒤, 한 손으로 버튼을 누르면 됩니다.",
+    '<h2>사용 순서</h2><ol><li>USB 충전 케이블로 LED가 꺼질 때까지(약 1시간) 충전합니다. 충전 중에는 작동하지 않습니다.</li><li>컨테이너를 열고 원하는 재료를 넣습니다.</li><li>컨테이너를 닫고 잠금 표시에 맞춰 본체를 잠급니다.</li><li>그라인더를 한 손에 쥐고 버튼을 누릅니다.</li></ol>'
+    + '<h2>보관과 관리</h2><ul class="checks"><li>하단 전용 커버를 씌우면 습기·먼지를 막고 가루 날림을 줄일 수 있습니다.</li><li>충전할 때 외에는 포트 마개를 끼워 둡니다.</li><li>2개를 쓴다면 전용 2구 받침대(11.3 × 5.6 × 3cm)에 세워 두면 조리대가 깔끔합니다.</li><li>가볍고 작아 캠핑에 가져가기도 좋습니다.</li></ul>'
+    + '<p>용기는 투명한 트라이탄 소재이며, 상품 안내에는 BPA Free로 표기되어 있습니다.</p>' + video("lVhilawCXH8"),
+    [("/grinder-guide/charging/", "충전과 배터리"), ("/grinder-guide/faq/", "자주 묻는 질문")],
+    [SRC_G, SRC_GTV], section="grinder", faq_src=FAQ_G)
+
+add("/grinder-guide/faq/",
+    "전동 그라인더 자주 묻는 질문 | 키텐실 그라인더 가이드",
+    "전동 vs 수동, 충전식 배터리, 굵기 조절, 넣을 수 있는 재료, 색상, 크기와 무게까지 전동 그라인더 자주 묻는 질문.",
+    "전동 그라인더 자주 묻는 질문", "전동 그라인더를 고를 때 가장 많이 묻는 질문을 모았습니다.",
+    "".join(f'<article class="qa"><h2>{q}</h2><p class="answer">{a}</p><p><a href="{u}">자세히 보기 →</a></p></article>' for q, a, u in FAQ_G),
+    [("/grinder-guide/", "내게 맞는 그라인더 추천받기")],
+    [SRC_G, SRC_G99, SRC_GTV], faq_urls=[u for _, _, u in FAQ_G], section="grinder", faq_src=FAQ_G)
+
 # ---------------------------------------------------------------- 템플릿
 def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image-preview:large"):
     v = "".join(f'<meta name="{k}" content="{c}">\n' for k, c in VERIFY.items() if c)
@@ -383,6 +579,16 @@ def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image
 </head>'''
 
 
+SECTIONS = {
+    "oil": {"base": "/oil-bottle-guide/", "name": "오일병", "title": "오일병 고르는 법", "tabs": OIL_TABS,
+            "cta": "오일병 추천받기", "cta_text": "내 주방에 맞는 조합이 궁금하다면",
+            "scripts": f'<script src="/assets/oil-config.js?v={ASSET_V}"></script>\n<script src="/assets/oil-finder.js?v={ASSET_V}" defer></script>'},
+    "grinder": {"base": "/grinder-guide/", "name": "그라인더", "title": "후추 그라인더 고르는 법", "tabs": GRINDER_TABS,
+                "cta": "그라인더 추천받기", "cta_text": "나에게 맞는 그라인더가 궁금하다면",
+                "scripts": f'<script src="/assets/grinder-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
+}
+
+
 def header(active):
     return f'''<body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -390,7 +596,7 @@ def header(active):
   <div class="wrap-wide" style="display:flex;align-items:center;justify-content:space-between;height:56px">
     <a class="logo" href="/">Kitensil<span>주방 가이드</span></a>
     <nav class="gnav" aria-label="전체 메뉴">
-      <a href="/oil-bottle-guide/"{' aria-current="page"' if active == "oil" else ''}>오일병</a>
+      {"".join(f'<a href="{v["base"]}"{" aria-current=" + chr(34) + "page" + chr(34) if active == k else ""}>{v["name"]}</a>' for k, v in SECTIONS.items())}
       <a class="hide-m" href="/"{' aria-current="page"' if active == "home" else ''}>전체 가이드</a>
       <details class="shopmenu"><summary>구매처</summary><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul></details>
     </nav>
@@ -398,17 +604,19 @@ def header(active):
 </header>'''
 
 
-def subnav(path):
-    items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{n}</a></li>' for h, n in OIL_TABS)
-    return f'<nav class="subnav" aria-label="오일병 가이드 메뉴"><ul>{items}</ul></nav>'
+def subnav(path, sec="oil"):
+    items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{n}</a></li>' for h, n in SECTIONS[sec]["tabs"])
+    return f'<nav class="subnav" aria-label="{SECTIONS[sec]["name"]} 가이드 메뉴"><ul>{items}</ul></nav>'
 
 
 def footer():
     oil = "".join(f'<li><a href="{h}">{n if h != "/oil-bottle-guide/" else "오일병 추천받기"}</a></li>' for h, n in OIL_TABS)
+    gr = "".join(f'<li><a href="{h}">{n if h != "/grinder-guide/" else "그라인더 추천받기"}</a></li>' for h, n in GRINDER_TABS)
     cats = "".join(f'<li>{"<a href=" + chr(34) + c["href"] + chr(34) + ">" + c["name"] + "</a>" if c["live"] else c["name"] + " (준비 중)"}</li>' for c in CATEGORIES)
     return f'''<footer class="site-foot"><div class="wrap-wide">
   <div class="foot-grid">
     <div><h2>오일병 가이드</h2><ul>{oil}</ul></div>
+    <div><h2>그라인더 가이드</h2><ul>{gr}</ul></div>
     <div><h2>주방 가이드</h2><ul>{cats}</ul></div>
     <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul>
       <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" target="_blank" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
@@ -448,49 +656,59 @@ def write(path, html_text):
 
 
 def build():
-    base = [("/", "키텐실 주방 가이드"), ("/oil-bottle-guide/", "오일병 고르는 법")]
-    # 허브
-    hub_faq = [(q, a) for q, a, _ in FAQ_ALL[:5]]
-    write("/oil-bottle-guide/",
-          head("오일병 고르는 법 | 병·노즐·18색 비교와 맞춤 추천 | 키텐실",
-               "오일병 용량은 몇 ml가 좋을까? 키텐실 by 시노글라스 오일병의 병 7종·노즐 3종(S캡·M캡·자동개폐 G캡)·뚜껑 18색을 비교하고, 질문 몇 개로 내 주방에 맞는 조합을 추천받으세요.",
-               "/oil-bottle-guide/", ld_for("/oil-bottle-guide/", "오일병 고르는 법", hub_faq, base, ["1hHanQlT7lE", "6EEQFlmlDFQ"]))
-          + header("oil") + subnav("/oil-bottle-guide/") + '<main id="main">'
-          + f'<div class="wrap-wide">{crumbs_html(base)}</div>' + HUB_BODY
-          + f'<section class="block"><div class="wrap-wide"><div class="cta-band"><p>아직 고민되시나요? 질문 몇 개면 충분해요.</p><a href="#finder">추천 다시 받기</a></div><p class="sources" style="margin-top:20px">정보 최종 확인 {UPDATED_KO} · 근거: {SRC_DETAIL}, {SRC_DECK}</p></div></section>'
-          + "</main>" + footer() + SCRIPTS + VIDEO_JS + "</body></html>")
-    # 하위 페이지
-    for p in PAGES:
-        crumbs = base + [(p["path"], p["label"])]
-        body = p["body"].replace("{CALC}", "")
-        calc = CALC if "{CALC}" in p["body"] else ""
-        rel = "".join(f'<li><a href="{h}">{n}</a></li>' for h, n in p["related"])
-        src = "".join(f"<li>{s}</li>" for s in p["sources"])
-        write(p["path"],
-              head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]))
-              + header("oil") + subnav(p["path"]) + '<main id="main">'
-              + f'<div class="wrap">{crumbs_html(crumbs)}<div class="page-head"><h1>{p["h1"]}</h1><span class="verified">정보 최종 확인 {UPDATED_KO}</span><p class="answer">{p["answer"]}</p></div>'
-              + f'<div class="page-body">{body}</div></div>' + calc
-              + f'<section class="block"><div class="wrap"><div class="cta-band"><p>내 주방에 맞는 조합이 궁금하다면</p><a href="/oil-bottle-guide/#finder">오일병 추천받기</a></div></div></section>'
-              + f'<section class="block related"><div class="wrap"><h2>함께 보면 좋은 글</h2><ul>{rel}</ul><div class="sources" style="margin-top:20px"><strong>근거</strong><ul>{src}</ul></div></div></section>'
-              + "</main>" + footer() + (VIDEO_JS if 'data-yt=' in body else "") + "</body></html>")
+    hubs = {
+        "oil": dict(body=HUB_BODY, faq=FAQ_ALL, vids=["1hHanQlT7lE", "6EEQFlmlDFQ"],
+                    title="오일병 고르는 법 | 병·노즐·18색 비교와 맞춤 추천 | 키텐실",
+                    desc="오일병 용량은 몇 ml가 좋을까? 키텐실 by 시노글라스 오일병의 병 7종·노즐 3종(S캡·M캡·자동개폐 G캡)·뚜껑 18색을 비교하고, 질문 몇 개로 내 주방에 맞는 조합을 추천받으세요.",
+                    src=f"{SRC_DETAIL}, {SRC_DECK}", img=IMG_COLOR, again="아직 고민되시나요? 질문 몇 개면 충분해요."),
+        "grinder": dict(body=G_HUB_BODY, faq=FAQ_G, vids=["lVhilawCXH8", "_eAZKKxicK0"],
+                        title="후추 그라인더 고르는 법 | 전동 그라인더 추천·비교 | 키텐실",
+                        desc="전동 후추 그라인더 추천. 충전식 vs 건전지, 전동 vs 수동, 5단계 굵기 조절, 소금·깨·치즈까지. 질문 몇 개로 맞는 키텐실 그라인더를 골라보세요.",
+                        src=f"{SRC_G}, {SRC_GTV}", img=IMG_GRINDER, again="아직 고민되시나요? 질문 두세 개면 충분해요."),
+    }
+    urls = ["/"]
+    for key, sec in SECTIONS.items():
+        h = hubs[key]
+        base = [("/", "키텐실 주방 가이드"), (sec["base"], sec["title"])]
+        hub_faq = [(q, a) for q, a, _ in h["faq"][:5]]
+        write(sec["base"],
+              head(h["title"], h["desc"], sec["base"], ld_for(sec["base"], sec["title"], hub_faq, base, h["vids"]), og_img=h["img"])
+              + header(key) + subnav(sec["base"], key) + '<main id="main">'
+              + f'<div class="wrap-wide">{crumbs_html(base)}</div>' + h["body"]
+              + f'<section class="block"><div class="wrap-wide"><div class="cta-band"><p>{h["again"]}</p><a href="#finder">추천 다시 받기</a></div><p class="sources" style="margin-top:20px">정보 최종 확인 {UPDATED_KO} · 근거: {h["src"]}</p></div></section>'
+              + "</main>" + footer() + sec["scripts"] + VIDEO_JS + "</body></html>")
+        urls.append(sec["base"])
+        for p in [x for x in PAGES if x["section"] == key]:
+            crumbs = base + [(p["path"], p["label"])]
+            body = p["body"].replace("{CALC}", "")
+            calc = CALC if "{CALC}" in p["body"] else ""
+            rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
+            src = "".join(f"<li>{x}</li>" for x in p["sources"])
+            write(p["path"],
+                  head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])
+                  + header(key) + subnav(p["path"], key) + '<main id="main">'
+                  + f'<div class="wrap">{crumbs_html(crumbs)}<div class="page-head"><h1>{p["h1"]}</h1><span class="verified">정보 최종 확인 {UPDATED_KO}</span><p class="answer">{p["answer"]}</p></div>'
+                  + f'<div class="page-body">{body}</div></div>' + calc
+                  + f'<section class="block"><div class="wrap"><div class="cta-band"><p>{sec["cta_text"]}</p><a href="{sec["base"]}#finder">{sec["cta"]}</a></div></div></section>'
+                  + f'<section class="block related"><div class="wrap"><h2>함께 보면 좋은 글</h2><ul>{rel}</ul><div class="sources" style="margin-top:20px"><strong>근거</strong><ul>{src}</ul></div></div></section>'
+                  + "</main>" + footer() + (VIDEO_JS if 'data-yt=' in body else "") + "</body></html>")
+            urls.append(p["path"])
     # 전체 가이드 홈
     cats = "".join((f'<li><a href="{c["href"]}"><b>{c["name"]}</b><span>{c["desc"]}</span></a></li>' if c["live"]
                     else f'<li><div class="soon"><b>{c["name"]}</b><span>{c["desc"]} · 준비 중</span></div></li>') for c in CATEGORIES)
-    write("/", head("키텐실 주방 가이드 | 오일병·주방용품 고르는 법", "키텐실이 만든 주방용품 구매 가이드. 오일병 용량·노즐·뚜껑 색 고르는 법과 맞춤 추천부터 차례로 안내합니다.", "/",
+    write("/", head("키텐실 주방 가이드 | 오일병·그라인더 등 주방용품 고르는 법", "키텐실이 만든 주방용품 구매 가이드. 오일병, 전동 그라인더 등 상품군별로 고르는 기준과 맞춤 추천을 안내합니다.", "/",
                     ld_for("/", "키텐실 주방 가이드", [], [("/", "키텐실 주방 가이드")]))
           + header("home") + '<main id="main"><section class="hub-hero"><div class="wrap-wide"><p class="eyebrow">키텐실 주방 가이드</p><h1>주방용품, 고르는 기준부터</h1>'
           + '<p class="lead">키텐실이 판매하는 주방용품을 어떤 기준으로 고르면 되는지, 질문에 답하면 무엇이 맞는지 알려드립니다.</p></div></section>'
           + f'<section class="block"><div class="wrap-wide"><h2>가이드</h2><ul class="cats">{cats}</ul></div></section></main>' + footer() + "</body></html>")
-    # 사이트맵
-    urls = ["/", "/oil-bottle-guide/"] + [p["path"] for p in PAGES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(os.path.dirname(__file__), "sitemap.xml"), "w", encoding="utf-8").write(sm)
-    # llms.txt
-    lines = ["# 키텐실 주방 가이드", "> 키텐실(Kitensil)이 판매하는 주방용품 구매 가이드. 운영: 주식회사 캔수.", "", "## 오일병 가이드",
-             f"- [오일병 고르는 법]({SITE}/oil-bottle-guide/): 병 7종·노즐 3종·뚜껑 18색 비교와 맞춤 추천"]
-    lines += [f"- [{p['h1']}]({SITE}{p['path']}): {p['answer']}" for p in PAGES]
-    lines += ["", "## 공식 판매처", "- [키텐실 공식몰](https://kitensil.co.kr/)", "- [네이버 키텐실 브랜드스토어](https://brand.naver.com/kitensil)", "- [쿠팡 키텐실 브랜드샵](https://shop.coupang.com/A00502501)", "", "## 키텐실 채널", "- [유튜브](https://www.youtube.com/@kitensil)", "- [인스타그램](https://www.instagram.com/kitensil/)"]
+    lines = ["# 키텐실 주방 가이드", "> 키텐실(Kitensil)이 판매하는 주방용품 구매 가이드. 운영: 주식회사 캔수.", ""]
+    for key, sec in SECTIONS.items():
+        lines += [f"## {sec['name']} 가이드", f"- [{sec['title']}]({SITE}{sec['base']}): {hubs[key]['desc']}"]
+        lines += [f"- [{p['h1']}]({SITE}{p['path']}): {p['answer']}" for p in PAGES if p["section"] == key]
+        lines.append("")
+    lines += ["## 공식 판매처", "- [키텐실 공식몰](https://kitensil.co.kr/)", "- [네이버 키텐실 브랜드스토어](https://brand.naver.com/kitensil)", "- [쿠팡 키텐실 브랜드샵](https://shop.coupang.com/A00502501)", "", "## 키텐실 채널", "- [유튜브](https://www.youtube.com/@kitensil)", "- [인스타그램](https://www.instagram.com/kitensil/)"]
     open(os.path.join(os.path.dirname(__file__), "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(f"pages: {len(urls)}")
 

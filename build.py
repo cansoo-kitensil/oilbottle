@@ -57,9 +57,14 @@ VERIFY = {"google-site-verification": "", "naver-site-verification": ""}
 # ---------------------------------------------------------------- 가이드 목록 (확장용)
 CATEGORIES = [
     {"name": "오일병", "desc": "병·노즐·18색 비교와 맞춤 추천", "href": "/oil-bottle-guide/", "live": True},
-    {"name": "전동 그라인더", "desc": "후추·깨 갈기, 충전식 고르는 법", "href": None, "live": False},
-    {"name": "채칼", "desc": "양배추·무 채썰기, 날 종류 비교", "href": None, "live": False},
-    {"name": "전동 칼갈이", "desc": "칼 종류별 연마 방법 고르기", "href": None, "live": False},
+    {"name": "전동 그라인더", "desc": "소금·후추 충전식 그라인더 고르는 법", "href": None, "live": False},
+    {"name": "양념통", "desc": "원터치 양념통·선반 세트로 양념 정리", "href": None, "live": False},
+    {"name": "쌀통", "desc": "밀폐 내열유리 쌀통과 보관용기 고르기", "href": None, "live": False},
+    {"name": "캠핑 양념통 세트", "desc": "100ml 오일병 8개와 전용 가방", "href": None, "live": False},
+    {"name": "전동 칼갈이", "desc": "프리미엄 전동 칼갈이 사용과 고르기", "href": None, "live": False},
+    {"name": "전동 거품기", "desc": "충전식 우유 거품기로 홈카페 만들기", "href": None, "live": False},
+    {"name": "치즈 그라인더", "desc": "치즈·견과류 전동 그라인더 사용법", "href": None, "live": False},
+    {"name": "블랙엣지 라인업", "desc": "내열유리 오일병·보관병 블랙엣지 에디션", "href": None, "live": False},
 ]
 
 OIL_TABS = [

@@ -1,0 +1,132 @@
+"""오일병 가이드 자동 테스트: python3 tests/run_tests.py (사이트 루트에서 실행)"""
+import http.server, threading, functools, os, sys, re, json
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8765
+Handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
+http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{PORT}/oil-bottle-guide/"
+OUT = os.path.join(ROOT, "tests", "out"); os.makedirs(OUT, exist_ok=True)
+
+results = []
+def check(name, cond, detail=""):
+    results.append((name, bool(cond), detail))
+    print(("PASS " if cond else "FAIL ") + name + (f" — {detail}" if detail else ""))
+
+def pick(page, value):
+    page.locator(f'[data-finder] .kt-option[data-value="{value}"]').click()
+
+def channels(page):
+    return page.eval_on_selector_all("[data-finder] .kt-buy-btn", "els=>els.map(e=>e.dataset.channel+':'+e.dataset.status)")
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    # 외부 이미지·폰트 요청은 막아서 오프라인에서도 테스트
+    def new_page(**kw):
+        ctx = b.new_context(**kw)
+        ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
+        return ctx.new_page()
+
+    # 0. JavaScript 없이 본문 읽기
+    ctx = b.new_context(java_script_enabled=False)
+    ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
+    pg = ctx.new_page(); pg.goto(URL)
+    txt = pg.inner_text("main")
+    for kw in ["오일병 고르는 법", "키텐실 by 시노글라스", "S캡", "G캡", "18", "100~170ml", "식기세척기", "650만 병"]:
+        check(f"JS 없이 본문에 '{kw}'", kw in txt)
+    check("JS 없이 상품 링크 122", pg.locator('a[href*="product_no=122"]').count() > 0)
+    ld = pg.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent")
+    check("구조화 데이터 JSON 파싱", json.loads(ld)["@graph"][2]["@type"] == "FAQPage")
+    check("canonical", pg.eval_on_selector('link[rel=canonical]', "e=>e.href") == "https://guide.kitensil.co.kr/oil-bottle-guide/")
+    ctx.close()
+
+    # 1. 소량용 오일병 (S-CAP 100ml)
+    pg = new_page(); pg.goto(URL)
+    errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.click("[data-start]")
+    pick(pg, "pour"); pick(pg, "small"); pick(pg, "SCAP100")
+    check("소량용: 결과 표시", pg.locator(".kt-result").count() == 1, pg.inner_text(".kt-step-title"))
+    check("소량용: 검토모드 네이버 버튼", channels(pg) == ["naver:provided"], str(channels(pg)))
+
+    # 2. 300ml 5개 세트
+    pg.click("text=처음부터"); pick(pg, "pour"); pick(pg, "multi"); pick(pg, "SET300")
+    check("300ml 세트: 병 수 표시", "5개" in pg.inner_text(".kt-spec"))
+    check("300ml 세트: 네이버 버튼", channels(pg) == ["naver:provided"], str(channels(pg)))
+
+    # 3. 자동개폐 G캡 → 색 3개만
+    pg.click("text=처음부터"); pick(pg, "pour"); pick(pg, "daily"); pick(pg, "I300"); pick(pg, "G")
+    cols = pg.eval_on_selector_all(".kt-option", "els=>els.map(e=>e.dataset.value)")
+    check("G캡: 색 3개+상관없음", cols == ["화이트", "블랙", "옐로우", "any"], str(cols))
+    pick(pg, "블랙")
+    check("G캡 블랙: 공식몰 버튼", channels(pg) == ["cafe24:verified"], str(channels(pg)))
+    check("G캡: 조합 확인 문구", pg.locator(".kt-caution").count() == 1)
+    pg.screenshot(path=os.path.join(OUT, "desktop_result_gcap.png"), full_page=False)
+
+    # 4. 이전 단계 변경 → 후속 선택 해제
+    pg.click("text=← 이전")  # 색 단계로
+    pg.click("text=← 이전")  # 노즐 단계로
+    check("이전: 노즐 단계 복귀", pg.locator('[data-step="nozzle"]').count() == 1)
+    pick(pg, "S")
+    cols = pg.eval_on_selector_all(".kt-option", "els=>els.length")
+    check("S캡 변경 후 색 18+1개", cols == 19, str(cols))
+    check("색 선택 해제됨", pg.evaluate("KT_FINDER.state().color") is None)
+
+    # 5. 추천 가능한 구매처 없음 (공식몰 미등록 색 '스카이')
+    pick(pg, "스카이")
+    check("미등록 색: 버튼 없음", channels(pg) == [])
+    check("미등록 색: 안내 문구", "스카이" in pg.inner_text(".kt-empty"))
+    pg.click("text=다른 색 고르기")
+    check("다른 색 고르기 → 색 단계", pg.locator('[data-step="color"]').count() == 1)
+    pick(pg, "any")
+    check("색상 상관없음: 공식몰 버튼", channels(pg) == ["cafe24:verified"])
+
+    # 6. 100ml 수직분사형
+    pg.click("text=처음부터"); pick(pg, "spray")
+    check("스프레이: 수직분사 표시", "수직분사" in pg.inner_text(".kt-spec"))
+    check("스프레이: 쿠팡 숨김, 네이버·공식몰", channels(pg) == ["naver:provided", "cafe24:verified"], str(channels(pg)))
+
+    # 7. 잘 모르겠어요 → 기본 S캡
+    pg.click("text=처음부터"); pick(pg, "pour"); pick(pg, "small"); pick(pg, "I170"); pick(pg, "unsure")
+    pick(pg, "any")
+    check("모르겠어요: S캡 추천 이유", "기본형" in pg.inner_text(".kt-why"))
+
+    # 8. 이벤트
+    ev =pg.evaluate("window.__ktEvents.map(e=>e.name)")
+    check("이벤트 start 1회", ev.count("oil_guide_start") == 1, str(ev))
+    check("이벤트 complete 기록", "oil_guide_complete" in ev)
+    pg.evaluate("document.querySelector('.kt-buy-btn').addEventListener('click',e=>e.preventDefault())")
+    pg.click(".kt-buy-btn")
+    last = pg.evaluate("window.__ktEvents[window.__ktEvents.length-1]")
+    check("이벤트 buy_click 값", last["name"] == "oil_buy_click" and last["params"]["channel"] == "cafe24" and last["params"]["recommendation_id"].startswith("i170-s"), json.dumps(last, ensure_ascii=False))
+    check("콘솔 오류 없음", not errors, str(errors))
+
+    # 9. 공개 모드: 검증 전 링크 숨김
+    pg2 = new_page(); pg2.add_init_script("Object.defineProperty(window,'KT_OIL',{configurable:true,set(v){v.mode='live';Object.defineProperty(window,'KT_OIL',{value:v,writable:true})}})")
+    pg2.goto(URL); pg2.click("[data-start]")
+    pick(pg2, "pour"); pick(pg2, "multi"); pick(pg2, "SET300")
+    check("공개 모드: 세트 미검증 링크 숨김", channels(pg2) == [])
+    check("공개 모드: 검토 배너 숨김", not pg2.is_visible(".review-banner"))
+    pg2.click("text=처음부터"); pick(pg2, "spray")
+    check("공개 모드: 스프레이 공식몰만", channels(pg2) == ["cafe24:verified"], str(channels(pg2)))
+
+    # 10. 모바일
+    pm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)
+    pm.goto(URL)
+    sw = pm.evaluate("document.documentElement.scrollWidth")
+    check("모바일: 가로 넘침 없음", sw <= 375, f"scrollWidth={sw}")
+    pm.screenshot(path=os.path.join(OUT, "mobile_top.png"))
+    pm.click("[data-start]"); pick(pm, "pour"); pick(pm, "daily")
+    pm.locator("[data-finder]").screenshot(path=os.path.join(OUT, "mobile_step_bottle.png"))
+    pick(pm, "O300"); pick(pm, "M"); pick(pm, "세이지")
+    pm.locator("[data-finder]").screenshot(path=os.path.join(OUT, "mobile_result.png"))
+    check("모바일: 결과 표시", pm.locator(".kt-result").count() == 1)
+    b.close()
+
+srv.shutdown()
+ok = sum(1 for r in results if r[1]); print(f"\n{ok}/{len(results)} 통과")
+with open(os.path.join(OUT, "results.json"), "w", encoding="utf-8") as f:
+    json.dump([{"name": n, "pass": p, "detail": d} for n, p, d in results], f, ensure_ascii=False, indent=1)
+sys.exit(0 if ok == len(results) else 1)

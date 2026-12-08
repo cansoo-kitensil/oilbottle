@@ -43,25 +43,25 @@ with sync_playwright() as p:
     check("canonical", pg.eval_on_selector('link[rel=canonical]', "e=>e.href") == "https://guide.kitensil.co.kr/oil-bottle-guide/")
     ctx.close()
 
-    # 1. 소량용 오일병 (S-CAP 100ml)
-    pg = new_page(); pg.goto(URL)
+    # 1. 소량용 오일병 (S-CAP 100ml) — 검토 모드로 강제해 '검토용' 링크까지 확인
+    pg = new_page(); pg.add_init_script("Object.defineProperty(window,'KT_OIL',{configurable:true,set(v){v.mode='review';Object.defineProperty(window,'KT_OIL',{value:v,writable:true})}})"); pg.goto(URL)
     errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.click("[data-start]")
     pick(pg, "pour"); pick(pg, "small"); pick(pg, "SCAP100")
     check("소량용: 결과 표시", pg.locator(".kt-result").count() == 1, pg.inner_text(".kt-step-title"))
-    check("소량용: 검토모드 네이버 버튼", channels(pg) == ["naver:provided"], str(channels(pg)))
+    check("소량용: 쿠팡·네이버·공식몰", channels(pg) == ["coupang:verified", "naver:verified", "cafe24:verified"], str(channels(pg)))
 
     # 2. 300ml 5개 세트
     pg.click("text=처음부터"); pick(pg, "pour"); pick(pg, "multi"); pick(pg, "SET300")
     check("300ml 세트: 병 수 표시", "5개" in pg.inner_text(".kt-spec"))
-    check("300ml 세트: 네이버 버튼", channels(pg) == ["naver:provided"], str(channels(pg)))
+    check("300ml 세트: 쿠팡·네이버(검토용)·공식몰", channels(pg) == ["coupang:verified", "naver:provided", "cafe24:verified"], str(channels(pg)))
 
     # 3. 자동개폐 G캡 → 색 3개만
     pg.click("text=처음부터"); pick(pg, "pour"); pick(pg, "daily"); pick(pg, "I300"); pick(pg, "G")
     cols = pg.eval_on_selector_all(".kt-option", "els=>els.map(e=>e.dataset.value)")
     check("G캡: 색 3개+상관없음", cols == ["화이트", "블랙", "옐로우", "any"], str(cols))
     pick(pg, "블랙")
-    check("G캡 블랙: 공식몰 버튼", channels(pg) == ["cafe24:verified"], str(channels(pg)))
+    check("G캡 블랙: 세 채널", channels(pg) == ["coupang:verified", "naver:verified", "cafe24:verified"], str(channels(pg)))
     check("G캡: 조합 확인 문구", pg.locator(".kt-caution").count() == 1)
     pg.screenshot(path=os.path.join(OUT, "desktop_result_gcap.png"), full_page=False)
 
@@ -76,17 +76,15 @@ with sync_playwright() as p:
 
     # 5. 추천 가능한 구매처 없음 (공식몰 미등록 색 '스카이')
     pick(pg, "스카이")
-    check("미등록 색: 버튼 없음", channels(pg) == [])
-    check("미등록 색: 안내 문구", "스카이" in pg.inner_text(".kt-empty"))
-    pg.click("text=다른 색 고르기")
-    check("다른 색 고르기 → 색 단계", pg.locator('[data-step="color"]').count() == 1)
+    check("공식몰 미등록 색: 공식몰만 숨김", channels(pg) == ["coupang:verified", "naver:verified"], str(channels(pg)))
+    pg.click("text=← 이전")
     pick(pg, "any")
-    check("색상 상관없음: 공식몰 버튼", channels(pg) == ["cafe24:verified"])
+    check("색상 상관없음: 세 채널", channels(pg) == ["coupang:verified", "naver:verified", "cafe24:verified"], str(channels(pg)))
 
     # 6. 100ml 수직분사형
     pg.click("text=처음부터"); pick(pg, "spray")
     check("스프레이: 수직분사 표시", "수직분사" in pg.inner_text(".kt-spec"))
-    check("스프레이: 쿠팡 숨김, 네이버·공식몰", channels(pg) == ["naver:provided", "cafe24:verified"], str(channels(pg)))
+    check("스프레이: 쿠팡·네이버(검토용)·공식몰", channels(pg) == ["coupang:verified", "naver:provided", "cafe24:verified"], str(channels(pg)))
 
     # 7. 잘 모르겠어요 → 기본 S캡
     pg.click("text=처음부터"); pick(pg, "pour"); pick(pg, "small"); pick(pg, "I170"); pick(pg, "unsure")
@@ -100,17 +98,26 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('.kt-buy-btn').addEventListener('click',e=>e.preventDefault())")
     pg.click(".kt-buy-btn")
     last = pg.evaluate("window.__ktEvents[window.__ktEvents.length-1]")
-    check("이벤트 buy_click 값", last["name"] == "oil_buy_click" and last["params"]["channel"] == "cafe24" and last["params"]["recommendation_id"].startswith("i170-s"), json.dumps(last, ensure_ascii=False))
+    check("이벤트 buy_click 값", last["name"] == "oil_buy_click" and last["params"]["channel"] == "coupang" and last["params"]["recommendation_id"].startswith("i170-s"), json.dumps(last, ensure_ascii=False))
     check("콘솔 오류 없음", not errors, str(errors))
 
     # 9. 공개 모드: 검증 전 링크 숨김
     pg2 = new_page(); pg2.add_init_script("Object.defineProperty(window,'KT_OIL',{configurable:true,set(v){v.mode='live';Object.defineProperty(window,'KT_OIL',{value:v,writable:true})}})")
     pg2.goto(URL); pg2.click("[data-start]")
     pick(pg2, "pour"); pick(pg2, "multi"); pick(pg2, "SET300")
-    check("공개 모드: 세트 미검증 링크 숨김", channels(pg2) == [])
+    check("공개 모드: 세트 미검증 네이버 숨김", channels(pg2) == ["coupang:verified", "cafe24:verified"], str(channels(pg2)))
     check("공개 모드: 검토 배너 숨김", not pg2.is_visible(".review-banner"))
     pg2.click("text=처음부터"); pick(pg2, "spray")
-    check("공개 모드: 스프레이 공식몰만", channels(pg2) == ["cafe24:verified"], str(channels(pg2)))
+    check("공개 모드: 스프레이 쿠팡·공식몰", channels(pg2) == ["coupang:verified", "cafe24:verified"], str(channels(pg2)))
+
+    # 9b. 구매처가 하나도 없는 조합
+    pg3 = new_page(); pg3.add_init_script("Object.defineProperty(window,'KT_OIL',{configurable:true,set(v){v.products.color.channels.naver.status='none';v.products.color.channels.coupang.status='none';Object.defineProperty(window,'KT_OIL',{value:v,writable:true})}})")
+    pg3.goto(URL); pg3.click("[data-start]")
+    pick(pg3, "pour"); pick(pg3, "daily"); pick(pg3, "I300"); pick(pg3, "S"); pick(pg3, "스카이")
+    check("구매처 없음: 버튼 없음", channels(pg3) == [])
+    check("구매처 없음: 안내 문구", "스카이" in pg3.inner_text(".kt-empty"))
+    pg3.click("text=다른 색 고르기")
+    check("다른 색 고르기 → 색 단계", pg3.locator('[data-step="color"]').count() == 1)
 
     # 10. 모바일
     pm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)

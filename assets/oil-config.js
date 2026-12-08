@@ -19,8 +19,8 @@
  * 기준일: 2026-12-08
  */
 window.KT_OIL = {
-  version: "2026-12-08-review",
-  mode: "review",
+  version: "2026-12-08-live",
+  mode: "live",
 
   channelOrder: ["coupang", "naver", "cafe24"],
   channelLabels: {
@@ -46,8 +46,8 @@ window.KT_OIL = {
           gcapColors: ["화이트","블랙","옐로우"],
           checkedAt: "2026-12-08"
         },
-        naver: { status: "none", url: "", note: "", checkedAt: "" },
-        coupang: { status: "none", url: "", note: "", checkedAt: "" }
+        naver: { status: "verified", url: "https://brand.naver.com/kitensil/products/11213809751", note: "키텐실 브랜드스토어 · 병·노즐·색 선택", checkedAt: "2026-12-08" },
+        coupang: { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵", checkedAt: "2026-12-08" }
       }
     },
     scap100: {
@@ -55,13 +55,13 @@ window.KT_OIL = {
       short: "S-CAP 100ml",
       channels: {
         naver: {
-          status: "provided",
+          status: "verified",
           url: "https://brand.naver.com/kitensil/products/11213809751",
           note: "100ml · S캡",
           checkedAt: "2026-12-08"
         },
-        cafe24: { status: "none", url: "", note: "", checkedAt: "" },
-        coupang: { status: "none", url: "", note: "", checkedAt: "" }
+        cafe24: { status: "verified", url: "https://kitensil.co.kr/product/list.html?cate_no=23&page=2", note: "공식몰 주방용품", checkedAt: "2026-12-08" },
+        coupang: { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵", checkedAt: "2026-12-08" }
       }
     },
     set170: {
@@ -71,8 +71,8 @@ window.KT_OIL = {
       setColors: "블랙·그레이·베이지·세이지·화이트",
       channels: {
         naver: { status: "provided", url: "https://brand.naver.com/kitensil/products/6395665272", note: "170ml × 5개", checkedAt: "2026-12-08" },
-        cafe24: { status: "none", url: "", note: "", checkedAt: "" },
-        coupang: { status: "none", url: "", note: "", checkedAt: "" }
+        cafe24: { status: "verified", url: "https://kitensil.co.kr/product/list.html?cate_no=23&page=2", note: "공식몰 주방용품", checkedAt: "2026-12-08" },
+        coupang: { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵", checkedAt: "2026-12-08" }
       }
     },
     set300: {
@@ -82,8 +82,8 @@ window.KT_OIL = {
       setColors: "블랙·그레이·베이지·세이지·화이트",
       channels: {
         naver: { status: "provided", url: "https://brand.naver.com/kitensil/products/6395649778", note: "300ml × 5개", checkedAt: "2026-12-08" },
-        cafe24: { status: "none", url: "", note: "", checkedAt: "" },
-        coupang: { status: "none", url: "", note: "", checkedAt: "" }
+        cafe24: { status: "verified", url: "https://kitensil.co.kr/product/list.html?cate_no=23&page=2", note: "공식몰 주방용품", checkedAt: "2026-12-08" },
+        coupang: { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵", checkedAt: "2026-12-08" }
       }
     },
     set500: {
@@ -93,8 +93,8 @@ window.KT_OIL = {
       setColors: "블랙·그레이·베이지·세이지·화이트",
       channels: {
         naver: { status: "provided", url: "https://brand.naver.com/kitensil/products/6563109123", note: "500ml × 5개", checkedAt: "2026-12-08" },
-        cafe24: { status: "none", url: "", note: "", checkedAt: "" },
-        coupang: { status: "none", url: "", note: "", checkedAt: "" }
+        cafe24: { status: "verified", url: "https://kitensil.co.kr/product/list.html?cate_no=23&page=2", note: "공식몰 주방용품", checkedAt: "2026-12-08" },
+        coupang: { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵", checkedAt: "2026-12-08" }
       }
     },
     spray: {
@@ -105,7 +105,7 @@ window.KT_OIL = {
       channels: {
         cafe24: { status: "verified", url: "https://kitensil.co.kr/product/detail.html?product_no=166", note: "100ml · 스노우화이트/샌드베이지", checkedAt: "2026-12-08" },
         naver: { status: "provided", url: "https://brand.naver.com/kitensil/products/13746451289", note: "100ml", checkedAt: "2026-12-08" },
-        coupang: { status: "none", url: "", note: "", checkedAt: "" }
+        coupang: { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵", checkedAt: "2026-12-08" }
       }
     }
   },

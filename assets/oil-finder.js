@@ -288,7 +288,7 @@
   function render(focus) {
     app.innerHTML = "";
     if (!started) {
-      app.appendChild(el("button", { type: "button", class: "kt-btn kt-btn-lg", "data-start": "", onclick: start, text: "내게 맞는 오일병 찾기 시작" }));
+      app.appendChild(el("button", { type: "button", class: "kt-btn kt-btn-lg", "data-start": "", onclick: function (e) { start(e); }, text: "내게 맞는 오일병 찾기 시작" }));
       return;
     }
     var s = steps();
@@ -303,15 +303,24 @@
     }
   }
 
-  function start(e) {
-    if (e) e.preventDefault();
-    if (!started) track(C.events.start, {});
+  function start(e, preset) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!started) track(C.events.start, preset ? { preset: Object.keys(preset).map(function (k) { return preset[k]; }).join("-") } : {});
     started = true;
-    state = {};
+    state = preset ? Object.assign({}, preset) : {};
+    var box = app.closest(".finder-panel") || app.parentNode;
+    if (box) box.classList.add("kt-started");
     render(true);
   }
 
   document.querySelectorAll("[data-start-link]").forEach(function (a) { a.addEventListener("click", start); });
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      var p = {};
+      try { p = JSON.parse(b.getAttribute("data-preset")); } catch (x) { p = {}; }
+      start(e, p);
+    });
+  });
   if (C.mode === "review") document.documentElement.classList.add("kt-review");
   render(false);
   window.KT_FINDER = { state: function () { return state; }, start: start };

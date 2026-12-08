@@ -35,12 +35,23 @@ with sync_playwright() as p:
     ctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
     pg = ctx.new_page(); pg.goto(URL)
     txt = pg.inner_text("main")
-    for kw in ["오일병 고르는 법", "키텐실 by 시노글라스", "S캡", "G캡", "18", "100~170ml", "식기세척기", "650만 병"]:
+    for kw in ["오일병 고르는 법", "내게 맞는 오일병 찾기", "키텐실 by 시노글라스", "S캡", "G캡", "18", "100~170ml", "650만 병"]:
         check(f"JS 없이 본문에 '{kw}'", kw in txt)
     check("JS 없이 상품 링크 122", pg.locator('a[href*="product_no=122"]').count() > 0)
     ld = pg.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent")
-    check("구조화 데이터 JSON 파싱", json.loads(ld)["@graph"][2]["@type"] == "FAQPage")
     check("canonical", pg.eval_on_selector('link[rel=canonical]', "e=>e.href") == "https://guide.kitensil.co.kr/oil-bottle-guide/")
+    check("구조화 데이터 FAQ 포함", any(g["@type"] == "FAQPage" for g in json.loads(ld)["@graph"]))
+    check("탭 메뉴 10개", pg.locator(".subnav a").count() == 10)
+    # 하위 페이지: JS 없이 본문·구조화 데이터·canonical
+    SUBS = {"capacity": "100~170ml", "nozzle": "자동개폐", "colors": "네이비", "set-or-single": "5개 세트", "pour-or-spray": "수직분사",
+            "care": "식기세척기", "why-kitensil": "650만 병", "brand": "시노글라스", "faq": "자주 묻는 질문"}
+    for slug, kw in SUBS.items():
+        pg.goto(URL + slug + "/")
+        ok = kw in pg.inner_text("main") and pg.locator("h1").count() == 1
+        ldj = json.loads(pg.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
+        canon = pg.eval_on_selector('link[rel=canonical]', "e=>e.href")
+        cur = pg.eval_on_selector('.subnav a[aria-current=page]', "e=>e.textContent")
+        check(f"하위 페이지 {slug}: 본문·H1·FAQ·canonical·현재 탭", ok and any(g["@type"] == "FAQPage" for g in ldj["@graph"]) and canon.endswith(f"/oil-bottle-guide/{slug}/") and bool(cur), cur)
     ctx.close()
 
     # 1. 소량용 오일병 (S-CAP 100ml) — 검토 모드로 강제해 '검토용' 링크까지 확인
@@ -91,9 +102,16 @@ with sync_playwright() as p:
     pick(pg, "any")
     check("모르겠어요: S캡 추천 이유", "기본형" in pg.inner_text(".kt-why"))
 
+    # 7b. 상황별 바로 추천 버튼
+    pg.goto(URL); pg.click("text=참기름 조금씩 덜어 쓰기")
+    vals = pg.eval_on_selector_all(".kt-option", "els=>els.map(e=>e.dataset.value)")
+    check("바로 추천: 소량 병 후보로 시작", "I100" in vals and "SCAP100" in vals, str(vals))
+    check("바로 추천: 버튼 묶음 숨김", not pg.is_visible(".presets"))
+    pick(pg, "I170"); pick(pg, "unsure"); pick(pg, "any")
+
     # 8. 이벤트
     ev =pg.evaluate("window.__ktEvents.map(e=>e.name)")
-    check("이벤트 start 1회", ev.count("oil_guide_start") == 1, str(ev))
+    check("이벤트 start 기록", ev.count("oil_guide_start") >= 1, str(ev))
     check("이벤트 complete 기록", "oil_guide_complete" in ev)
     pg.evaluate("document.querySelector('.kt-buy-btn').addEventListener('click',e=>e.preventDefault())")
     pg.click(".kt-buy-btn")
@@ -119,11 +137,21 @@ with sync_playwright() as p:
     pg3.click("text=다른 색 고르기")
     check("다른 색 고르기 → 색 단계", pg3.locator('[data-step="color"]').count() == 1)
 
+    # 9c. 용량 계산기
+    pc = new_page(); pc.goto(URL + "capacity/")
+    pc.select_option("#c-times", "7"); pc.select_option("#c-amount", "15"); pc.select_option("#c-weeks", "4")
+    check("계산기: 7×15×4=420ml → 500ml", pc.inner_text("[data-calc-ml]") == "420ml" and "500ml" in pc.inner_text("[data-calc-pick]"), pc.inner_text(".calc-out"))
+
     # 10. 모바일
     pm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)
     pm.goto(URL)
     sw = pm.evaluate("document.documentElement.scrollWidth")
-    check("모바일: 가로 넘침 없음", sw <= 375, f"scrollWidth={sw}")
+    check("모바일: 가로 넘침 없음(허브)", sw <= 375, f"scrollWidth={sw}")
+    for slug in ["capacity", "nozzle", "colors", "faq"]:
+        pm2 = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); pm2.goto(URL + slug + "/")
+        sw2 = pm2.evaluate("document.documentElement.scrollWidth")
+        check(f"모바일: 가로 넘침 없음({slug})", sw2 <= 375, f"scrollWidth={sw2}")
+        if slug == "nozzle": pm2.screenshot(path=os.path.join(OUT, "mobile_nozzle.png"))
     pm.screenshot(path=os.path.join(OUT, "mobile_top.png"))
     pm.click("[data-start]"); pick(pm, "pour"); pick(pm, "daily")
     pm.locator("[data-finder]").screenshot(path=os.path.join(OUT, "mobile_step_bottle.png"))

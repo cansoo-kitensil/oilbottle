@@ -239,3 +239,13 @@ tr:last-child td,tr:last-child th{border-bottom:0}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
   .gnav .hide-m{display:none}
 }
+
+/* 구매처 메뉴 */
+.shopmenu{position:relative}
+.shopmenu summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink-2);padding:6px 0}
+.shopmenu summary::-webkit-details-marker{display:none}
+.shopmenu summary:after{content:" ▾";font-size:11px}
+.shopmenu[open] summary{color:var(--ink)}
+.shopmenu ul{position:absolute;right:0;top:calc(100% + 8px);list-style:none;margin:0;padding:8px;background:var(--paper);border-radius:14px;box-shadow:0 12px 32px rgba(29,27,24,.16);min-width:200px;z-index:20}
+.shopmenu li a{display:block;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.shopmenu li a:hover{background:#f3eee6}

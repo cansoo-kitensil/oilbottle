@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-08"
 UPDATED_KO = "2026년 12월 8일"
-ASSET_V = "20261208-2"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261208-3"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -17,6 +17,11 @@ P166 = "https://kitensil.co.kr/product/detail.html?product_no=166"
 CATE = "https://kitensil.co.kr/product/list.html?cate_no=23"
 NAVER_COLOR = "https://brand.naver.com/kitensil/products/11213809751"
 COUPANG = "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false"
+
+SHOPS = [("키텐실 스마트스토어", "https://brand.naver.com/kitensil"),
+         ("쿠팡 키텐실 브랜드샵", "https://shop.coupang.com/A00502501"),
+         ("키텐실 공식몰", "https://kitensil.co.kr/")]
+SOCIAL = [("유튜브", "https://www.youtube.com/@kitensil"), ("인스타그램", "https://www.instagram.com/kitensil/")]
 
 # 검색 등록 후 받은 확인 코드를 여기에 넣으면 모든 페이지 <head>에 들어갑니다.
 VERIFY = {"google-site-verification": "", "naver-site-verification": ""}
@@ -349,7 +354,7 @@ def header(active):
     <nav class="gnav" aria-label="전체 메뉴">
       <a href="/oil-bottle-guide/"{' aria-current="page"' if active == "oil" else ''}>오일병</a>
       <a class="hide-m" href="/"{' aria-current="page"' if active == "home" else ''}>전체 가이드</a>
-      <a href="https://kitensil.co.kr/">공식몰</a>
+      <details class="shopmenu"><summary>구매처</summary><ul>{"".join(f'<li><a href="{h}" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul></details>
     </nav>
   </div>
 </header>'''
@@ -367,7 +372,8 @@ def footer():
   <div class="foot-grid">
     <div><h2>오일병 가이드</h2><ul>{oil}</ul></div>
     <div><h2>주방 가이드</h2><ul>{cats}</ul></div>
-    <div><h2>공식 판매처</h2><ul><li><a href="https://kitensil.co.kr/">키텐실 공식몰</a></li><li><a href="https://brand.naver.com/kitensil">네이버 키텐실 브랜드스토어</a></li><li><a href="https://shop.coupang.com/A00502501">쿠팡 키텐실 브랜드샵</a></li></ul></div>
+    <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}">{n}</a></li>' for n, h in SHOPS)}</ul>
+      <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
   </div>
   <p>이 가이드는 키텐실 상품을 바탕으로 작성했습니다. 정보 최종 확인 {UPDATED_KO}.</p>
   <p>키텐실 · 주식회사 캔수 · 고객센터 0507-1338-0615</p>
@@ -380,7 +386,8 @@ SCRIPTS = f'<script src="/assets/oil-config.js?v={ASSET_V}"></script>\n<script s
 def ld_for(path, name, faq, crumbs):
     graph = [
         {"@type": "Organization", "@id": "https://kitensil.co.kr/#org", "name": "키텐실", "alternateName": ["Kitensil", "키텐실 by 시노글라스"],
-         "url": "https://kitensil.co.kr/", "parentOrganization": {"@type": "Organization", "name": "주식회사 캔수"}},
+         "url": "https://kitensil.co.kr/", "parentOrganization": {"@type": "Organization", "name": "주식회사 캔수"},
+         "sameAs": [h for _, h in SOCIAL] + [h for _, h in SHOPS[:2]]},
         {"@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": name, "dateModified": UPDATED, "inLanguage": "ko",
          "publisher": {"@id": "https://kitensil.co.kr/#org"}},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (h, n) in enumerate(crumbs)]},
@@ -444,7 +451,7 @@ def build():
     lines = ["# 키텐실 주방 가이드", "> 키텐실(Kitensil)이 판매하는 주방용품 구매 가이드. 운영: 주식회사 캔수.", "", "## 오일병 가이드",
              f"- [오일병 고르는 법]({SITE}/oil-bottle-guide/): 병 7종·노즐 3종·뚜껑 18색 비교와 맞춤 추천"]
     lines += [f"- [{p['h1']}]({SITE}{p['path']}): {p['answer']}" for p in PAGES]
-    lines += ["", "## 공식 판매처", "- [키텐실 공식몰](https://kitensil.co.kr/)", "- [네이버 키텐실 브랜드스토어](https://brand.naver.com/kitensil)", "- [쿠팡 키텐실 브랜드샵](https://shop.coupang.com/A00502501)"]
+    lines += ["", "## 공식 판매처", "- [키텐실 공식몰](https://kitensil.co.kr/)", "- [네이버 키텐실 브랜드스토어](https://brand.naver.com/kitensil)", "- [쿠팡 키텐실 브랜드샵](https://shop.coupang.com/A00502501)", "", "## 키텐실 채널", "- [유튜브](https://www.youtube.com/@kitensil)", "- [인스타그램](https://www.instagram.com/kitensil/)"]
     open(os.path.join(os.path.dirname(__file__), "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(f"pages: {len(urls)}")
 

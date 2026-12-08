@@ -740,7 +740,7 @@ MW_HUB_BODY = f'''
   <h2>가이드에 나온 상품</h2>
   {prods([
     ("product/big/20261014/db303379ad72cc98a941830b1e7f2013.jpg", "50% 50%", "키텐실 전자레인지 멀티 쿠커", "밥·라면·찌개·달걀찜", [("cafe24", P167), ("naver", NAVER_MC), ("coupang", COUPANG)]),
-    ("upload/test/sandmaker/img/02.jpg", "50% 24%", "키텐실 미니 샌드위치 메이커", "전자레인지 3분 그릴드 샌드위치", [("naver", NAVER_SW), ("coupang", COUPANG)]),
+    ("upload/test/sandmaker/img/02.jpg", "50% 29%", "키텐실 미니 샌드위치 메이커", "전자레인지 3분 그릴드 샌드위치", [("naver", NAVER_SW), ("coupang", COUPANG)]),
   ])}
 </div></section>
 '''

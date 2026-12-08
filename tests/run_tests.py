@@ -187,7 +187,7 @@ with sync_playwright() as p:
     g.click("text=← 이전"); pick(g, "any")
     check("그라인더 색상 상관없음: 색 줄 없음", "색상" not in g.inner_text(".kt-spec"))
     g.click("text=처음부터"); pick(g, "sesame")
-    check("깨: 수동 그라인더 결과", "깨 그라인더" in g.inner_text(".kt-step-title") and len(channels(g)) == 3)
+    check("깨: 수동 그라인더 결과", "세라믹 그라인더" in g.inner_text(".kt-step-title") and len(channels(g)) == 3)
     g.click("text=처음부터"); pick(g, "cheese")
     check("치즈: 결과 2채널", "치즈" in g.inner_text(".kt-step-title") and len(channels(g)) == 2, str(channels(g)))
     g.goto(GURL); g.click("text=소금·후추 따로 2개")

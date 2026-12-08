@@ -274,3 +274,13 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 .cat-soon{color:#7d766c;font-weight:600}
 .cat-soon small{font-size:11px;margin-left:4px}
 .subnav{position:static}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;list-style:none;padding:0;margin:0}
+.prod{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:12px}
+.prod-main{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);min-width:0}
+.prod-main img{width:96px;height:96px;flex:none;border-radius:12px;object-fit:cover;background:#f1ece4}
+.prod-main strong{display:block;font-size:16px;line-height:1.35;margin-bottom:4px}
+.prod-main small{display:block;font-size:14px;color:var(--ink-2);line-height:1.45}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.ch{flex:1 1 auto;text-align:center;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:700;color:#fff;text-decoration:none;white-space:nowrap}
+.ch-coupang{background:#e5392f}.ch-naver{background:#03a84e}.ch-cafe24{background:var(--ink)}
+.ch:hover{filter:brightness(1.08)}

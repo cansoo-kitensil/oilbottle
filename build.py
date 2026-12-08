@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-08"
 UPDATED_KO = "2026년 12월 8일"
-ASSET_V = "20261208-10"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261208-11"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -67,6 +67,22 @@ CATEGORIES = [
     {"name": "블랙엣지 라인업", "desc": "내열유리 오일병·보관병 블랙엣지 에디션", "href": None, "live": False},
 ]
 
+IMGB = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/"
+CH_LABEL = {"coupang": "쿠팡", "naver": "네이버 스마트스토어", "cafe24": "공식몰"}
+def prods(items):
+    """items: (img, pos, name, desc, [(ch, url)])"""
+    li = []
+    for img, pos, name, desc, links in items:
+        main = links[0][1]
+        chips = "".join(f'<a class="ch ch-{c}" href="{u}" target="_blank" rel="noopener" data-buy="{c}" data-prod="{name}">{CH_LABEL[c]}</a>' for c, u in links)
+        li.append(f'<li class="prod"><a class="prod-main" href="{main}" target="_blank" rel="noopener" data-buy="{links[0][0]}" data-prod="{name}">'
+                  f'<img src="{IMGB}{img}" alt="{name}" width="96" height="96" loading="lazy" style="object-position:{pos}">'
+                  f'<span><strong>{name}</strong><small>{desc}</small></span></a><div class="chs">{chips}</div></li>')
+    return ('<ul class="prods">' + "".join(li) + '</ul>'
+            + '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy]");if(!a)return;'
+            + 'var p={channel:a.dataset.buy,product_id:a.dataset.prod,location:"product_list"};window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:"oil_buy_click"},p));if(window.gtag)gtag("event","oil_buy_click",p);});</script>')
+
+
 OIL_TABS = [
     ("/oil-bottle-guide/", "추천받기"),
     ("/oil-bottle-guide/capacity/", "용량"),
@@ -87,7 +103,7 @@ COLORS = [("블랙", "#1f1f1f"), ("그레이", "#9b9b9b"), ("크림 화이트", 
 
 SRC_DETAIL = "키텐실 공식몰 컬러 에디션 오일병 상품 상세와 제품 사양"
 SRC_SPRAY = "키텐실 공식몰 버티컬 오일스프레이 상품 상세"
-SRC_DECK = "키텐실(주식회사 캔수) 자체 집계 자료(2026년)"
+SRC_DECK = "키텐실(주식회사 캔수) 발표 기준, 2026년 5월"
 SRC_AS = "키텐실 구매고객 혜택 안내(평생 무상 교환)"
 SRC_QA = "키텐실 상품 상세 공식 Q&A"
 
@@ -213,12 +229,10 @@ HUB_BODY = f'''
 
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
-  <ul class="cards">
-    <li><a href="{P122}" target="_blank" rel="noopener"><strong>키텐실 시노글라스 컬러 에디션 오일병</strong><span>병 7종 · S·M·G캡 · 뚜껑 18색 라인업 · 키텐실 공식몰</span></a></li>
-    <li><a href="{P166}" target="_blank" rel="noopener"><strong>키텐실 버티컬 오일스프레이 100ml</strong><span>팬 위로 바로 뿌리는 수직분사 · 키텐실 공식몰</span></a></li>
-    <li><a href="{NAVER_COLOR}" target="_blank" rel="noopener"><strong>네이버 키텐실 브랜드스토어</strong><span>컬러 오일병 · 병·노즐·색 선택</span></a></li>
-    <li><a href="{COUPANG}" target="_blank" rel="noopener"><strong>쿠팡 키텐실 브랜드샵</strong><span>오일병·세트·오일스프레이</span></a></li>
-  </ul>
+  {prods([
+    ("product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg", "50% 50%", "키텐실 시노글라스 컬러 에디션 오일병", "병 7종 · S·M·G캡 · 뚜껑 18색", [("cafe24", P122), ("naver", NAVER_COLOR), ("coupang", COUPANG)]),
+    ("product/big/20261014/e4f81aae3065dc1b8e10a6614af446c0.jpg", "50% 50%", "키텐실 버티컬 오일스프레이 100ml", "팬 위로 바로 뿌리는 수직분사", [("cafe24", P166), ("coupang", COUPANG)]),
+  ])}
 </div></section>
 '''
 
@@ -373,8 +387,9 @@ P133 = "https://kitensil.co.kr/product/detail.html?product_no=133"
 P140 = "https://kitensil.co.kr/product/detail.html?product_no=140"
 P99 = "https://kitensil.co.kr/product/detail.html?product_no=99"
 NAVER_GRINDER = "https://brand.naver.com/kitensil/products/12106526174"
+NAVER_CERAMIC = "https://brand.naver.com/kitensil/products/10181678285"
 SRC_G = "키텐실 공식몰 충전식 전동 후추 그라인더 상품 상세"
-SRC_G99 = "키텐실 공식몰 통후추 소금 깨 그라인더 상품 정보"
+SRC_G99 = "키텐실 공식몰 세라믹 그라인더(통후추 소금 깨 그라인더) 상품 정보"
 SRC_GTV = "키텐실TV 공식 영상 설명"
 
 VIDEOS.update({
@@ -409,10 +424,10 @@ FAQ_G = [
     ("전동 후추 그라인더와 수동 그라인더는 무엇이 다른가요?", "전동 그라인더는 버튼만 누르면 갈려 한 손으로 쓸 수 있고, 수동 그라인더는 손으로 돌려 조금씩 갈 때 간편합니다. 통후추·소금을 자주 쓰면 전동, 깨처럼 가끔 조금씩 쓰면 수동이 맞습니다.", "/grinder-guide/manual/"),
     ("전동 그라인더는 충전식이 좋나요, 건전지식이 좋나요?", "충전식은 건전지를 바꿀 필요가 없고 본체가 가볍습니다. 키텐실 전동 그라인더는 USB-C 충전식이며, 상품 안내 기준 1회 완충(약 1시간)으로 6개월 이상 쓸 수 있습니다(사용 횟수에 따라 다름).", "/grinder-guide/electric/charging/"),
     ("후추 굵기를 조절할 수 있나요?", "키텐실 전동 그라인더는 본체 하단을 돌려 5단계로 입자 굵기를 맞춥니다. 내용물을 넣기 전에 굵기를 먼저 정하는 것이 좋습니다.", "/grinder-guide/electric/grind-size/"),
-    ("전동 그라인더에 무엇을 넣을 수 있나요?", "통후추와 히말라야 핑크솔트 같은 굵은 소금을 갈 수 있습니다. 깨는 수동 깨 그라인더(이지 그라인더), 경성 치즈와 견과류는 치즈&견과류 전동 그라인더가 맞습니다.", "/grinder-guide/"),
+    ("전동 그라인더에 무엇을 넣을 수 있나요?", "통후추와 히말라야 핑크솔트 같은 굵은 소금을 갈 수 있습니다. 깨는 키텐실 세라믹 그라인더, 경성 치즈와 견과류는 치즈&견과류 전동 그라인더가 맞습니다.", "/grinder-guide/"),
     ("키텐실 전동 그라인더 색상은 몇 가지인가요?", "애쉬 화이트, 매트 블랙, 메탈 그레이, 머스터드 옐로우, 딥 그린 5가지입니다.", "/grinder-guide/electric/colors/"),
     ("그라인더를 세척하거나 보관할 때 주의할 점은?", "충전 중에는 작동하지 않고, 충전할 때 외에는 충전 포트 마개를 끼워 먼지를 막습니다. 하단 전용 커버를 씌우면 가루 날림과 습기를 줄일 수 있습니다.", "/grinder-guide/electric/care/"),
-    ("깨는 어떤 그라인더로 가나요?", "통깨는 손으로 돌리는 키텐실 이지 그라인더로 조금씩 바로 갈아 쓰면 편합니다. 전동 깨 그라인더 90ml·40ml는 출시 예정입니다.", "/grinder-guide/sesame/"),
+    ("깨는 어떤 그라인더로 가나요?", "통깨는 손으로 돌리는 키텐실 세라믹 그라인더로 조금씩 바로 갈아 쓰면 편합니다. 전동 깨 그라인더 90ml·40ml는 출시 예정입니다.", "/grinder-guide/sesame/"),
     ("치즈 그라인더로 무엇을 갈 수 있나요?", "키텐실 치즈&견과류 전동 그라인더는 파르미지아노 레지아노, 그라나파다노 같은 경성 치즈와 둥글고 단단한 견과류를 갈 수 있습니다.", "/grinder-guide/cheese/"),
     ("전동 그라인더 크기와 무게는 어떻게 되나요?", "지름 3.8cm, 높이 15.4cm, 무게 164g이며 용기 용량은 28ml입니다.", "/grinder-guide/electric/"),
     ('전동 그라인더가 작동하지 않아요.', '충전 중에는 작동하지 않습니다. 충전 케이블을 뺐는지, 컨테이너를 잠금 표시에 맞춰 닫았는지 확인하세요.', '/grinder-guide/electric/care/'),
@@ -423,7 +438,7 @@ FAQ_G = [
     ('수동 그라인더 굵기는 어떻게 조절하나요?', '시노글라스 소금 후추 그라인더는 레버를 왼쪽으로 돌리면 굵게, 오른쪽으로 돌리면 곱게 갈립니다.', '/grinder-guide/manual/'),
     ('수동 그라인더도 식기세척기에 넣을 수 있나요?', '시노글라스 소금 후추 그라인더는 연마헤드까지 분리해 씻을 수 있고, 70도 이하라면 식기세척기와 열탕 소독이 가능합니다.', '/grinder-guide/manual/'),
     ('참깨를 그라인더에 그대로 넣어도 되나요?', '참깨와 산초는 잘 볶아 말린 뒤 넣고, 팔각은 잘게 부숴 넣는 것이 좋습니다.', '/grinder-guide/sesame/'),
-    ('전동 깨 그라인더도 있나요?', '키텐실 전동 깨 그라인더 90ml·40ml가 출시 예정입니다. 지금은 손으로 돌리는 이지 그라인더로 깨를 갈 수 있습니다.', '/grinder-guide/sesame/'),
+    ('전동 깨 그라인더도 있나요?', '키텐실 전동 깨 그라인더 90ml·40ml가 출시 예정입니다. 지금은 손으로 돌리는 세라믹 그라인더로 깨를 갈 수 있습니다.', '/grinder-guide/sesame/'),
     ('커피 그라인더도 있나요?', '키텐실 커피 그라인더는 출시 예정입니다.', '/grinder-guide/'),
 ]
 
@@ -473,7 +488,7 @@ G_HUB_BODY = f'''
   <ul class="topics">
     <li><a href="/grinder-guide/electric/"><b>전동 소금·후추 그라인더</b><span>버튼 한 번, USB-C 충전, 5가지 색</span><em>자세히 보기 →</em></a></li>
     <li><a href="/grinder-guide/manual/"><b>수동 소금·후추 그라인더</b><span>시노글라스 스테인리스 그라인더, 손으로 돌려 굵기 조절</span><em>자세히 보기 →</em></a></li>
-    <li><a href="/grinder-guide/sesame/"><b>깨 그라인더</b><span>수동 이지 그라인더 · 전동 90ml·40ml 출시 예정</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/grinder-guide/sesame/"><b>깨 그라인더</b><span>수동 세라믹 그라인더 · 전동 90ml·40ml 출시 예정</span><em>자세히 보기 →</em></a></li>
     <li><a href="/grinder-guide/cheese/"><b>치즈 그라인더</b><span>경성 치즈·견과류, 칼날 2종</span><em>자세히 보기 →</em></a></li>
     <li><div class="soon" style="display:block;height:100%;border-radius:16px;padding:18px"><b>커피 그라인더</b><span style="display:block;font-size:14px;color:var(--ink-2)">출시 예정</span></div></li>
   </ul>
@@ -489,13 +504,12 @@ G_HUB_BODY = f'''
 
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
-  <ul class="cards">
-    <li><a href="{P133}" target="_blank" rel="noopener"><strong>키텐실 충전식 전동 소금·후추 그라인더</strong><span>USB-C 충전 · 5단계 굵기 · 5가지 색 · 키텐실 공식몰</span></a></li>
-    <li><a href="{P140}" target="_blank" rel="noopener"><strong>전동 그라인더 전용 받침대</strong><span>2개를 나란히 세우는 2구 받침대 · 키텐실 공식몰</span></a></li>
-    <li><a href="{P18}" target="_blank" rel="noopener"><strong>시노글라스 소금 후추 그라인더</strong><span>수동 · 304 스테인리스·세라믹 연마심 · 키텐실 공식몰</span></a></li>
-    <li><a href="{P99}" target="_blank" rel="noopener"><strong>통후추 소금 깨 그라인더</strong><span>세라믹날 수동 · 화이트·블랙 · 키텐실 공식몰</span></a></li>
-    <li><a href="{NAVER_GRINDER}" target="_blank" rel="noopener"><strong>네이버 키텐실 브랜드스토어</strong><span>충전식 전동 그라인더</span></a></li>
-  </ul>
+  {prods([
+    ("product/big/20250716/e255957c81481d60644d8256fe9f7db6.jpg", "50% 50%", "키텐실 충전식 전동 소금·후추 그라인더", "USB-C 충전 · 5단계 굵기 · 5가지 색", [("cafe24", P133), ("naver", NAVER_GRINDER), ("coupang", COUPANG)]),
+    ("product/big/20250918/dfa8e40ea090d51eda7922970caa40b7.jpg", "50% 50%", "전동 그라인더 전용 받침대", "2개를 나란히 세우는 2구 받침대", [("cafe24", P140)]),
+    ("product/big/20240206/730e4f45a7c769ce7c7b19ab3f1ab63b.jpg", "50% 50%", "시노글라스 소금 후추 그라인더", "수동 · 304 스테인리스·세라믹 연마심", [("cafe24", P18)]),
+    ("product/big/20240412/47a393d9af196714d431ece5d50833e8.jpg", "50% 50%", "키텐실 세라믹 그라인더(깨갈이)", "세라믹날 수동 · 화이트·블랙 · 깨·통후추·소금", [("cafe24", P99), ("naver", NAVER_CERAMIC), ("coupang", COUPANG)]),
+  ])}
 </div></section>
 '''
 
@@ -580,11 +594,11 @@ add("/grinder-guide/manual/",
     [SRC_G18, SRC_G], section="grinder", faq_src=FAQ_G, label="수동 소금·후추 그라인더")
 
 add("/grinder-guide/sesame/",
-    "깨 그라인더 | 수동 이지 그라인더·전동 깨 그라인더 출시 예정 | 키텐실",
+    "깨 그라인더 | 수동 세라믹 그라인더·전동 깨 그라인더 출시 예정 | 키텐실",
     "통깨를 바로 갈아 쓰는 키텐실 세라믹날 수동 그라인더. 손으로 굵기 조절, 화이트·블랙. 깨 외에 통후추·소금도.",
-    "깨 그라인더", "통깨를 조금씩 바로 갈아 나물·무침에 뿌리려면 손으로 돌리는 키텐실 이지 그라인더가 간편합니다. 전동 깨 그라인더 90ml·40ml는 출시 예정입니다.",
-    table("이지 그라인더(수동 깨 그라인더)", ["항목", "내용"], [
-        ["방식", "수동, 세라믹날"], ["굵기", "손으로 조절"], ["색상", "화이트, 블랙"], ["재료", "통깨, 통후추, 소금"]], row_head=True)
+    "깨 그라인더", "통깨를 조금씩 바로 갈아 나물·무침에 뿌리려면 손으로 돌리는 키텐실 세라믹 그라인더가 간편합니다. 전동 깨 그라인더 90ml·40ml는 출시 예정입니다.",
+    table("키텐실 세라믹 그라인더(수동 깨갈이)", ["항목", "내용"], [
+        ["방식", "수동, 고급 세라믹날"], ["굵기", "손으로 조절"], ["색상", "화이트, 블랙 (1개 또는 2개 구성)"], ["재료", "통깨, 통후추, 소금"]], row_head=True)
     + '<h2>전동 깨 그라인더 · 출시 예정</h2><p>버튼으로 가는 전동 깨 그라인더가 <b>90ml</b>, <b>40ml</b> 두 가지 용량으로 출시될 예정입니다. 출시되면 이 페이지에 사양과 구매처를 추가합니다.</p>'
     + '<h2>깨를 바로 갈아 쓰면</h2><ul class="checks"><li>먹기 직전에 갈아 고소한 향을 살릴 수 있습니다.</li><li>필요한 만큼만 갈아 쓰면 남는 깨가 줄어듭니다.</li></ul>'
     + video("gv9Uucp_1Ys"),
@@ -724,12 +738,10 @@ MW_HUB_BODY = f'''
 
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
-  <ul class="cards">
-    <li><a href="{P167}" target="_blank" rel="noopener"><strong>키텐실 전자레인지 멀티 쿠커</strong><span>밥·라면·찌개·달걀찜 · 키텐실 공식몰</span></a></li>
-    <li><a href="{NAVER_MC}" target="_blank" rel="noopener"><strong>멀티 쿠커 · 네이버</strong><span>키텐실 브랜드스토어</span></a></li>
-    <li><a href="{NAVER_SW}" target="_blank" rel="noopener"><strong>미니 샌드위치 메이커 · 네이버</strong><span>전자레인지 3분 · 키텐실 브랜드스토어</span></a></li>
-    <li><a href="{COUPANG}" target="_blank" rel="noopener"><strong>쿠팡 키텐실 브랜드샵</strong><span>멀티 쿠커 · 샌드위치 메이커</span></a></li>
-  </ul>
+  {prods([
+    ("product/big/20261014/db303379ad72cc98a941830b1e7f2013.jpg", "50% 50%", "키텐실 전자레인지 멀티 쿠커", "밥·라면·찌개·달걀찜", [("cafe24", P167), ("naver", NAVER_MC), ("coupang", COUPANG)]),
+    ("upload/test/sandmaker/img/02.jpg", "50% 24%", "키텐실 미니 샌드위치 메이커", "전자레인지 3분 그릴드 샌드위치", [("naver", NAVER_SW), ("coupang", COUPANG)]),
+  ])}
 </div></section>
 '''
 
@@ -950,7 +962,7 @@ def build():
               head(h["title"], h["desc"], sec["base"], ld_for(sec["base"], sec["title"], hub_faq, base, h["vids"]), og_img=h["img"])
               + header(key) + subnav(sec["base"], key) + '<main id="main">'
               + f'<div class="wrap-wide">{crumbs_html(base)}</div>' + h["body"]
-              + f'<section class="block"><div class="wrap-wide"><div class="cta-band"><p>{h["again"]}</p><a href="#finder">추천 다시 받기</a></div><p class="sources" style="margin-top:20px">정보 최종 확인 {UPDATED_KO} · 근거: {h["src"]}</p></div></section>'
+              + f'<section class="block"><div class="wrap-wide"><div class="cta-band"><p>{h["again"]}</p><a href="#finder">추천 다시 받기</a></div><p class="sources" style="margin-top:20px">정보 최종 확인 {UPDATED_KO} · 출처: {h["src"]}</p></div></section>'
               + "</main>" + footer() + sec["scripts"] + VIDEO_JS + "</body></html>")
         urls.append(sec["base"])
         for p in [x for x in PAGES if x["section"] == key]:
@@ -961,14 +973,15 @@ def build():
             body = p["body"].replace("{CALC}", "")
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
-            src = "".join(f"<li>{x}</li>" for x in p["sources"])
+            SRC_URL = {SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
+            src = "".join((f'<li><a href="{SRC_URL[x]}" target="_blank" rel="noopener">{x}</a></li>' if x in SRC_URL else f"<li>{x}</li>") for x in p["sources"])
             write(p["path"],
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])
                   + header(key) + subnav(p["path"], key) + '<main id="main">'
                   + f'<div class="wrap">{crumbs_html(crumbs)}{sub}<div class="page-head"><h1>{p["h1"]}</h1><span class="verified">정보 최종 확인 {UPDATED_KO}</span><p class="answer">{p["answer"]}</p></div>'
                   + f'<div class="page-body">{body}</div></div>' + calc
                   + f'<section class="block"><div class="wrap"><div class="cta-band"><p>{sec["cta_text"]}</p><a href="{sec["base"]}#finder">{sec["cta"]}</a></div></div></section>'
-                  + f'<section class="block related"><div class="wrap"><h2>함께 보면 좋은 글</h2><ul>{rel}</ul><div class="sources" style="margin-top:20px"><strong>근거</strong><ul>{src}</ul></div></div></section>'
+                  + f'<section class="block related"><div class="wrap"><h2>함께 보면 좋은 글</h2><ul>{rel}</ul><div class="sources" style="margin-top:20px"><strong>출처</strong><ul>{src}</ul></div></div></section>'
                   + "</main>" + footer() + (VIDEO_JS if 'data-yt=' in body else "") + "</body></html>")
             urls.append(p["path"])
     # 전체 가이드 홈

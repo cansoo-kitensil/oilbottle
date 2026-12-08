@@ -42,7 +42,7 @@
         reasons: ["소금과 후추를 따로 담으면 맛이 섞이지 않고, 굵기도 각각 맞출 수 있습니다.", "색을 다르게 고르면 소금과 후추를 한눈에 구분할 수 있습니다.", "2개를 나란히 세워 두려면 전용 2구 받침대를 함께 쓰면 가루가 떨어져도 깔끔합니다."],
         extra: { text: "두 개를 세워 둘 전용 받침대(2구)는 따로 판매합니다.", label: "받침대 보기", url: "https://kitensil.co.kr/product/detail.html?product_no=140" },
         channels: PEPPER_CH },
-      sesame: { title: "키텐실 통후추 소금 깨 그라인더 (세라믹날)", lines: ["수동 그라인더", "색상 화이트·블랙"],
+      sesame: { title: "키텐실 세라믹 그라인더 (깨갈이)", lines: ["수동 그라인더", "색상 화이트·블랙"],
         reasons: ["깨는 조금씩 바로 갈아 쓰는 경우가 많아, 손으로 돌리는 수동 그라인더가 간편합니다.", "세라믹 날을 쓰고, 손으로 입자 굵기를 조절할 수 있습니다."],
         channels: {
           cafe24: { status: "verified", url: "https://kitensil.co.kr/product/detail.html?product_no=99", note: "화이트·블랙, 2개 구성" },

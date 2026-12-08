@@ -9,6 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-08"
 UPDATED_KO = "2026년 12월 8일"
+ASSET_V = "20261208-2"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -334,7 +335,7 @@ def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image
 <meta property="article:modified_time" content="{UPDATED}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="{FONT}">
-<link rel="stylesheet" href="/assets/guide.css">
+<link rel="stylesheet" href="/assets/guide.css?v={ASSET_V}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>'''
 
@@ -373,7 +374,7 @@ def footer():
 </div></footer>'''
 
 
-SCRIPTS = '<script src="/assets/oil-config.js"></script>\n<script src="/assets/oil-finder.js" defer></script>'
+SCRIPTS = f'<script src="/assets/oil-config.js?v={ASSET_V}"></script>\n<script src="/assets/oil-finder.js?v={ASSET_V}" defer></script>'
 
 
 def ld_for(path, name, faq, crumbs):

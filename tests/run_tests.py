@@ -191,6 +191,34 @@ with sync_playwright() as p:
     gm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); gm.goto(GURL)
     check("그라인더 모바일 넘침 없음", gm.evaluate("document.documentElement.scrollWidth") <= 375)
     gm.screenshot(path=os.path.join(OUT, "grinder_mobile.png"))
+
+    # 12. 전자레인지 조리 가이드
+    MURL = f"http://127.0.0.1:{PORT}/microwave-cooking-guide/"
+    mctx = b.new_context(java_script_enabled=False); mctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
+    mp = mctx.new_page(); mp.goto(MURL)
+    mt = mp.inner_text("main")
+    for kw in ["전자레인지 조리도구 고르는 법", "멀티 쿠커", "샌드위치 메이커", "식기세척기"]:
+        check(f"전자레인지 JS 없이 '{kw}'", kw in mt)
+    check("전자레인지 탭 8개", mp.locator(".subnav a").count() == 8)
+    for slug, kw in {"multi-cooker": "HEATWAVE", "sandwich-maker": "3분", "menu": "달걀찜", "single-household": "자취", "safety": "1200W", "care": "LFGB", "faq": "자주 묻는 질문"}.items():
+        mp.goto(MURL + slug + "/")
+        ldj = json.loads(mp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
+        check(f"전자레인지 {slug}: 본문·FAQ 구조화", kw in mp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+    mctx.close()
+    m = new_page(); merr = []; m.on("pageerror", lambda e: merr.append(str(e))); m.goto(MURL)
+    m.click("[data-start]"); pick(m, "meal"); pick(m, "solo")
+    check("멀티쿠커 결과 3채널", "멀티 쿠커" in m.inner_text(".kt-step-title") and len(channels(m)) == 3, str(channels(m)))
+    m.click("text=처음부터"); pick(m, "snack"); pick(m, "kids")
+    check("샌드위치 결과 2채널·간식 이유", "샌드위치" in m.inner_text(".kt-step-title") and len(channels(m)) == 2 and "붕어빵" in m.inner_text(".kt-why"))
+    m.click("text=처음부터"); pick(m, "both"); pick(m, "camp")
+    check("둘 다 결과", "+" in m.inner_text(".kt-step-title"))
+    m.goto(MURL); m.click("text=출근 전 3분 아침")
+    check("전자레인지 바로 추천 → 결과", m.locator(".kt-result").count() == 1)
+    check("전자레인지 콘솔 오류 없음", not merr, str(merr))
+    for path in ["", "safety/"]:
+        mm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); mm.goto(MURL + path)
+        check(f"전자레인지 모바일 넘침 없음({path or 'hub'})", mm.evaluate("document.documentElement.scrollWidth") <= 375, str(mm.evaluate("document.documentElement.scrollWidth")))
+        if not path: mm.screenshot(path=os.path.join(OUT, "mw_mobile.png"))
     b.close()
 
 srv.shutdown()

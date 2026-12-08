@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-08"
 UPDATED_KO = "2026년 12월 8일"
-ASSET_V = "20261208-5"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261208-7"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -58,6 +58,7 @@ VERIFY = {"google-site-verification": "", "naver-site-verification": ""}
 CATEGORIES = [
     {"name": "오일병", "desc": "병·노즐·18색 비교와 맞춤 추천", "href": "/oil-bottle-guide/", "live": True},
     {"name": "전동 그라인더", "desc": "소금·후추 충전식 그라인더 고르는 법과 맞춤 추천", "href": "/grinder-guide/", "live": True},
+    {"name": "전자레인지 조리", "desc": "멀티 쿠커·미니 샌드위치 메이커 고르는 법과 맞춤 추천", "href": "/microwave-cooking-guide/", "live": True},
     {"name": "양념통", "desc": "원터치 양념통·선반 세트로 양념 정리", "href": None, "live": False},
     {"name": "쌀통", "desc": "밀폐 내열유리 쌀통과 보관용기 고르기", "href": None, "live": False},
     {"name": "캠핑 양념통 세트", "desc": "100ml 오일병 8개와 전용 가방", "href": None, "live": False},
@@ -553,6 +554,205 @@ add("/grinder-guide/faq/",
     [("/grinder-guide/", "내게 맞는 그라인더 추천받기")],
     [SRC_G, SRC_G99, SRC_GTV], faq_urls=[u for _, _, u in FAQ_G], section="grinder", faq_src=FAQ_G)
 
+
+# ---------------------------------------------------------------- 전자레인지 조리 가이드
+IMG_MC = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20261014/db303379ad72cc98a941830b1e7f2013.jpg"
+P167 = "https://kitensil.co.kr/product/detail.html?product_no=167"
+NAVER_MC = "https://brand.naver.com/kitensil/products/13763884540"
+NAVER_SW = "https://brand.naver.com/kitensil/products/12200574531"
+RECIPE = "https://buly.kr/DwGxUpq"
+SRC_MC = "키텐실 공식몰 전자레인지 멀티 쿠커 상품 상세와 경고·주의사항"
+SRC_SW = "키텐실 전자레인지 3분 미니 샌드위치 메이커 상품 상세"
+
+VIDEOS.update({
+    "BZa2QZ6e7zY": ("[키텐실] 전자레인지 멀티 쿠커 | 제품 사용 가이드", "불 없이 전자레인지 하나로 밥, 찌개, 라면, 계란찜까지. 실리콘 밀착 링과 스팀홀, 내열 손잡이", "2026-09-13T23:46:43-07:00", 51),
+    "bMcIvcDgpec": ("키텐실 전자레인지 멀티 쿠커", "전자레인지 멀티 쿠커 소개 영상", "2026-08-26T01:10:29-07:00", 12),
+    "SQUFKPFmIFc": ("키텐실 미니 샌드위치 메이커(핑크)", "전자레인지 미니 샌드위치 메이커 소개 영상", "2026-01-13T21:02:04-08:00", 20),
+})
+
+MW_TABS = [
+    ("/microwave-cooking-guide/", "추천받기"),
+    ("/microwave-cooking-guide/multi-cooker/", "멀티 쿠커"),
+    ("/microwave-cooking-guide/sandwich-maker/", "샌드위치 메이커"),
+    ("/microwave-cooking-guide/menu/", "메뉴·레시피"),
+    ("/microwave-cooking-guide/single-household/", "1인 가구·자취"),
+    ("/microwave-cooking-guide/safety/", "사용 주의사항"),
+    ("/microwave-cooking-guide/care/", "세척·안전 인증"),
+    ("/microwave-cooking-guide/faq/", "자주 묻는 질문"),
+]
+
+FAQ_MW = [
+    ("전자레인지로 밥을 지을 수 있나요?", "키텐실 전자레인지 멀티 쿠커는 전자레인지의 열을 품어 솥처럼 익히는 구조라 밥을 지을 수 있고, 라면·찌개·떡볶이·삶은 달걀·달걀찜도 만들 수 있습니다.", "/microwave-cooking-guide/multi-cooker/"),
+    ("전자레인지 샌드위치 메이커는 몇 분이면 되나요?", "키텐실 미니 샌드위치 메이커는 식빵 한 장과 재료를 넣고 잠근 뒤 전자레인지에서 3분이면 됩니다.", "/microwave-cooking-guide/sandwich-maker/"),
+    ("멀티 쿠커와 샌드위치 메이커 중 무엇을 살까요?", "밥·라면·찌개 같은 한 끼를 만들려면 멀티 쿠커, 토스트·샌드위치·간식을 만들려면 샌드위치 메이커가 맞습니다. 둘 다 전자레인지 전용입니다.", "/microwave-cooking-guide/"),
+    ("전자레인지 조리도구도 식기세척기에 넣을 수 있나요?", "네. 멀티 쿠커는 본체·뚜껑·손잡이까지, 샌드위치 메이커는 실리콘 외피와 팬을 분리해 모두 식기세척기에 넣을 수 있습니다. 충분히 식힌 뒤 세척하세요.", "/microwave-cooking-guide/care/"),
+    ("몇 W 전자레인지에서 쓸 수 있나요?", "멀티 쿠커는 최대 1200W 출력 전자레인지에서 쓰도록 설계되었습니다. 1200W를 넘는 전자레인지는 출력을 낮춰 쓰고, 한 번에 15분 넘게 연속 사용하지 않습니다.", "/microwave-cooking-guide/safety/"),
+    ("자취생에게 필요한 전자레인지 조리도구는?", "불 없이 밥과 라면을 해결하려면 멀티 쿠커, 아침 토스트를 간단히 하려면 샌드위치 메이커가 맞습니다. 둘 다 조리한 그대로 먹거나 분리 세척할 수 있어 설거지가 줄어듭니다.", "/microwave-cooking-guide/single-household/"),
+    ("전자레인지로 어떤 요리를 할 수 있나요?", "멀티 쿠커로는 쌀밥, 라면, 떡볶이, 순두부찌개, 삶은 달걀, 달걀찜을, 샌드위치 메이커로는 그릴드 샌드위치, 핫도그 식빵, 가래떡 구이, 붕어빵 같은 간식을 만들 수 있습니다.", "/microwave-cooking-guide/menu/"),
+    ("전자레인지 조리도구 소재는 안전한가요?", "키텐실은 멀티 쿠커에 식약처 안전성 확인, LFGB 식품 접촉 안전기준 통과, BPA·PFOS·PFOA 불검출을, 샌드위치 메이커에 FDA·LFGB 인증서와 유해물질 미검출 시험 결과를 안내합니다.", "/microwave-cooking-guide/care/"),
+]
+
+MW_HUB_BODY = f'''
+<section class="hub-hero"><div class="wrap-wide">
+  <p class="eyebrow">키텐실 전자레인지 조리 가이드</p>
+  <h1>전자레인지 조리도구 고르는 법</h1>
+  <p class="lead">불 없이 전자레인지 하나로 밥부터 간식까지. 무엇을 만들지 고르면 맞는 조리도구를 알려드려요.</p>
+  <div class="finder-hero" id="finder">
+    <div class="finder-photo">
+      <img src="{IMG_MC}" alt="키텐실 전자레인지 멀티 쿠커" width="1000" height="1000" fetchpriority="high">
+      <span class="tag">멀티 쿠커 · 미니 샌드위치 메이커</span>
+    </div>
+    <div class="finder-panel">
+      <h2>내게 맞는 전자레인지 조리도구 찾기</h2>
+      <p class="finder-intro">질문 두 개에 답하면 맞는 조리도구와 추천 이유를 보여드립니다. 개인정보는 묻지 않습니다.</p>
+      <div data-tree-finder aria-live="polite"><noscript><p>추천 도구는 JavaScript가 필요합니다. 위 메뉴의 주제별 안내를 참고해 주세요.</p></noscript></div>
+      <div class="presets">
+        <p>이런 분께 바로 추천</p>
+        <ul>
+          <li><button type="button" data-tree-preset="meal,solo">자취 한 끼 해결</button></li>
+          <li><button type="button" data-tree-preset="snack,work">출근 전 3분 아침</button></li>
+          <li><button type="button" data-tree-preset="snack,kids">아이 간식</button></li>
+          <li><button type="button" data-tree-preset="both,camp">캠핑·차박</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>두 가지로 나눠 생각하세요</h2>
+  <div class="table-wrap"><table><caption>멀티 쿠커와 샌드위치 메이커 비교</caption>
+    <thead><tr><th scope="col"></th><th scope="col">전자레인지 멀티 쿠커</th><th scope="col">미니 샌드위치 메이커</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">만드는 것</th><td>밥, 라면, 찌개, 떡볶이, 삶은 달걀, 달걀찜</td><td>그릴드 샌드위치, 핫도그 식빵, 가래떡 구이, 붕어빵</td></tr>
+      <tr><th scope="row">조리 방식</th><td>재료를 담고 뚜껑을 닫아 전자레인지에</td><td>재료를 넣고 잠가서 전자레인지 3분</td></tr>
+      <tr><th scope="row">크기·무게</th><td>24 × 16 × 15cm</td><td>16.2 × 10.9 × 5.3cm, 약 380g</td></tr>
+      <tr><th scope="row">세척</th><td>전 부품 식기세척기 가능</td><td>모든 부품 분리, 식기세척기 가능</td></tr>
+      <tr><th scope="row">코팅</th><td>PTFE 논스틱 코팅</td><td>논스틱 테프론 코팅</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>영상으로 보기</h2>
+  <div class="videos">{video("BZa2QZ6e7zY")}{video("SQUFKPFmIFc")}</div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>주제별로 알아보기</h2>
+  <ul class="topics">
+    <li><a href="/microwave-cooking-guide/multi-cooker/"><b>전자레인지 멀티 쿠커</b><span>밥·라면·찌개를 전자레인지로 만드는 원리와 특징</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/microwave-cooking-guide/sandwich-maker/"><b>미니 샌드위치 메이커</b><span>3분 그릴드 샌드위치, 겉바속촉의 이유</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/microwave-cooking-guide/menu/"><b>메뉴·레시피</b><span>무엇을 만들 수 있나, 공식 레시피 모음</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/microwave-cooking-guide/single-household/"><b>1인 가구·자취</b><span>불 없이 한 끼, 설거지 줄이기</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/microwave-cooking-guide/safety/"><b>사용 주의사항</b><span>출력(W), 조리 시간, 꺼낼 때 주의</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/microwave-cooking-guide/care/"><b>세척·안전 인증</b><span>식기세척기, 코팅, 시험·인증</span><em>자세히 보기 →</em></a></li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>많이 묻는 질문</h2>
+  <div class="quick">
+    {"".join(f'<details><summary>{q}</summary><p>{a} <a href="{u}">자세히 보기</a></p></details>' for q, a, u in FAQ_MW[:5])}
+  </div>
+  <a class="more" href="/microwave-cooking-guide/faq/">질문 더 보기 →</a>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>가이드에 나온 상품</h2>
+  <ul class="cards">
+    <li><a href="{P167}" target="_blank" rel="noopener"><strong>키텐실 전자레인지 멀티 쿠커</strong><span>밥·라면·찌개·달걀찜 · 키텐실 공식몰</span></a></li>
+    <li><a href="{NAVER_MC}" target="_blank" rel="noopener"><strong>멀티 쿠커 · 네이버</strong><span>키텐실 브랜드스토어</span></a></li>
+    <li><a href="{NAVER_SW}" target="_blank" rel="noopener"><strong>미니 샌드위치 메이커 · 네이버</strong><span>전자레인지 3분 · 키텐실 브랜드스토어</span></a></li>
+    <li><a href="{COUPANG}" target="_blank" rel="noopener"><strong>쿠팡 키텐실 브랜드샵</strong><span>멀티 쿠커 · 샌드위치 메이커</span></a></li>
+  </ul>
+</div></section>
+'''
+
+add("/microwave-cooking-guide/multi-cooker/",
+    "전자레인지 밥솥·멀티 쿠커: 밥, 라면, 찌개까지 | 키텐실",
+    "키텐실 전자레인지 멀티 쿠커는 알루미늄 도금 강판이 마이크로파를 열로 바꿔 솥처럼 익히는 구조. 밥 짓기, 라면, 찌개, 달걀찜을 불 없이.",
+    "전자레인지 멀티 쿠커", "전자레인지에 재료를 담아 돌리기만 하면 밥, 라면, 찌개, 떡볶이, 삶은 달걀, 달걀찜까지 만들 수 있는 조리용기입니다.",
+    '<h2>어떻게 전자레인지로 밥이 될까요?</h2><p>본체와 뚜껑에 쓰인 알루미늄 도금 강판이 마이크로파를 열에너지로 바꿔, 냄비처럼 음식 전체를 골고루 익힙니다(HEATWAVE 발열 구조). 단순히 데우는 것을 넘어 밥을 짓고 국물을 끓이고 찌고 삶을 수 있습니다.</p>'
+    + table("멀티 쿠커 구조", ["부분", "역할"], [
+        ["실리콘 밀착 링", "뚜껑과 본체를 밀착해 내부 열과 수분 손실을 막음"],
+        ["스팀홀 3개", "과도한 증기를 빼서 끓어 넘치지 않도록 도움"],
+        ["PTFE 논스틱 코팅", "음식물이 잘 눌어붙지 않아 세척이 쉬움"],
+        ["내열 손잡이·보조 그립", "조리 후 뜨거운 본체를 안정적으로 옮김"],
+        ["실리콘 바닥", "미끄러짐 없이 안정적으로 놓임"]], row_head=True)
+    + table("제품 사양", ["항목", "내용"], [["크기", "24 × 16 × 15cm"], ["색상", "베이지"], ["재질", "금속제(불소수지도장·도자기도장), 고무제"], ["전자레인지", "최대 1200W 출력용"], ["원산지", "중국 · 수입판매 (주)캔수"]], row_head=True)
+    + '<h2>조리한 그대로 식탁에</h2><p>조리가 끝나면 그릇에 옮기지 않고 멀티 쿠커 그대로 먹을 수 있어, 조리용기와 식기를 따로 쓸 필요가 없습니다.</p>' + video("BZa2QZ6e7zY"),
+    [("/microwave-cooking-guide/menu/", "멀티 쿠커 메뉴와 레시피"), ("/microwave-cooking-guide/safety/", "사용 주의사항"), ("/microwave-cooking-guide/", "내게 맞는 조리도구 추천받기")],
+    [SRC_MC, "키텐실TV 공식 영상 설명"], section="microwave", faq_src=FAQ_MW)
+
+add("/microwave-cooking-guide/sandwich-maker/",
+    "전자레인지 샌드위치 메이커: 3분 그릴드 샌드위치 | 키텐실",
+    "식빵 한 장으로 전자레인지 3분. 양쪽에서 익혀 겉은 바삭, 속은 촉촉한 키텐실 미니 샌드위치 메이커. 크기 16.2×10.9×5.3cm, 약 380g.",
+    "전자레인지 미니 샌드위치 메이커", "식빵 한 장과 재료를 넣고 잠근 뒤 전자레인지에 3분이면 그릴드 샌드위치가 완성됩니다.",
+    '<h2>전자레인지인데 왜 눅눅하지 않을까요?</h2><p>일반 전자레인지 조리는 음식 속 수분이 날아가 마르고 퍽퍽해지기 쉽습니다. 샌드위치 메이커는 양쪽 팬이 마이크로파를 열로 바꿔 빵 겉면을 굽고 속의 수분은 지켜, 겉은 바삭하고 속은 촉촉하게 익힙니다(HEATWAVE 더블 히팅).</p>'
+    + table("프라이팬·전기 샌드위치 메이커와 비교", ["", "프라이팬·수동 메이커", "전기 샌드위치 메이커", "키텐실 미니 샌드위치 메이커"], [
+        ["조리", "불 앞에서 앞뒤로 뒤집기", "전원 연결", "전자레인지 3분"],
+        ["세척", "팬 세척", "분리가 어려운 경우가 많음", "실리콘 외피와 팬 분리, 식기세척기 가능"],
+        ["보관", "부피가 큼", "선 포함 부피", "16.2 × 10.9 × 5.3cm, 서랍 보관"]], row_head=True)
+    + table("제품 사양", ["항목", "내용"], [["크기", "162 × 109 × 53mm"], ["무게", "약 380g"], ["재질", "실리콘, 알루미늄 합금, 불소수지 코팅"], ["구성", "본품, 설명서"], ["원산지", "중국 · 수입판매 (주)캔수"]], row_head=True)
+    + '<h2>사용 순서</h2><ol><li>설명서 레시피를 참고해 재료를 올립니다.</li><li>재료가 빠지지 않게 꾹 눌러 잠금장치를 닫습니다.</li><li>전자레인지에서 3분 조리합니다.</li><li>주방장갑을 낀 채 꺼내 잠금을 풀고 뚜껑을 엽니다.</li><li>충분히 식힌 뒤 분리해 세척합니다.</li></ol>' + video("SQUFKPFmIFc"),
+    [("/microwave-cooking-guide/menu/", "샌드위치 메이커로 만드는 간식"), ("/microwave-cooking-guide/care/", "세척과 인증"), ("/microwave-cooking-guide/", "내게 맞는 조리도구 추천받기")],
+    [SRC_SW], section="microwave", faq_src=FAQ_MW)
+
+add("/microwave-cooking-guide/menu/",
+    "전자레인지로 만드는 한 끼·간식 메뉴 | 키텐실",
+    "멀티 쿠커로 밥, 라면, 떡볶이, 순두부찌개, 삶은 달걀, 달걀찜. 샌드위치 메이커로 핫도그 식빵, 가래떡 구이, 붕어빵, 초코바나나.",
+    "전자레인지 메뉴와 레시피", "멀티 쿠커로는 밥·라면·떡볶이·순두부찌개·삶은 달걀·달걀찜을, 샌드위치 메이커로는 그릴드 샌드위치와 간식을 만들 수 있습니다.",
+    table("조리도구별 메뉴", ["조리도구", "메뉴"], [
+        ["전자레인지 멀티 쿠커", "쌀밥, 라면, 떡볶이, 순두부찌개, 삶은 달걀, 달걀찜"],
+        ["미니 샌드위치 메이커", "그릴드 샌드위치, 핫도그 식빵, 가래떡 구이, 네모 붕어빵(핫케이크 믹스), 초코바나나, 구운 밥바"]], row_head=True)
+    + f'<p>멀티 쿠커는 메뉴별 재료 양과 조리 시간을 정리한 키텐실 공식 레시피가 있습니다. <a href="{RECIPE}" target="_blank" rel="noopener">공식 레시피 모음 보기</a></p>'
+    + '<h2>조리 팁</h2><ul class="checks"><li>원하는 결과가 나올 때까지 재료와 시간을 조금씩 바꿔 보세요. 결과는 재료 종류·양·수분에 따라 다를 수 있습니다.</li><li>감자·고구마·마처럼 전분이 많은 재료는 멀티 쿠커 바닥에 찬물을 아주 조금 넣고 조리합니다.</li><li>냉장·냉동 보관한 음식은 꺼낸 직후 바로 돌리지 말고, 상온에서 온도가 올라간 뒤 조리합니다.</li></ul>',
+    [("/microwave-cooking-guide/multi-cooker/", "멀티 쿠커 알아보기"), ("/microwave-cooking-guide/sandwich-maker/", "샌드위치 메이커 알아보기")],
+    [SRC_MC, SRC_SW], section="microwave", faq_src=FAQ_MW)
+
+add("/microwave-cooking-guide/single-household/",
+    "자취·1인 가구 전자레인지 조리도구 추천 | 키텐실",
+    "불 없이 한 끼, 설거지는 줄이고. 자취생·1인 가구·직장인에게 맞는 전자레인지 멀티 쿠커와 미니 샌드위치 메이커.",
+    "1인 가구·자취 전자레인지 조리", "혼자 사는 집에서는 불 없이 밥과 라면을 해결하는 멀티 쿠커, 아침을 3분에 챙기는 샌드위치 메이커가 쓸모 있습니다.",
+    table("상황별 추천", ["이런 분", "추천", "이유"], [
+        ["1인 가구·자취생", "멀티 쿠커", "한 끼를 간단히 해결하고 조리한 그대로 먹을 수 있음"],
+        ["바쁜 직장인", "샌드위치 메이커 또는 멀티 쿠커", "앞에서 지켜볼 필요 없이 전자레인지에 넣고 기다리면 됨"],
+        ["아이 간식을 챙기는 부모", "샌드위치 메이커", "식빵·핫케이크 믹스로 매일 다른 간식"],
+        ["캠핑·차박", "둘 다", "전자레인지가 있는 캠핑장에서 간편 조리"],
+        ["가스 불이 부담스러운 집", "멀티 쿠커", "불을 쓰지 않고 전자레인지로 조리"]], row_head=True)
+    + '<h2>설거지까지 줄이는 법</h2><ul class="checks"><li>멀티 쿠커는 조리 후 그릇에 옮기지 않고 그대로 먹기</li><li>두 제품 모두 식기세척기에 넣을 수 있음</li><li>논스틱 코팅이라 눌어붙은 음식을 불릴 필요가 적음</li></ul>',
+    [("/microwave-cooking-guide/menu/", "만들 수 있는 메뉴"), ("/microwave-cooking-guide/", "상황으로 추천받기")],
+    [SRC_MC, SRC_SW], section="microwave", faq_src=FAQ_MW)
+
+add("/microwave-cooking-guide/safety/",
+    "전자레인지 조리도구 사용 주의사항: 출력·시간·화상 | 키텐실",
+    "멀티 쿠커는 최대 1200W 전자레인지용, 1회 15분 이내, 빈 상태 작동 금지, 전자레인지 모드만 사용, 꺼낼 때 오븐장갑. 샌드위치 메이커도 주방장갑 필수.",
+    "전자레인지 조리도구 사용 주의사항", "조리 후 본체가 매우 뜨거우니 반드시 주방장갑을 끼고 꺼내고, 멀티 쿠커는 최대 1200W 전자레인지에서 한 번에 15분 이내로 사용합니다.",
+    '<h2>멀티 쿠커</h2><ul class="checks"><li>최대 1200W 출력 전자레인지용입니다. 1200W를 넘는 전자레인지는 출력을 1200W 이하로 낮춥니다.</li><li>한 번에 15분을 넘겨 연속 사용하지 않고, 오래 쓴 뒤에는 완전히 식힌 다음 다시 조리합니다.</li><li>내용물 없이 빈 상태로 돌리거나 예열하지 않습니다.</li><li>전자레인지 모드에서만 사용합니다(그릴·오븐 콤비 모드 제외).</li><li>전자레인지 가운데에 두고, 내부 벽면과 3cm 이상 띄웁니다. 다른 액세서리나 식기를 함께 넣지 않습니다.</li><li>금속 바닥면에 직접 올리지 않습니다(아크·스파크 위험). 회전판이 없는 전자레인지는 시간을 조절하거나 중간에 섞어줍니다.</li><li>꺼낼 때는 반드시 마른 오븐장갑이나 주방장갑을 씁니다. 젖은 장갑은 스팀 화상 위험이 있습니다.</li><li>조리 중 자리를 비우지 않습니다. 성인용으로 설계되어 어린이는 사용하지 않습니다.</li></ul>'
+    + '<h2>샌드위치 메이커</h2><ul class="checks"><li>조리 후 본체가 뜨거우니 반드시 주방장갑을 끼고 꺼냅니다.</li><li>충분히 식힌 뒤 분리해서 세척합니다.</li><li>정확한 사용법은 동봉된 설명서를 따릅니다.</li></ul>'
+    + '<h2>이럴 땐 사용을 멈추세요</h2><p>제품이 변형되거나 휘었을 때, 균열이 생겼을 때, 실리콘이나 논스틱 코팅이 손상되거나 벗겨졌을 때, 스파크·불꽃·연기가 날 때는 즉시 사용을 멈춥니다.</p>',
+    [("/microwave-cooking-guide/care/", "세척과 보관"), ("/microwave-cooking-guide/faq/", "자주 묻는 질문")],
+    [SRC_MC, SRC_SW], section="microwave", faq_src=FAQ_MW)
+
+add("/microwave-cooking-guide/care/",
+    "전자레인지 조리도구 세척·소재 안전 인증 | 키텐실",
+    "멀티 쿠커와 샌드위치 메이커 모두 식기세척기 사용 가능. 논스틱 코팅, 식약처·LFGB·FDA 인증과 유해물질 미검출 시험 안내.",
+    "세척·보관과 안전 인증", "멀티 쿠커는 본체·뚜껑·손잡이까지, 샌드위치 메이커는 실리콘 외피와 팬을 분리해 모두 식기세척기에 넣을 수 있습니다.",
+    '<h2>세척과 보관</h2><ul class="checks"><li>처음 쓰기 전에 용기와 뚜껑을 손으로 깨끗이 씻어 완전히 말립니다.</li><li>식기세척기에 넣기 전에는 제품을 완전히 식힙니다.</li><li>쓰기 전에 용기가 깨끗한지, 이전 음식물이 남지 않았는지 확인합니다.</li><li>멀티 쿠커는 냉장·냉동 보관이 가능하지만, 꺼낸 직후 바로 전자레인지에 넣지 않습니다.</li><li>샌드위치 메이커는 작아서 주방 서랍이나 틈새에 보관할 수 있습니다.</li></ul>'
+    + table("상품 안내에 실린 시험·인증", ["제품", "내용"], [
+        ["전자레인지 멀티 쿠커", "식약처 식품용 기구 안전성 확인, LFGB 식품 접촉 안전기준 통과, BPA·PFOS·PFOA 불검출, RoHS 유해물질 안전기준 통과, ISO 9001·ISO 14001 인증 제조사"],
+        ["미니 샌드위치 메이커", "FDA(미국) 인증서, LFGB(독일) 인증서, 한국기능식품연구원 유해물질 미검출 시험"]], row_head=True),
+    [("/microwave-cooking-guide/safety/", "사용 주의사항"), ("/microwave-cooking-guide/faq/", "자주 묻는 질문")],
+    [SRC_MC, SRC_SW], section="microwave", faq_src=FAQ_MW)
+
+add("/microwave-cooking-guide/faq/",
+    "전자레인지 조리도구 자주 묻는 질문 | 키텐실",
+    "전자레인지 밥 짓기, 샌드위치 메이커 조리 시간, 멀티 쿠커와 샌드위치 메이커 비교, 식기세척기, 사용 가능한 출력, 자취생 추천, 소재 안전.",
+    "전자레인지 조리도구 자주 묻는 질문", "전자레인지 조리도구를 고를 때 가장 많이 묻는 질문을 모았습니다.",
+    "".join(f'<article class="qa"><h2>{q}</h2><p class="answer">{a}</p><p><a href="{u}">자세히 보기 →</a></p></article>' for q, a, u in FAQ_MW),
+    [("/microwave-cooking-guide/", "내게 맞는 조리도구 추천받기")],
+    [SRC_MC, SRC_SW], faq_urls=[u for _, _, u in FAQ_MW], section="microwave", faq_src=FAQ_MW)
+
 # ---------------------------------------------------------------- 템플릿
 def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image-preview:large"):
     v = "".join(f'<meta name="{k}" content="{c}">\n' for k, c in VERIFY.items() if c)
@@ -586,6 +786,9 @@ SECTIONS = {
     "grinder": {"base": "/grinder-guide/", "name": "그라인더", "title": "후추 그라인더 고르는 법", "tabs": GRINDER_TABS,
                 "cta": "그라인더 추천받기", "cta_text": "나에게 맞는 그라인더가 궁금하다면",
                 "scripts": f'<script src="/assets/grinder-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
+    "microwave": {"base": "/microwave-cooking-guide/", "name": "전자레인지 조리", "title": "전자레인지 조리도구 고르는 법", "tabs": MW_TABS,
+                  "cta": "조리도구 추천받기", "cta_text": "나에게 맞는 전자레인지 조리도구가 궁금하다면",
+                  "scripts": f'<script src="/assets/microwave-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
 }
 
 
@@ -596,8 +799,7 @@ def header(active):
   <div class="wrap-wide" style="display:flex;align-items:center;justify-content:space-between;height:56px">
     <a class="logo" href="/">Kitensil<span>주방 가이드</span></a>
     <nav class="gnav" aria-label="전체 메뉴">
-      {"".join(f'<a href="{v["base"]}"{" aria-current=" + chr(34) + "page" + chr(34) if active == k else ""}>{v["name"]}</a>' for k, v in SECTIONS.items())}
-      <a class="hide-m" href="/"{' aria-current="page"' if active == "home" else ''}>전체 가이드</a>
+      <details class="shopmenu"><summary>가이드</summary><ul>{"".join(f'<li><a href="{v["base"]}"{" aria-current=" + chr(34) + "page" + chr(34) if active == k else ""}>{v["name"]}</a></li>' for k, v in SECTIONS.items())}<li><a href="/">전체 가이드</a></li></ul></details>
       <details class="shopmenu"><summary>구매처</summary><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul></details>
     </nav>
   </div>
@@ -610,13 +812,11 @@ def subnav(path, sec="oil"):
 
 
 def footer():
-    oil = "".join(f'<li><a href="{h}">{n if h != "/oil-bottle-guide/" else "오일병 추천받기"}</a></li>' for h, n in OIL_TABS)
-    gr = "".join(f'<li><a href="{h}">{n if h != "/grinder-guide/" else "그라인더 추천받기"}</a></li>' for h, n in GRINDER_TABS)
+    seccols = "".join(f'<div><h2>{v["name"]} 가이드</h2><ul>' + "".join(f'<li><a href="{h}">{n if h != v["base"] else v["cta"]}</a></li>' for h, n in v["tabs"]) + '</ul></div>' for v in SECTIONS.values())
     cats = "".join(f'<li>{"<a href=" + chr(34) + c["href"] + chr(34) + ">" + c["name"] + "</a>" if c["live"] else c["name"] + " (준비 중)"}</li>' for c in CATEGORIES)
     return f'''<footer class="site-foot"><div class="wrap-wide">
   <div class="foot-grid">
-    <div><h2>오일병 가이드</h2><ul>{oil}</ul></div>
-    <div><h2>그라인더 가이드</h2><ul>{gr}</ul></div>
+    {seccols}
     <div><h2>주방 가이드</h2><ul>{cats}</ul></div>
     <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul>
       <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" target="_blank" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
@@ -665,6 +865,10 @@ def build():
                         title="후추 그라인더 고르는 법 | 전동 그라인더 추천·비교 | 키텐실",
                         desc="전동 후추 그라인더 추천. 충전식 vs 건전지, 전동 vs 수동, 5단계 굵기 조절, 소금·깨·치즈까지. 질문 몇 개로 맞는 키텐실 그라인더를 골라보세요.",
                         src=f"{SRC_G}, {SRC_GTV}", img=IMG_GRINDER, again="아직 고민되시나요? 질문 두세 개면 충분해요."),
+        "microwave": dict(body=MW_HUB_BODY, faq=FAQ_MW, vids=["BZa2QZ6e7zY", "SQUFKPFmIFc"],
+                          title="전자레인지 조리도구 고르는 법 | 전자레인지 밥솥·샌드위치 메이커 | 키텐실",
+                          desc="불 없이 전자레인지로 밥, 라면, 찌개, 샌드위치까지. 키텐실 전자레인지 멀티 쿠커와 미니 샌드위치 메이커 비교, 메뉴, 주의사항과 맞춤 추천.",
+                          src=f"{SRC_MC}, {SRC_SW}", img=IMG_MC, again="아직 고민되시나요? 질문 두 개면 충분해요."),
     }
     urls = ["/"]
     for key, sec in SECTIONS.items():

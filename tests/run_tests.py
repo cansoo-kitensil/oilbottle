@@ -224,6 +224,28 @@ with sync_playwright() as p:
         mm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); mm.goto(MURL + path)
         check(f"전자레인지 모바일 넘침 없음({path or 'hub'})", mm.evaluate("document.documentElement.scrollWidth") <= 375, str(mm.evaluate("document.documentElement.scrollWidth")))
         if not path: mm.screenshot(path=os.path.join(OUT, "mw_mobile.png"))
+
+    WURL = f"http://127.0.0.1:{PORT}/wine-guide/"
+    wctx = b.new_context(java_script_enabled=False); wctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
+    wp = wctx.new_page(); wp.goto(WURL)
+    check("와인 JS 없이 본문", all(k in wp.inner_text("main") for k in ["와인용품 고르는 법", "전동 와인 오프너", "스토퍼"]))
+    check("와인 탭 8개", wp.locator(".subnav a").count() == 8)
+    check("상품군 메뉴에 와인 활성", wp.locator('.catbar a[aria-current=page]').inner_text() == "와인")
+    for slug, kw in {"opener": "약 6초", "stopper": "10~15회", "leftover-wine": "최대 7일", "glass": "Lead free", "rack": "28.5", "gift-set": "스탠다드", "faq": "자주 묻는 질문"}.items():
+        wp.goto(WURL + slug + "/")
+        ldj = json.loads(wp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
+        check(f"와인 {slug}: 본문·FAQ 구조화", kw in wp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+    wctx.close()
+    w = new_page(); werr = []; w.on("pageerror", lambda e: werr.append(str(e))); w.goto(WURL)
+    w.click("[data-start]"); pick(w, "keep"); pick(w, "many")
+    check("와인 스토퍼 세트 결과 2채널", "스토퍼 세트" in w.inner_text(".kt-step-title") and len(channels(w)) == 2, str(channels(w)))
+    w.click("text=처음부터"); pick(w, "glass")
+    check("와인잔 1단계 결과", "와인잔" in w.inner_text(".kt-step-title"))
+    w.goto(WURL); w.click("text=집들이 선물")
+    check("와인 바로 추천 → 스탠다드", "스탠다드" in w.inner_text(".kt-step-title"))
+    check("와인 콘솔 오류 없음", not werr, str(werr))
+    wm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); wm.goto(WURL)
+    check("와인 모바일 넘침 없음", wm.evaluate("document.documentElement.scrollWidth") <= 375)
     b.close()
 
 srv.shutdown()

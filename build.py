@@ -7,9 +7,9 @@ python3 build.py  → 각 폴더의 index.html, sitemap.xml을 다시 만듭니�
 import json, os, html
 
 SITE = "https://guide.kitensil.co.kr"
-UPDATED = "2026-12-08"
-UPDATED_KO = "2026년 12월 8일"
-ASSET_V = "20261208-11"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+UPDATED = "2026-12-09"
+UPDATED_KO = "2026년 12월 9일"
+ASSET_V = "20261209-1"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -59,6 +59,7 @@ CATEGORIES = [
     {"name": "오일병", "desc": "병·노즐·18색 비교와 맞춤 추천", "href": "/oil-bottle-guide/", "live": True},
     {"name": "그라인더", "desc": "전동·수동 소금후추, 깨, 치즈 그라인더 고르는 법과 맞춤 추천", "href": "/grinder-guide/", "live": True},
     {"name": "전자레인지 조리", "desc": "멀티 쿠커·미니 샌드위치 메이커 고르는 법과 맞춤 추천", "href": "/microwave-cooking-guide/", "live": True},
+    {"name": "와인", "desc": "전동 와인오프너·진공 스토퍼·와인잔·선물세트 고르는 법과 맞춤 추천", "href": "/wine-guide/", "live": True},
     {"name": "양념통", "desc": "원터치 양념통·선반 세트로 양념 정리", "href": None, "live": False},
     {"name": "쌀통", "desc": "밀폐 내열유리 쌀통과 보관용기 고르기", "href": None, "live": False},
     {"name": "캠핑 양념통 세트", "desc": "100ml 오일병 8개와 전용 가방", "href": None, "live": False},
@@ -856,6 +857,224 @@ def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image
 </head>'''
 
 
+# ---------------------------------------------------------------- 와인 가이드
+W_IMG = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/"
+IMG_WINE = W_IMG + "20231204/286de67c6990029c61918443cf6a7d80.jpg"
+P22 = "https://kitensil.co.kr/product/detail.html?product_no=22"
+P23 = "https://kitensil.co.kr/product/detail.html?product_no=23"
+P24 = "https://kitensil.co.kr/product/detail.html?product_no=24"
+P28 = "https://kitensil.co.kr/product/detail.html?product_no=28"
+P86 = "https://kitensil.co.kr/product/detail.html?product_no=86"
+P88 = "https://kitensil.co.kr/product/detail.html?product_no=88"
+P89 = "https://kitensil.co.kr/product/detail.html?product_no=89"
+NAVER_OPENER = "https://brand.naver.com/kitensil/products/6156282067"
+NAVER_STOPPER = "https://brand.naver.com/kitensil/products/6506111627"
+NAVER_STOPPER4 = "https://brand.naver.com/kitensil/products/6506223555"
+NAVER_RACK = "https://brand.naver.com/kitensil/products/8288821244"
+SRC_W_OPEN = "키텐실 전동 와인 오프너 상품 상세"
+SRC_W_STOP = "키텐실 원형 와인 스토퍼 상품 상세"
+SRC_W_SET = "키텐실 진공 와인 스토퍼 세트 상품 상세"
+SRC_W_GLASS = "키텐실 클레어 와인잔 상품 상세"
+SRC_W_RACK = "키텐실 와인렉(텀블러 정리대) 상품 상세"
+SRC_W_GIFT = "키텐실 비기너 와인 선물세트 상품 상세"
+
+WINE_TABS = [
+    ("/wine-guide/", "추천받기"),
+    ("/wine-guide/opener/", "와인 오프너"),
+    ("/wine-guide/stopper/", "와인 스토퍼"),
+    ("/wine-guide/leftover-wine/", "남은 와인 보관"),
+    ("/wine-guide/glass/", "와인잔"),
+    ("/wine-guide/rack/", "와인렉"),
+    ("/wine-guide/gift-set/", "와인 선물세트"),
+    ("/wine-guide/faq/", "자주 묻는 질문"),
+]
+W = "/wine-guide/"
+FAQ_W = [
+    ("전동 와인오프너로 와인을 따는 데 얼마나 걸리나요?", "키텐실 전동 와인 오프너는 상품 안내 기준 와인 한 병을 약 6초에 엽니다. 버튼 하나로 코르크를 빼기 때문에 힘이 들지 않습니다.", W + "opener/"),
+    ("전동 와인오프너는 어떻게 쓰나요?", "호일 커터로 병 입구의 호일을 자르고, 오프너를 병과 일직선으로 세워 아래 버튼을 3~4초 누릅니다. 코르크가 올라오면 오프너를 빼고 위 버튼을 1~2초 눌러 코르크를 분리합니다.", W + "opener/"),
+    ("전동 와인오프너에는 어떤 건전지가 들어가나요?", "AA 알카라인 건전지 4개가 들어갑니다. 건전지는 포함되어 있지 않습니다.", W + "opener/"),
+    ("일반형과 고급형 와인오프너는 무엇이 다른가요?", "일반형은 블랙(지름 48mm, 높이 228mm), 고급형은 스테인리스(지름 46.5mm, 높이 224mm)이며 고급형에만 투명 커버 안쪽이 빛나는 LED 블루 조명이 있습니다.", W + "opener/"),
+    ("와인 호일은 어떻게 벗기나요?", "오프너에 호일 커터가 들어 있습니다. 병 위에 호일 커터를 끼우고 좌우로 돌리면 호일이 잘립니다.", W + "opener/"),
+    ("전동 와인오프너 쓸 때 주의할 점은?", "작동 중에는 스크류를 만지지 말고, 스크류가 코르크에 STOP 표시까지만 들어가도록 씁니다. 물이나 액체가 들어가지 않게 하고 무리하게 연속 사용하지 않습니다.", W + "opener/"),
+    ("남은 와인은 며칠 동안 보관할 수 있나요?", "키텐실 진공 와인 스토퍼 세트는 최대 7일 보관을 권장합니다. 기온과 보관 상태에 따라 달라질 수 있으니 낮은 온도에 두는 것이 좋습니다.", W + "leftover-wine/"),
+    ("와인 스토퍼는 왜 진공으로 만드나요?", "와인은 공기와 만나면 산화가 시작되어 맛과 향이 달라집니다. 진공 스토퍼는 병 안에 남은 공기를 빼서 와인과 공기의 접촉을 줄여 줍니다.", W + "stopper/"),
+    ("원형 와인 스토퍼와 진공 스토퍼 세트는 무엇이 다른가요?", "원형 스토퍼는 병에 꽂고 윗부분을 눌러 공기를 빼는 1개짜리 마개(블랙·실버)입니다. 진공 스토퍼 세트는 진공 펌프 1개와 스토퍼 4개로 여러 병을 동시에 보관할 때 좋습니다.", W + "stopper/"),
+    ("스파클링 와인이나 샴페인에도 진공 스토퍼를 쓸 수 있나요?", "진공 스토퍼 세트는 스파클링 와인 보관에 맞지 않습니다. 병 안의 탄산 압력 때문에 탄산이 밖으로 새어 나옵니다.", W + "leftover-wine/"),
+    ("와인을 언제 열었는지 어떻게 기억하나요?", "키텐실 와인 스토퍼에는 날짜 기록 다이얼이 있어, 돌려서 와인을 연 날짜를 표시해 둘 수 있습니다.", W + "stopper/"),
+    ("진공 펌프는 몇 번 눌러야 하나요?", "펌프 손잡이를 위로 당겼다 내리기를 10~15회 정도 합니다. 당길 때 저항이 커지고 손잡이가 빠르게 제자리로 돌아오면 진공이 된 것입니다.", W + "stopper/"),
+    ("진공 스토퍼는 어떻게 다시 여나요?", "진공 스토퍼 세트는 스토퍼 윗부분의 플라스틱 팁을 옆으로 살짝 밀면 공기가 들어가 쉽게 빠집니다. 원형 스토퍼는 좌우로 움직이며 위로 당기면 됩니다.", W + "stopper/"),
+    ("와인 스토퍼는 어떻게 세척하나요?", "원형 스토퍼는 40도 미만 따뜻한 물에 5분쯤 담가 물속에서 여러 번 펌핑하고, 물을 갈아 두 번 반복한 뒤 물기를 빼고 거꾸로 세워 말립니다.", W + "stopper/"),
+    ("클레어 와인잔 크기는 어떻게 되나요?", "350ml 와인잔은 밑면 지름 7.5cm, 높이 21.5cm입니다. 납을 쓰지 않은 무연(Lead free) 유리로 만들었습니다.", W + "glass/"),
+    ("와인렉은 몇 병까지 놓을 수 있나요?", "키텐실 와인렉은 2구(21 × 20 × 10cm)와 3구(21 × 28.5 × 10cm)가 있고, 여러 개를 쌓아서 쓸 수 있습니다. 텀블러와 물병, 캔 정리에도 씁니다.", W + "rack/"),
+    ("와인 입문자에게 줄 선물로 무엇이 좋을까요?", "키텐실 비기너 와인 선물세트는 전동 와인 오프너, 와인 스토퍼, 와인잔이 한 상자에 들어 있어 와인을 처음 즐기는 분께 바로 쓸 수 있는 구성입니다.", W + "gift-set/"),
+    ("비기너 선물세트 베이직과 스탠다드는 무엇이 다른가요?", "베이직은 전동 와인 오프너(블랙), 원형 스토퍼, 와인잔 460ml 2개입니다. 스탠다드는 전동 와인 오프너(블랙), 일자형 스토퍼, 와인잔 460ml 4개입니다.", W + "gift-set/"),
+]
+
+WINE_HUB_BODY = f'''
+<section class="hub-hero"><div class="wrap-wide">
+  <p class="eyebrow">키텐실 와인 가이드</p>
+  <h1>와인용품 고르는 법</h1>
+  <p class="lead">따는 것부터 남은 와인 보관, 잔과 정리, 선물까지. 지금 필요한 것을 고르면 맞는 와인용품을 알려드려요.</p>
+  <div class="finder-hero" id="finder">
+    <div class="finder-photo">
+      <img src="{IMG_WINE}" alt="키텐실 클레어 와인잔과 전동 와인 오프너, 와인 스토퍼" width="1000" height="1000" fetchpriority="high">
+      <span class="tag">오프너 · 스토퍼 · 와인잔 · 와인렉</span>
+    </div>
+    <div class="finder-panel">
+      <h2>내게 맞는 와인용품 찾기</h2>
+      <p class="finder-intro">질문 한두 개에 답하면 맞는 상품과 추천 이유를 보여드립니다. 개인정보는 묻지 않습니다.</p>
+      <div data-tree-finder aria-live="polite"><noscript><p>추천 도구는 JavaScript가 필요합니다. 위 메뉴의 주제별 안내를 참고해 주세요.</p></noscript></div>
+      <div class="presets">
+        <p>이런 분께 바로 추천</p>
+        <ul>
+          <li><button type="button" data-tree-preset="open,basic">코르크 따기 힘들어요</button></li>
+          <li><button type="button" data-tree-preset="keep,many">남은 와인 보관</button></li>
+          <li><button type="button" data-tree-preset="gift,two">와인 입문 선물</button></li>
+          <li><button type="button" data-tree-preset="gift,party">집들이 선물</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>와인 한 병, 이 순서로 생각하세요</h2>
+  <ol class="steps3">
+    <li><b>열기</b><span>버튼 하나로 약 6초, 전동 와인 오프너와 호일 커터</span></li>
+    <li><b>마시기</b><span>향을 모아 주는 얇은 무연 유리 와인잔</span></li>
+    <li><b>남으면 보관</b><span>공기를 빼는 진공 스토퍼, 연 날짜까지 기록</span></li>
+  </ol>
+  <p class="note">병이 여러 개라면 쌓아 쓰는 와인렉으로 냉장고·수납장을 정리하고, 선물이라면 세 가지를 한 상자에 담은 비기너 세트가 있습니다.</p>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>종류별로 알아보기</h2>
+  <ul class="topics">
+    <li><a href="/wine-guide/opener/"><b>전동 와인 오프너</b><span>약 6초 오픈, 호일 커터 내장, 일반형·고급형</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/wine-guide/stopper/"><b>와인 스토퍼</b><span>원형 진공 마개와 펌프 세트, 날짜 기록</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/wine-guide/leftover-wine/"><b>남은 와인 보관법</b><span>며칠까지, 어디에, 스파클링은 어떻게</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/wine-guide/glass/"><b>와인잔</b><span>클레어 무연 유리 와인잔 350ml</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/wine-guide/rack/"><b>와인렉</b><span>2구·3구, 쌓아서 냉장고·수납장 정리</span><em>자세히 보기 →</em></a></li>
+    <li><a href="/wine-guide/gift-set/"><b>와인 선물세트</b><span>오프너·스토퍼·와인잔 비기너 세트</span><em>자세히 보기 →</em></a></li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>많이 묻는 질문</h2>
+  <div class="quick">
+    {"".join(f'<details><summary>{q}</summary><p>{a} <a href="{u}">자세히 보기</a></p></details>' for q, a, u in FAQ_W[:5])}
+  </div>
+  <a class="more" href="/wine-guide/faq/">질문 더 보기 →</a>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>가이드에 나온 상품</h2>
+  {prods([
+    ("product/big/20230407/76af42b8219b0ab80b4ffdeb9b5d93e0.jpg", "50% 50%", "키텐실 전동 와인 오프너", "약 6초 오픈 · 호일 커터 · 일반형·고급형", [("cafe24", P22), ("naver", NAVER_OPENER)]),
+    ("product/big/20230407/ddeaa24a8b6c5f0bd674366c7c94d7ad.jpg", "50% 50%", "키텐실 원형 와인 스토퍼", "눌러서 진공 · 날짜 다이얼 · 블랙·실버", [("cafe24", P23), ("naver", NAVER_STOPPER)]),
+    ("product/big/20230407/02955f0606e86ad6f6346e6bc2776510.jpg", "50% 50%", "키텐실 진공 와인 스토퍼 세트", "진공 펌프 1 + 스토퍼 4 · 날짜 표시", [("cafe24", P24), ("naver", NAVER_STOPPER4)]),
+    ("product/big/20231204/286de67c6990029c61918443cf6a7d80.jpg", "50% 50%", "키텐실 클레어 와인잔 2P", "350ml · 무연 유리", [("cafe24", P86)]),
+    ("product/big/20230407/721e5528c53c10c3037d17ebf843b684.jpg", "50% 50%", "키텐실 와인렉", "2구·3구 · 쌓아서 정리", [("cafe24", P28), ("naver", NAVER_RACK)]),
+    ("product/big/20231207/ece25bbfa5941f36360f57bb7f04593f.png", "50% 50%", "키텐실 비기너 와인 선물세트", "오프너 · 스토퍼 · 와인잔 베이직/스탠다드", [("cafe24", P88)]),
+  ])}
+</div></section>
+'''
+
+add("/wine-guide/opener/",
+    "전동 와인오프너 사용법·고르는 법 | 약 6초, 호일 커터 내장 | 키텐실",
+    "버튼 하나로 약 6초에 코르크를 빼는 키텐실 전동 와인 오프너. 일반형(블랙)과 고급형(스테인리스·LED) 차이, 사용법, 건전지, 주의사항.",
+    "전동 와인 오프너", "키텐실 전동 와인 오프너는 버튼 하나로 와인 한 병을 약 6초에 여는 무선 오프너입니다. 호일 커터가 들어 있고, AA 건전지 4개로 작동합니다.",
+    table("일반형과 고급형", ["", "일반형", "고급형"], [
+        ["색상·소재", "블랙", "스테인리스(실버)"],
+        ["크기", "지름 48mm · 높이 228mm", "지름 46.5mm · 높이 224mm"],
+        ["LED 블루 조명", "없음", "있음 (투명 커버 안쪽이 빛남)"],
+        ["공통", "호일 커터 내장 · AA 알카라인 건전지 4개(미포함) · 블랙 도금 스크류 · 분리되는 투명 바닥 덮개", "같음"]], row_head=True)
+    + '<h2>사용하는 순서</h2><ol><li>호일 커터를 병 위에 끼우고 좌우로 돌려 호일을 자릅니다.</li><li>호일을 벗겨 코르크가 완전히 보이게 합니다.</li><li>와인병을 한 손으로 잡고 오프너와 병이 일직선이 되도록 세웁니다.</li><li>병 입구에 스크류를 맞추고 아래 버튼을 3~4초 누릅니다.</li><li>코르크가 올라와 병에서 빠지면 오프너를 병에서 뗍니다.</li><li>위 버튼을 1~2초 누르면 코르크가 스크류에서 빠집니다.</li></ol>'
+    + '<h2>이런 분께 맞아요</h2><ul class="checks"><li>코르크 따는 게 번번이 어렵거나 코르크가 부서진 적이 있을 때</li><li>손목에 힘을 주기 불편할 때</li><li>집들이·홈파티에서 여러 병을 열 때</li><li>와인을 좋아하는 분께 실용적인 선물을 하고 싶을 때</li></ul>'
+    + '<h2>사용할 때 주의할 점</h2><ul class="checks"><li>작동 중에는 스크류를 만지지 않습니다.</li><li>스크류가 코르크에 STOP 표시까지만 들어가도록 씁니다.</li><li>본체에 물이나 액체가 들어가지 않게 하고, 분해하거나 개조하지 않습니다.</li><li>가정용 제품이니 무리한 연속 사용은 피합니다.</li></ul>'
+    + '<p>상품 안내에는 KC·CE·RoHS 인증을 받은 제품으로 적혀 있습니다.</p>',
+    [("/wine-guide/stopper/", "남은 와인은 스토퍼로"), ("/wine-guide/gift-set/", "오프너가 든 선물세트"), ("/wine-guide/", "내게 맞는 와인용품 추천받기")],
+    [SRC_W_OPEN], section="wine", faq_src=FAQ_W, label="전동 와인 오프너")
+
+add("/wine-guide/stopper/",
+    "진공 와인 스토퍼 고르는 법 | 원형 마개 vs 펌프 세트 | 키텐실",
+    "남은 와인의 공기를 빼서 보관하는 키텐실 진공 와인 스토퍼. 원형 스토퍼(블랙·실버)와 진공 펌프+스토퍼 4개 세트 비교, 사용법, 날짜 기록, 세척.",
+    "와인 스토퍼", "와인 스토퍼는 마시고 남은 와인병의 공기를 빼서 막아 두는 마개입니다. 한 병씩이면 원형 스토퍼, 여러 병이면 진공 펌프와 스토퍼 4개가 든 세트가 맞습니다.",
+    table("원형 스토퍼와 진공 스토퍼 세트", ["", "원형 와인 스토퍼", "진공 와인 스토퍼 세트"], [
+        ["구성", "스토퍼 1개", "진공 펌프 1개 + 스토퍼 4개"],
+        ["공기 빼는 법", "스토퍼 윗부분을 여러 번 눌러 펌핑", "스토퍼 위에 펌프를 맞추고 10~15회 펌핑"],
+        ["날짜 기록", "윗부분 다이얼을 돌려 표시", "스토퍼 옆면 링을 돌려 표시"],
+        ["색상·소재", "블랙(ABS·실리콘, 48g) · 실버(스테인리스·실리콘, 80g)", "ABS·실리콘·PC"],
+        ["크기", "길이 70mm · 지름 47mm", "펌프 지름 4cm · 높이 12.5cm, 스토퍼 높이 3.5cm"],
+        ["이런 분께", "한 병씩 마시는 분, 식탁에 두기 좋은 디자인", "여러 와인을 함께 열어 두는 분"]], row_head=True)
+    + '<h2>원형 스토퍼 쓰는 법</h2><ol><li>와인병 입구에 스토퍼를 끼웁니다.</li><li>다이얼 숫자를 돌려 보관 시작 날짜를 표시합니다.</li><li>스토퍼 윗부분을 여러 번 눌러 공기를 빼냅니다.</li><li>다시 열 때는 스토퍼를 좌우로 움직이며 위로 당깁니다.</li></ol>'
+    + '<h2>진공 스토퍼 세트 쓰는 법</h2><ol><li>와인병 입구에 실리콘 스토퍼를 끼웁니다.</li><li>스토퍼 위에 진공 펌프를 맞추고 살짝 눌러 줍니다.</li><li>펌프 손잡이를 위로 당겼다 내리기를 10~15회 합니다. 당길 때 저항이 커지고 손잡이가 빠르게 돌아오면 진공이 된 것입니다.</li><li>스토퍼 옆면 링을 돌려 보관 시작 날짜를 표시합니다.</li><li>다시 열 때는 스토퍼 윗부분의 플라스틱 팁을 옆으로 살짝 밀어 공기를 넣은 뒤 당겨 뺍니다.</li></ol>'
+    + '<h2>세척과 건조</h2><ol><li>약 40도 미만의 따뜻한 물에 잠길 정도로 5분쯤 담가 둡니다.</li><li>물속에서 펌핑을 여러 번 합니다.</li><li>물을 두세 번 갈아 주며 반복합니다.</li><li>물에서 꺼내 물기를 털고, 펌핑을 몇 번 해서 안쪽 물기를 빼냅니다.</li><li>바람이 잘 통하는 곳에 거꾸로 세워 완전히 말립니다.</li></ol><p class="note">원형 스토퍼 세척 안내 기준입니다.</p>',
+    [("/wine-guide/leftover-wine/", "남은 와인 보관법"), ("/wine-guide/opener/", "전동 와인 오프너"), ("/wine-guide/", "내게 맞는 와인용품 추천받기")],
+    [SRC_W_STOP, SRC_W_SET], section="wine", faq_src=FAQ_W, label="와인 스토퍼")
+
+add("/wine-guide/leftover-wine/",
+    "남은 와인 보관법: 며칠까지, 어떻게 막아 둘까 | 키텐실",
+    "마시고 남은 와인은 공기를 빼고 막아 낮은 온도에. 진공 스토퍼로 보관하는 순서, 권장 보관 기간(최대 7일), 스파클링 와인 주의점.",
+    "남은 와인 보관법", "남은 와인은 병 안의 공기를 빼서 막고 낮은 온도에 두면 맛 변화를 줄일 수 있습니다. 키텐실 진공 와인 스토퍼 세트는 최대 7일 보관을 권장합니다.",
+    '<h2>왜 남은 와인은 맛이 변할까요?</h2><p>와인은 공기와 만나면서 산화가 시작되고, 시간이 지날수록 맛과 향을 잃어 갑니다. 그래서 다 마시지 못한 와인은 공기와 닿는 것을 최대한 줄이는 것이 핵심입니다.</p>'
+    + '<h2>이렇게 보관하세요</h2><ol><li>마신 뒤 바로 진공 스토퍼로 막습니다.</li><li>펌핑해서 병 안에 남은 공기를 빼냅니다.</li><li>날짜 다이얼이나 링으로 연 날짜를 표시해 둡니다.</li><li>낮은 온도에 보관하고, 가능한 빨리 마십니다.</li></ol>'
+    + table("보관할 때 알아 둘 것", ["항목", "내용"], [
+        ["권장 보관 기간", "최대 7일 (진공 스토퍼 세트 안내 기준, 기온·보관 상태에 따라 달라짐)"],
+        ["보관 장소", "낮은 온도에 보관하면 변질을 줄일 수 있음"],
+        ["스파클링 와인", "진공 스토퍼 세트는 맞지 않음 · 탄산 압력으로 탄산이 새어 나옴"],
+        ["연 날짜", "스토퍼의 날짜 기록 기능으로 표시"]], row_head=True)
+    + '<p class="note">보관 기간은 와인 종류와 상태에 따라 다릅니다. 맛과 향이 달라졌다면 무리해서 드시지 마세요.</p>',
+    [("/wine-guide/stopper/", "와인 스토퍼 고르기"), ("/wine-guide/rack/", "와인병 정리하기"), ("/wine-guide/", "내게 맞는 와인용품 추천받기")],
+    [SRC_W_SET, SRC_W_STOP], section="wine", faq_src=FAQ_W, label="남은 와인 보관")
+
+add("/wine-guide/glass/",
+    "와인잔 고르는 법 | 클레어 무연 유리 와인잔 350ml | 키텐실",
+    "얇은 입술 닿는 부분, 길고 얇은 손잡이, 무연(Lead free) 유리의 투명도. 키텐실 클레어 와인잔 350ml 2P 크기와 특징.",
+    "와인잔", "키텐실 클레어 와인잔은 납을 쓰지 않은 무연 유리로 만든 350ml 와인잔입니다. 입에 닿는 부분이 얇고 손잡이가 길어 와인의 색과 향을 즐기기 좋습니다.",
+    table("클레어 와인잔", ["항목", "내용"], [
+        ["용량", "350ml · 2개입"], ["크기", "밑면 지름 7.5cm · 높이 21.5cm"], ["재질", "유리 (무연, Lead free)"], ["제조국", "중국"]], row_head=True)
+    + '<h2>이런 점을 보고 골랐어요</h2><ul class="checks"><li><b>입에 닿는 부분</b>: 얇게 마감해 입술에 부드럽게 닿습니다.</li><li><b>손잡이</b>: 얇고 긴 손잡이라 손의 온기가 와인에 덜 전해집니다.</li><li><b>투명도와 광택</b>: 와인 색을 또렷하게 볼 수 있습니다.</li><li><b>볼 모양</b>: 위로 갈수록 좁아지는 모양으로 향을 모아 줍니다.</li><li><b>맑은 소리</b>: 잔을 부딪칠 때 맑게 울립니다.</li></ul>'
+    + '<p class="note">유리 제품은 택배를 받으면 바로 파손 여부를 확인해 주세요.</p>',
+    [("/wine-guide/gift-set/", "와인잔이 든 선물세트"), ("/wine-guide/opener/", "전동 와인 오프너")],
+    [SRC_W_GLASS], section="wine", faq_src=FAQ_W, label="와인잔")
+
+add("/wine-guide/rack/",
+    "와인렉·와인 거치대 | 2구·3구 쌓아서 냉장고 정리 | 키텐실",
+    "냉장고, 수납장 하부장, 팬트리에 와인병을 눕혀 정리하는 투명 와인렉. 2구 21×20×10cm, 3구 21×28.5×10cm, 쌓아서 사용, 텀블러·물병 정리도.",
+    "와인렉", "키텐실 와인렉은 와인병을 눕혀 보관하는 투명 거치대입니다. 2구와 3구가 있고 여러 개를 쌓아 쓸 수 있어, 냉장고와 수납장 정리에도 씁니다.",
+    table("크기", ["구성", "크기"], [["2구", "21 × 20 × 10cm"], ["3구", "21 × 28.5 × 10cm"]], row_head=True)
+    + '<h2>어디에 쓰나요?</h2><ul class="checks"><li>냉장고 안 와인·음료병을 눕혀 칸칸이 정리</li><li>주방 수납장 하부장, 팬트리, 홈바 진열</li><li>텀블러와 물병, 캔 음료 정리</li></ul>'
+    + '<h2>고를 때 볼 것</h2><ul class="checks"><li><b>공간 폭</b>: 넣을 곳의 폭에 맞춰 2구(20cm)와 3구(28.5cm) 중 고릅니다.</li><li><b>높이</b>: 한 단 높이가 10cm라 쌓을수록 칸이 늘어납니다.</li><li><b>투명한 디자인</b>: 안에 든 병이 잘 보여 꺼내기 쉽습니다.</li></ul>',
+    [("/wine-guide/leftover-wine/", "남은 와인 보관법"), ("/wine-guide/", "내게 맞는 와인용품 추천받기")],
+    [SRC_W_RACK], section="wine", faq_src=FAQ_W, label="와인렉")
+
+add("/wine-guide/gift-set/",
+    "와인 선물세트 추천 | 전동 오프너·스토퍼·와인잔 비기너 세트 | 키텐실",
+    "와인 입문자·집들이 선물로 좋은 키텐실 비기너 와인 선물세트. 베이직(오프너+원형 스토퍼+와인잔 2개)과 스탠다드(오프너+일자형 스토퍼+와인잔 4개) 구성 비교.",
+    "와인 선물세트", "키텐실 비기너 와인 선물세트는 전동 와인 오프너, 와인 스토퍼, 와인잔을 한 상자에 담아 받는 날부터 바로 쓸 수 있는 구성입니다. 둘이 마시면 베이직, 여럿이면 스탠다드가 맞습니다.",
+    table("베이직과 스탠다드", ["", "베이직", "스탠다드"], [
+        ["전동 와인 오프너", "블랙 1개", "블랙 1개"],
+        ["와인 스토퍼", "원형 스토퍼", "일자형 스토퍼"],
+        ["와인잔", "460ml 2개", "460ml 4개 (2P × 2)"],
+        ["이런 선물에", "커플·신혼부부, 와인을 처음 즐기는 분", "집들이·홈파티, 가족"]], row_head=True)
+    + '<h2>왜 세트로 주면 좋을까요?</h2><ul class="checks"><li>와인을 처음 즐기는 분은 오프너, 마개, 잔이 한 번에 필요합니다.</li><li>남은 와인을 막아 둘 스토퍼까지 들어 있어 한 병을 나눠 마시기 좋습니다.</li></ul>'
+    + '<p>구성품 하나하나는 <a href="/wine-guide/opener/">전동 와인 오프너</a>, <a href="/wine-guide/stopper/">와인 스토퍼</a>, <a href="/wine-guide/glass/">와인잔</a> 안내에서 자세히 볼 수 있습니다.</p>'
+    + prods([
+        ("product/big/20231207/ece25bbfa5941f36360f57bb7f04593f.png", "50% 50%", "비기너 와인 선물세트 베이직", "오프너 + 원형 스토퍼 + 와인잔 2개", [("cafe24", P88)]),
+        ("product/big/20231207/94c00491d2f62eb61f58bdcf0ae4cae5.png", "50% 50%", "비기너 와인 선물세트 스탠다드", "오프너 + 일자형 스토퍼 + 와인잔 4개", [("cafe24", P89)])]),
+    [("/wine-guide/opener/", "전동 와인 오프너"), ("/wine-guide/", "내게 맞는 와인용품 추천받기")],
+    [SRC_W_GIFT], section="wine", faq_src=FAQ_W, label="와인 선물세트")
+
+add("/wine-guide/faq/",
+    "와인용품 자주 묻는 질문 | 와인 오프너·스토퍼·와인잔 | 키텐실",
+    "전동 와인오프너 사용법과 건전지, 남은 와인 보관 기간, 진공 스토퍼 사용법과 세척, 와인잔·와인렉 크기, 선물세트 구성까지.",
+    "와인용품 자주 묻는 질문", "와인용품을 고르고 쓸 때 가장 많이 묻는 질문을 모았습니다.",
+    "".join(f'<article class="qa"><h2>{q}</h2><p class="answer">{a}</p><p><a href="{u}">자세히 보기 →</a></p></article>' for q, a, u in FAQ_W),
+    [("/wine-guide/", "내게 맞는 와인용품 추천받기")],
+    [SRC_W_OPEN, SRC_W_STOP, SRC_W_SET, SRC_W_GLASS, SRC_W_RACK, SRC_W_GIFT], faq_urls=[u for _, _, u in FAQ_W], section="wine", faq_src=FAQ_W)
+
+
 SECTIONS = {
     "oil": {"base": "/oil-bottle-guide/", "name": "오일병", "title": "오일병 고르는 법", "tabs": OIL_TABS,
             "cta": "오일병 추천받기", "cta_text": "내 주방에 맞는 조합이 궁금하다면",
@@ -866,13 +1085,16 @@ SECTIONS = {
     "microwave": {"base": "/microwave-cooking-guide/", "name": "전자레인지 조리", "title": "전자레인지 조리도구 고르는 법", "tabs": MW_TABS,
                   "cta": "조리도구 추천받기", "cta_text": "나에게 맞는 전자레인지 조리도구가 궁금하다면",
                   "scripts": f'<script src="/assets/microwave-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
+    "wine": {"base": "/wine-guide/", "name": "와인", "title": "와인용품 고르는 법", "tabs": WINE_TABS,
+             "cta": "와인용품 추천받기", "cta_text": "나에게 맞는 와인용품이 궁금하다면",
+             "scripts": f'<script src="/assets/wine-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
 }
 
 
 def header(active):
     cats = '<li><a href="/"' + (' aria-current="page"' if active == "home" else "") + '>전체</a></li>'
     cats += "".join(f'<li><a href="{v["base"]}"{" aria-current=" + chr(34) + "page" + chr(34) if active == k else ""}>{v["name"]}</a></li>' for k, v in SECTIONS.items())
-    cats += "".join(f'<li><span class="cat-soon">{c["name"]}<small>준비 중</small></span></li>' for c in CATEGORIES[3:5] if not c["live"])
+    cats += "".join(f'<li><span class="cat-soon">{c["name"]}<small>준비 중</small></span></li>' for c in [c for c in CATEGORIES if not c["live"]][:2])
     return f'''<body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
@@ -952,6 +1174,10 @@ def build():
                           title="전자레인지 조리도구 고르는 법 | 전자레인지 밥솥·샌드위치 메이커 | 키텐실",
                           desc="불 없이 전자레인지로 밥, 라면, 찌개, 샌드위치까지. 키텐실 전자레인지 멀티 쿠커와 미니 샌드위치 메이커 비교, 메뉴, 주의사항과 맞춤 추천.",
                           src=f"{SRC_MC}, {SRC_SW}", img=IMG_MC, again="아직 고민되시나요? 질문 두 개면 충분해요."),
+        "wine": dict(body=WINE_HUB_BODY, faq=FAQ_W, vids=[],
+                     title="와인용품 고르는 법 | 전동 와인오프너·진공 스토퍼·와인잔·선물세트 | 키텐실",
+                     desc="와인 따기부터 남은 와인 보관, 와인잔, 와인렉, 선물세트까지. 키텐실 전동 와인 오프너와 진공 와인 스토퍼 비교, 사용법, 맞춤 추천.",
+                     src=f"{SRC_W_OPEN}, {SRC_W_SET}, {SRC_W_GLASS}", img=IMG_WINE, again="아직 고민되시나요? 질문 한두 개면 충분해요."),
     }
     urls = ["/"]
     for key, sec in SECTIONS.items():
@@ -973,7 +1199,7 @@ def build():
             body = p["body"].replace("{CALC}", "")
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
-            SRC_URL = {SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
+            SRC_URL = {SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
             src = "".join((f'<li><a href="{SRC_URL[x]}" target="_blank" rel="noopener">{x}</a></li>' if x in SRC_URL else f"<li>{x}</li>") for x in p["sources"])
             write(p["path"],
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])

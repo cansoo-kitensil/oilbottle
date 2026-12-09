@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-09"
 UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261209-6"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261209-7"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -62,7 +62,7 @@ CATEGORIES = [
     {"name": "전자레인지 조리", "desc": "멀티 쿠커·미니 샌드위치 메이커 고르는 법과 맞춤 추천", "href": "/microwave-cooking-guide/", "live": True},
     {"name": "와인", "desc": "전동 와인오프너·진공 스토퍼·와인잔·선물세트 고르는 법과 맞춤 추천", "href": "/wine-guide/", "live": True},
     {"name": "양념통", "desc": "원터치·선반 세트·내열유리 양념통 고르는 법과 맞춤 추천", "href": "/spice-jar-guide/", "live": True},
-    {"name": "쌀·원두 보관용기", "desc": "진공 에어아웃 글래스와 내열유리 보관용기 세트", "href": "/spice-jar-guide/canister/", "live": True},
+    {"name": "쌀통·원두 보관용기", "desc": "내열유리 쌀통 1100ml, 원두 진공 보관용기, 보관용기 세트", "href": "/spice-jar-guide/canister/", "live": True},
     {"name": "캠핑 양념통 세트", "desc": "100ml 양념병 8개와 하드케이스 가방", "href": "/spice-jar-guide/camping/", "live": True},
     {"name": "주방 필수템", "desc": "전동 칼갈이·만능 채칼 7종·전동 거품기 비교와 맞춤 추천", "href": "/kitchen-essentials-guide/", "live": True},
     {"name": "블랙엣지 라인업", "desc": "내열유리 오일병·보관병 블랙엣지 에디션", "href": None, "live": False},
@@ -1091,7 +1091,8 @@ add("/wine-guide/faq/",
 # ---------------------------------------------------------------- 양념통·보관용기 가이드
 S = "/spice-jar-guide/"
 CF = "https://kitensil.co.kr/product/detail.html?product_no="
-P95, P141, P134, P20, P17, P111, P107, P106, P108, P103 = (CF + str(n) for n in (95, 141, 134, 20, 17, 111, 107, 106, 108, 103))
+P95, P141, P134, P20, P17, P111, P107, P106, P108, P103, P100 = (CF + str(n) for n in (95, 141, 134, 20, 17, 111, 107, 106, 108, 103, 100))
+N_RICE = "https://brand.naver.com/kitensil/products/9737628468"
 NB = "https://brand.naver.com/kitensil/products/"
 N_FLIP, N_CLING, N_BE, N_TRI, N_SHAKE, N_AIR, N_CAMP = (NB + i for i in ("9904801898", "12369470133", "11750961605", "7532871319", "7119088841", "9687514739", "10956849539"))
 IMG_SPICE = W_IMG + "20250918/f9a49247bf8aecade00ec6ee6f8ad9cd.jpg"
@@ -1101,6 +1102,7 @@ SRC_S_BE = "키텐실 블랙엣지 내열유리 양념통 상품 상세"
 SRC_S_TRI = "키텐실 트라이탄·유리 양념통 상품 상세"
 SRC_S_SHAKE = "시노글라스 원터치 양념병 2p 상품 상세"
 SRC_S_AIR = "키텐실 블랙엣지 에어아웃 글래스 상품 상세"
+SRC_S_RICE = "키텐실 블랙엣지 내열유리 쌀통 1100ml 상품 상세와 제품 사양"
 SRC_S_TOWER = "키텐실 사각·원형 보관용기 세트 상품 상세"
 SRC_S_MAG = "키텐실 마그넷 양념통 6P 세트 상품 상세"
 SRC_S_CAMP = "키텐실 캠핑 양념병 가방 상품 상세"
@@ -1111,7 +1113,7 @@ SPICE_TABS = [
     (S + "shelf-set/", "선반 세트·정리"),
     (S + "heat-resistant-glass/", "내열유리 양념통"),
     (S + "basic/", "기본 양념병"),
-    (S + "canister/", "쌀·원두 보관용기"),
+    (S + "canister/", "쌀통·원두 보관용기"),
     (S + "camping/", "캠핑 양념통"),
     (S + "faq/", "자주 묻는 질문"),
 ]
@@ -1130,7 +1132,9 @@ FAQ_S = [
     ("양념통에 붙일 이름 스티커가 있나요?", "블랙엣지 내열유리 양념통은 양념 이름이 적힌 방수 스티커 세트가 함께 들어 있습니다.", S + "heat-resistant-glass/"),
     ("소금·후추를 뿌려 쓰는 작은 양념병이 있나요?", "시노글라스 원터치 양념병 2p는 유리로 된 80ml 양념병으로, 원터치로 열어 톡톡 뿌려 쓸 수 있고 바닥에 미끄럼 방지 엠보 처리가 되어 있습니다.", S + "basic/"),
     ("트라이탄 양념통은 어떤 용량이 있나요?", "키텐실 양념통은 트라이탄 200·350·500ml와 유리 170·270ml가 있고, 뚜껑은 블랙과 화이트 중에 고릅니다.", S + "basic/"),
-    ("쌀이나 원두를 진공으로 보관하는 용기가 있나요?", "키텐실 블랙엣지 에어아웃 글래스는 내용물을 넣고 에어홀을 연 뒤 진공캡을 누르면 공기가 빠지는 용기입니다. 실리콘 패킹 2개로 이중 밀폐되며 900·1300·2000ml가 있습니다.", S + "canister/"),
+    ("원두를 진공으로 보관하는 용기가 있나요?", "키텐실 블랙엣지 에어아웃 글래스는 내용물을 넣고 에어홀을 연 뒤 진공캡을 누르면 공기가 빠지는 원두 보관용기입니다. 실리콘 패킹 2개로 이중 밀폐됩니다. 네이버 스토어에서는 900ml, 공식몰에서는 900·1300·2000ml를 고를 수 있습니다.", S + "canister/"),
+    ("유리 쌀통은 어떤 게 있나요?", "키텐실 블랙엣지 내열유리 쌀통은 1100ml 보로실리케이트 유리병으로, 쌀 1kg이 넉넉히 들어갑니다. 입구의 4.8cm 실리콘 노즐로 쌀·잡곡을 흘리지 않고 따를 수 있고, 지름 90mm·높이 275mm라 냉장고 문 선반에 세워 두기 좋습니다.", S + "canister/"),
+    ("유리 쌀통은 어떻게 세척하나요?", "유리병, 실리콘링, 노즐캡, 실리콘 노즐, 뚜껑 5개로 모두 분리해 씻습니다. 유리병은 열탕 소독할 수 있고, 뚜껑과 마개는 열탕 소독 때 변형될 수 있으니 따로 씻어 주세요.", S + "canister/"),
     ("파스타·시리얼 보관용기는 어떤 크기가 있나요?", "사각 타워 3P 세트는 650·1300·2100ml, 원형 4P 세트는 450·700·1000·1650ml입니다. 둘 다 내열유리 몸체에 스테인리스 304 뚜껑과 실리콘 패킹입니다.", S + "canister/"),
     ("캠핑 양념통 세트에는 무엇이 들어 있나요?", "키텐실 캠핑 양념통 세트는 100ml 미니 양념병 8개와 하드케이스 가방(아이보리·블랙)입니다. 가방 크기는 224 × 145 × 145mm입니다.", S + "camping/"),
     ("캠핑 양념통 가방은 방수가 되나요?", "가방 표면에 방수 기능이 있고, 안쪽 충격 흡수 폼이 양념병을 잡아 줍니다. 폼을 빼면 다용도 파우치로도 씁니다.", S + "camping/"),
@@ -1179,7 +1183,7 @@ SPICE_HUB_BODY = f'''
   <h2>소재로 비교하기</h2>
   {table("양념통 소재 비교", ["소재", "장점", "키텐실 상품"], [
       ["유리", "냄새·색이 잘 배지 않음, 열탕 소독", "플립 양념통, 원터치 양념병, 유리 양념병"],
-      ["내열유리(붕규산)", "온도 변화에 강함, 식기세척기·전자레인지(유리 용기 기준)", "블랙엣지 양념통, 에어아웃 글래스, 사각·원형 보관용기"],
+      ["내열유리(붕규산)", "온도 변화에 강함, 식기세척기·전자레인지(유리 용기 기준)", "블랙엣지 양념통, 쌀통 1100ml, 에어아웃 글래스, 사각·원형 보관용기"],
       ["트라이탄·AS", "가볍고 잘 깨지지 않음, 투명", "트라이탄 양념병, 클링팟 양념통"],
       ["스테인리스 304", "깨지지 않고 빛을 가림", "마그넷 양념통"]], row_head=True)}
 </div></section>
@@ -1191,7 +1195,7 @@ SPICE_HUB_BODY = f'''
     <li><a href="{S}shelf-set/"><b>선반 세트·정리</b><span>클링팟 380ml 4개 + 2단 선반, 마그넷 양념통</span><em>자세히 보기 →</em></a></li>
     <li><a href="{S}heat-resistant-glass/"><b>내열유리 양념통</b><span>블랙엣지 300·450ml, 스텐 스푼, 방수 스티커</span><em>자세히 보기 →</em></a></li>
     <li><a href="{S}basic/"><b>기본 양념병</b><span>트라이탄·유리 용량별, 80ml 소금·후추병</span><em>자세히 보기 →</em></a></li>
-    <li><a href="{S}canister/"><b>쌀·원두 보관용기</b><span>진공 에어아웃 글래스, 사각·원형 세트</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{S}canister/"><b>쌀통·원두 보관용기</b><span>유리 쌀통 1100ml, 원두 진공 용기, 사각·원형 세트</span><em>자세히 보기 →</em></a></li>
     <li><a href="{S}camping/"><b>캠핑 양념통</b><span>100ml 8개 + 하드케이스 가방</span><em>자세히 보기 →</em></a></li>
   </ul>
 </div></section>
@@ -1211,7 +1215,8 @@ SPICE_HUB_BODY = f'''
     ("product/big/20250918/f9a49247bf8aecade00ec6ee6f8ad9cd.jpg", "50% 50%", "키텐실 클링팟 양념통 세트", "380ml 4개 + 2단 선반", [("cafe24", P141), ("naver", N_CLING), ("coupang", COUPANG)]),
     ("product/big/20250728/f7918d913205c417ef885b412154241f.jpg", "50% 50%", "블랙엣지 내열유리 양념통 2p", "300·450ml · 스텐 스푼 · 방수 스티커", [("cafe24", P134), ("naver", N_BE)]),
     ("product/big/20230407/16f8b3f4038f90fafe4f7a6deaa21376.jpg", "50% 50%", "키텐실 트라이탄·유리 양념통", "트라이탄 200·350·500ml · 유리 170·270ml", [("cafe24", P20), ("naver", N_TRI)]),
-    ("product/big/20240807/615a30fc951dc2772dc03482a72cc557.jpg", "50% 50%", "블랙엣지 에어아웃 글래스", "진공 밀폐 · 900·1300·2000ml", [("cafe24", P111), ("naver", N_AIR)]),
+    ("product/big/20260506/f0215ec704f8743bcd3dd5109dfdf075.jpg", "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 1kg · 4.8cm 실리콘 노즐 · 5단 분리 세척", [("cafe24", P100), ("naver", N_RICE)]),
+    ("product/big/20240807/615a30fc951dc2772dc03482a72cc557.jpg", "50% 50%", "블랙엣지 에어아웃 글래스(원두)", "진공 밀폐 · 네이버 900ml · 공식몰 900·1300·2000ml", [("cafe24", P111), ("naver", N_AIR)]),
     ("upload/test/oil_camping/img/03.jpg", "50% 0%", "키텐실 캠핑 양념통 세트", "100ml 8개 + 하드케이스 가방", [("naver", N_CAMP), ("coupang", COUPANG)]),
   ])}
 </div></section>
@@ -1269,20 +1274,28 @@ add(S + "basic/",
     [SRC_S_TRI, SRC_S_SHAKE], section="spice", faq_src=FAQ_S, label="기본 양념병")
 
 add(S + "canister/",
-    "쌀·원두·파스타 보관용기 | 진공 에어아웃 글래스, 내열유리 세트 | 키텐실",
-    "쌀·잡곡·원두·시리얼·파스타를 오래 두는 밀폐 보관용기. 키텐실 블랙엣지 에어아웃 글래스(진공, 900·1300·2000ml)와 사각 3P(650·1300·2100ml)·원형 4P(450·700·1000·1650ml) 세트.",
-    "쌀·원두 보관용기", "쌀·원두처럼 오래 두고 쓰는 식재료는 공기를 막는 밀폐 보관용기에 담습니다. 공기까지 빼고 싶다면 진공 에어아웃 글래스, 크기별로 정리하려면 사각·원형 세트가 맞습니다.",
-    table("보관용기 비교", ["", "블랙엣지 에어아웃 글래스", "사각 타워 3P 세트", "원형 4P 세트"], [
-        ["밀폐 방식", "진공캡을 눌러 공기를 빼는 진공 밀폐, 실리콘 패킹 2개", "실리콘 패킹 뚜껑", "실리콘 패킹 뚜껑"],
-        ["용량", "900 · 1300 · 2000ml", "650 · 1300 · 2100ml", "450 · 700 · 1000 · 1650ml"],
-        ["소재", "붕규산 내열유리", "내열유리 + 스테인리스 304 뚜껑", "내열유리 + 스테인리스 304 뚜껑"],
-        ["어울리는 것", "원두, 쌀·잡곡, 시리얼", "파스타, 시리얼, 곡물", "견과, 차, 곡물, 파스타"]], row_head=True)
-    + '<h2>에어아웃 글래스 쓰는 법</h2><ol><li>내용물을 넣고 뚜껑을 닫습니다.</li><li>뚜껑의 에어홀을 열고 진공캡을 누르면 공기가 빠져나가 진공 상태가 됩니다.</li></ol><p>실리콘 패킹 2개로 이중 밀폐되어, 상품 안내에서는 액체를 담아도 새지 않는다고 설명합니다.</p>'
-    + '<h2>고를 때 볼 것</h2><ul class="checks"><li>원두·쌀처럼 공기와 습기에 예민한 것은 진공 밀폐</li><li>파스타처럼 긴 것은 높이가 있는 사각 2100ml·원형 1650ml</li><li>여러 식재료를 줄 맞춰 두려면 같은 디자인의 세트</li></ul>'
+    "쌀통·원두 보관용기 | 내열유리 쌀통 1100ml, 원두 진공 용기 | 키텐실",
+    "냉장고에 넣는 키텐실 블랙엣지 내열유리 쌀통 1100ml(쌀 1kg, 4.8cm 실리콘 노즐, 5단 분리 세척), 원두를 진공 보관하는 에어아웃 글래스, 파스타·시리얼용 사각 3P·원형 4P 세트.",
+    "쌀통·원두 보관용기", "쌀은 따르기 편한 유리 쌀통에, 원두는 공기를 빼는 진공 용기에 담으면 좋습니다. 키텐실 블랙엣지 내열유리 쌀통 1100ml는 쌀 1kg이 넉넉히 들어가고, 실리콘 노즐로 흘리지 않고 따릅니다.",
+    table("보관용기 비교", ["", "블랙엣지 내열유리 쌀통", "블랙엣지 에어아웃 글래스", "사각 3P · 원형 4P 세트"], [
+        ["어울리는 것", "쌀, 잡곡, 시리얼, 사료, 육수", "원두", "파스타, 시리얼, 견과, 차"],
+        ["용량", "1100ml (쌀 1kg 이상)", "네이버 900ml · 공식몰 900·1300·2000ml", "사각 650·1300·2100ml · 원형 450·700·1000·1650ml"],
+        ["입구·밀폐", "4.8cm 실리콘 노즐로 따르기, 실리콘링 밀폐", "진공캡을 눌러 공기를 빼는 진공 밀폐, 실리콘 패킹 2개", "실리콘 패킹 뚜껑"],
+        ["소재", "보로실리케이트 내열유리, 스테인리스, PMMA, ABS, 실리콘", "붕규산 내열유리", "내열유리 + 스테인리스 304 뚜껑"]], row_head=True)
+    + '<h2>유리 쌀통 1100ml</h2>'
+    + table("블랙엣지 내열유리 쌀통", ["항목", "내용"], [
+        ["용량", "1100ml, 쌀 1kg 이상"], ["크기", "지름 90mm(유리병), 높이 275mm(뚜껑 포함)"], ["색상", "블랙"],
+        ["구성", "1p, 3p, 5p"], ["분리 세척", "유리병, 실리콘링, 노즐캡, 실리콘 노즐, 뚜껑 5단 분리"]], row_head=True)
+    + '<ul class="checks"><li><b>넓은 실리콘 노즐</b>: 4.8cm 노즐로 쌀·잡곡은 물론 육수 같은 액체도 흘리지 않고 따릅니다.</li><li><b>계량 눈금 뚜껑</b>: 뚜껑에 눈금이 있어 쌀을 덜어 쓸 때 편합니다.</li><li><b>보로실리케이트 유리</b>: 투명해서 남은 양이 보이고 냄새가 잘 배지 않습니다.</li><li><b>열탕 소독</b>: 유리병은 열탕 소독할 수 있습니다. 소독 중 깨지면 무상 교환해 준다고 안내합니다. 뚜껑과 마개는 열탕 때 변형될 수 있어 따로 씻습니다.</li><li><b>식약처 검사</b>: 식약처(MFDS) 식품용기 검사를 받은 소재라고 안내합니다.</li></ul>'
+    + '<p class="note">유리는 직화 가열할 수 없습니다. 노즐과 실리콘링을 끝까지 끼워야 밀폐가 잘 됩니다.</p>'
+    + prods([("product/big/20260506/f0215ec704f8743bcd3dd5109dfdf075.jpg", "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 1kg · 4.8cm 실리콘 노즐 · 1p/3p/5p", [("cafe24", P100), ("naver", N_RICE)])])
+    + '<h2>원두는 에어아웃 글래스</h2><ol><li>원두를 넣고 뚜껑을 닫습니다.</li><li>뚜껑의 에어홀을 열고 진공캡을 누르면 공기가 빠져나가 진공 상태가 됩니다.</li></ol><p>실리콘 패킹 2개로 이중 밀폐됩니다. 네이버 스토어는 900ml 원두 보관용기로, 공식몰은 900·1300·2000ml 중에 골라 살 수 있습니다.</p>'
+    + prods([("product/big/20240807/615a30fc951dc2772dc03482a72cc557.jpg", "50% 50%", "블랙엣지 에어아웃 글래스(원두)", "진공 밀폐 · 네이버 900ml · 공식몰 900·1300·2000ml", [("naver", N_AIR), ("cafe24", P111)])])
+    + '<h2>파스타·시리얼은 크기별 세트</h2><ul class="checks"><li>파스타처럼 긴 것은 높이가 있는 사각 2100ml·원형 1650ml</li><li>여러 식재료를 줄 맞춰 두려면 같은 디자인의 세트</li></ul>'
     + prods([("product/big/20240524/d90bebba359b7dd4da5ee689c0ffb31c.jpg", "50% 50%", "키텐실 사각 타워 보관용기 3P", "650·1300·2100ml · 스텐 뚜껑", [("cafe24", P107)]),
              ("product/big/20240524/f6aa1507f7f77c144b3ee0d1ae2057cd.jpg", "50% 50%", "키텐실 원형 보관용기 4P", "450·700·1000·1650ml · 스텐 뚜껑", [("cafe24", P106)])]),
     [(S + "heat-resistant-glass/", "내열유리 양념통"), (S, "내게 맞는 보관용기 추천받기")],
-    [SRC_S_AIR, SRC_S_TOWER], section="spice", faq_src=FAQ_S, label="쌀·원두 보관용기")
+    [SRC_S_RICE, SRC_S_AIR, SRC_S_TOWER], section="spice", faq_src=FAQ_S, label="쌀통·원두 보관용기")
 
 add(S + "camping/",
     "캠핑 양념통 세트 | 100ml 양념병 8개 + 하드케이스 가방 | 키텐실",
@@ -1608,7 +1621,7 @@ def build():
             body = p["body"].replace("{CALC}", "")
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
-            SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P153, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
+            SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P153, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_RICE: P100, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
             src = "".join((f'<li><a href="{SRC_URL[x]}" target="_blank" rel="noopener">{x}</a></li>' if x in SRC_URL else f"<li>{x}</li>") for x in p["sources"])
             write(p["path"],
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])

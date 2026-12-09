@@ -262,6 +262,8 @@ with sync_playwright() as p:
     check("클링팟 결과 3채널", "클링팟" in sx.inner_text(".kt-step-title") and len(channels(sx)) == 3, str(channels(sx)))
     sx.click("text=처음부터"); pick(sx, "store"); pick(sx, "air")
     check("에어아웃 결과", "에어아웃" in sx.inner_text(".kt-step-title"))
+    sx.click("text=처음부터"); pick(sx, "store"); pick(sx, "rice")
+    check("쌀통 결과 2채널", "쌀통" in sx.inner_text(".kt-step-title") and len(channels(sx)) == 2, str(channels(sx)))
     sx.goto(SURL); sx.click("[data-tree-preset=camp]")
     check("캠핑 바로 추천", "캠핑" in sx.inner_text(".kt-step-title"))
     check("양념통 콘솔 오류 없음", not serr, str(serr))

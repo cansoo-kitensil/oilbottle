@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-09"
 UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261209-5"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261209-6"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -1308,7 +1308,7 @@ add(S + "faq/",
 
 # ---------------------------------------------------------------- 주방 필수템 가이드 (칼갈이·채칼·거품기)
 K = "/kitchen-essentials-guide/"
-P163, P149 = CF + "163", CF + "149"
+P153, P149 = CF + "153", CF + "149"
 N_SHARP, N_SLICER, N_FROTH = (NB + i for i in ("13093827547", "13664998045", "13626285684"))
 IMG_KIT = W_IMG + "20260715/1d80e20d5872769ced50d0ce14d90344.jpg"
 IMG_SHARP = "upload/test/elec_knife_shapener/img/01.jpg"
@@ -1403,7 +1403,7 @@ KIT_HUB_BODY = f'''
   <h2>가이드에 나온 상품</h2>
   {prods([
     (IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP), ("coupang", COUPANG)]),
-    ("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P163), ("naver", N_SLICER)]),
+    ("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P153), ("naver", N_SLICER)]),
     ("product/big/20261116/8a65d03748223d1253984247048a71ef.jpg", "50% 50%", "키텐실 커버형 전동 거품기", "2단 속도 · C타입 충전 · 블랙/라이트 베이지", [("cafe24", P149), ("naver", N_FROTH)]),
   ])}
 </div></section>
@@ -1442,7 +1442,7 @@ add(K + "slicer/",
     + '<h2>큐브 칼날 쓰는 법</h2><ol><li>투명 트레이 위에 본체를 올립니다.</li><li>누름판의 버튼을 눌러 열고 큐브 칼날을 끼웁니다.</li><li>재료를 적당한 크기로 잘라 칼날 위에 올리고 누름판을 눌러 내립니다.</li></ol>'
     + '<h2>채칼·슬라이서 쓰는 법</h2><ol><li>트레이 위에 본체를 올리고 쓸 칼날을 끼웁니다.</li><li>재료를 안전홀더로 잡고 앞뒤로 밀어 썹니다. 썬 재료는 아래 트레이에 모입니다.</li></ol>'
     + '<h2>안전하게 쓰려면</h2><ul class="checks"><li>재료가 작아지면 맨손 대신 안전홀더를 쓰세요.</li><li>칼날을 바꿀 때는 날 부분을 잡지 마세요.</li><li>재료의 크기와 힘 조절에 따라 썬 모양이 조금씩 다를 수 있습니다.</li></ul>'
-    + prods([("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P163), ("naver", N_SLICER)])]),
+    + prods([("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P153), ("naver", N_SLICER)])]),
     [(K + "knife-sharpener/", "전동 칼갈이"), (K, "내게 맞는 주방 도구 추천받기")],
     [SRC_K_SLICER], section="kitchen", faq_src=FAQ_K, label="만능 채칼")
 
@@ -1608,7 +1608,7 @@ def build():
             body = p["body"].replace("{CALC}", "")
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
-            SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P163, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
+            SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P153, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
             src = "".join((f'<li><a href="{SRC_URL[x]}" target="_blank" rel="noopener">{x}</a></li>' if x in SRC_URL else f"<li>{x}</li>") for x in p["sources"])
             write(p["path"],
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])

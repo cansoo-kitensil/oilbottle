@@ -246,6 +246,27 @@ with sync_playwright() as p:
     check("와인 콘솔 오류 없음", not werr, str(werr))
     wm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); wm.goto(WURL)
     check("와인 모바일 넘침 없음", wm.evaluate("document.documentElement.scrollWidth") <= 375)
+
+    SURL = f"http://127.0.0.1:{PORT}/spice-jar-guide/"
+    sctx = b.new_context(java_script_enabled=False); sctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
+    sp = sctx.new_page(); sp.goto(SURL)
+    check("양념통 JS 없이 본문·소재 비교", all(k in sp.inner_text("main") for k in ["양념통 고르는 법", "소재로 비교하기", "내열유리"]))
+    check("양념통 탭 8개·메뉴 활성", sp.locator(".subnav a").count() == 8 and sp.locator('.catbar a[aria-current=page]').inner_text() == "양념통")
+    for slug, kw in {"one-touch": "250도", "shelf-set": "380ml", "heat-resistant-glass": "6.3cm", "basic": "80ml", "canister": "2100ml", "camping": "224", "faq": "자주 묻는 질문"}.items():
+        sp.goto(SURL + slug + "/")
+        ldj = json.loads(sp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
+        check(f"양념통 {slug}: 본문·FAQ 구조화", kw in sp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+    sctx.close()
+    sx = new_page(); serr = []; sx.on("pageerror", lambda e: serr.append(str(e))); sx.goto(SURL)
+    sx.click("[data-start]"); pick(sx, "daily"); pick(sx, "set")
+    check("클링팟 결과 3채널", "클링팟" in sx.inner_text(".kt-step-title") and len(channels(sx)) == 3, str(channels(sx)))
+    sx.click("text=처음부터"); pick(sx, "store"); pick(sx, "air")
+    check("에어아웃 결과", "에어아웃" in sx.inner_text(".kt-step-title"))
+    sx.goto(SURL); sx.click("[data-tree-preset=camp]")
+    check("캠핑 바로 추천", "캠핑" in sx.inner_text(".kt-step-title"))
+    check("양념통 콘솔 오류 없음", not serr, str(serr))
+    sm = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); sm.goto(SURL)
+    check("양념통 모바일 넘침 없음", sm.evaluate("document.documentElement.scrollWidth") <= 375)
     b.close()
 
 srv.shutdown()

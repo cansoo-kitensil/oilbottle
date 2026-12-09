@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-09"
 UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261209-1"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261209-2"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -60,9 +60,9 @@ CATEGORIES = [
     {"name": "그라인더", "desc": "전동·수동 소금후추, 깨, 치즈 그라인더 고르는 법과 맞춤 추천", "href": "/grinder-guide/", "live": True},
     {"name": "전자레인지 조리", "desc": "멀티 쿠커·미니 샌드위치 메이커 고르는 법과 맞춤 추천", "href": "/microwave-cooking-guide/", "live": True},
     {"name": "와인", "desc": "전동 와인오프너·진공 스토퍼·와인잔·선물세트 고르는 법과 맞춤 추천", "href": "/wine-guide/", "live": True},
-    {"name": "양념통", "desc": "원터치 양념통·선반 세트로 양념 정리", "href": None, "live": False},
-    {"name": "쌀통", "desc": "밀폐 내열유리 쌀통과 보관용기 고르기", "href": None, "live": False},
-    {"name": "캠핑 양념통 세트", "desc": "100ml 오일병 8개와 전용 가방", "href": None, "live": False},
+    {"name": "양념통", "desc": "원터치·선반 세트·내열유리 양념통 고르는 법과 맞춤 추천", "href": "/spice-jar-guide/", "live": True},
+    {"name": "쌀·원두 보관용기", "desc": "진공 에어아웃 글래스와 내열유리 보관용기 세트", "href": "/spice-jar-guide/canister/", "live": True},
+    {"name": "캠핑 양념통 세트", "desc": "100ml 양념병 8개와 하드케이스 가방", "href": "/spice-jar-guide/camping/", "live": True},
     {"name": "전동 칼갈이", "desc": "프리미엄 전동 칼갈이 사용과 고르기", "href": None, "live": False},
     {"name": "전동 거품기", "desc": "충전식 우유 거품기로 홈카페 만들기", "href": None, "live": False},
     {"name": "블랙엣지 라인업", "desc": "내열유리 오일병·보관병 블랙엣지 에디션", "href": None, "live": False},
@@ -1075,6 +1075,223 @@ add("/wine-guide/faq/",
     [SRC_W_OPEN, SRC_W_STOP, SRC_W_SET, SRC_W_GLASS, SRC_W_RACK, SRC_W_GIFT], faq_urls=[u for _, _, u in FAQ_W], section="wine", faq_src=FAQ_W)
 
 
+# ---------------------------------------------------------------- 양념통·보관용기 가이드
+S = "/spice-jar-guide/"
+CF = "https://kitensil.co.kr/product/detail.html?product_no="
+P95, P141, P134, P20, P17, P111, P107, P106, P108, P103 = (CF + str(n) for n in (95, 141, 134, 20, 17, 111, 107, 106, 108, 103))
+NB = "https://brand.naver.com/kitensil/products/"
+N_FLIP, N_CLING, N_BE, N_TRI, N_SHAKE, N_AIR, N_CAMP = (NB + i for i in ("9904801898", "12369470133", "11750961605", "7532871319", "7119088841", "9687514739", "10956849539"))
+IMG_SPICE = W_IMG + "20250918/f9a49247bf8aecade00ec6ee6f8ad9cd.jpg"
+SRC_S_FLIP = "키텐실 시노글라스 플립 글라썸 양념통 350ml 상품 상세"
+SRC_S_CLING = "키텐실 클링팟 양념통 세트 상품 상세"
+SRC_S_BE = "키텐실 블랙엣지 내열유리 양념통 상품 상세"
+SRC_S_TRI = "키텐실 트라이탄·유리 양념통 상품 상세"
+SRC_S_SHAKE = "시노글라스 원터치 양념병 2p 상품 상세"
+SRC_S_AIR = "키텐실 블랙엣지 에어아웃 글래스 상품 상세"
+SRC_S_TOWER = "키텐실 사각·원형 보관용기 세트 상품 상세"
+SRC_S_MAG = "키텐실 마그넷 양념통 6P 세트 상품 상세"
+SRC_S_CAMP = "키텐실 캠핑 양념병 가방 상품 상세"
+
+SPICE_TABS = [
+    (S, "추천받기"),
+    (S + "one-touch/", "원터치 양념통"),
+    (S + "shelf-set/", "선반 세트·정리"),
+    (S + "heat-resistant-glass/", "내열유리 양념통"),
+    (S + "basic/", "기본 양념병"),
+    (S + "canister/", "쌀·원두 보관용기"),
+    (S + "camping/", "캠핑 양념통"),
+    (S + "faq/", "자주 묻는 질문"),
+]
+FAQ_S = [
+    ("양념통은 유리와 플라스틱 중 무엇이 좋나요?", "유리는 냄새와 색이 잘 배지 않고 열탕 소독을 할 수 있습니다. 내열유리는 온도 변화에 강해 식기세척기·전자레인지에도 씁니다. 트라이탄·AS 같은 투명 플라스틱은 가볍고 잘 깨지지 않아 자주 들고 쓰기 편합니다.", S),
+    ("한 손으로 열 수 있는 양념통이 있나요?", "키텐실 시노글라스 플립 양념통은 손잡이를 터치하면 뚜껑이 250도 열리고, 클링팟 양념통은 손잡이를 잡는 것과 거의 동시에 뚜껑이 90도 열립니다. 요리하면서 다른 손에 스푼을 든 채로 쓸 수 있습니다.", S + "one-touch/"),
+    ("플립 양념통 크기와 용량은 어떻게 되나요?", "350ml이며 지름 85mm, 높이 108mm(뚜껑 포함), 손잡이까지 가로 128mm, 입구 안지름 60mm입니다. 큰 스푼도 들어가는 넓은 입구입니다.", S + "one-touch/"),
+    ("플립 양념통 색상은 몇 가지인가요?", "화이트, 핑크, 옐로우, 그린 4가지입니다. 색을 다르게 고르면 소금·설탕·고춧가루를 한눈에 구분할 수 있습니다.", S + "one-touch/"),
+    ("양념통에 스푼이 들어 있나요?", "플립 양념통에는 전용 스푼, 클링팟 양념통에는 5ml(1작은술) 계량 스푼과 스크래퍼 겸 스푼 거치대, 블랙엣지 내열유리 양념통에는 스테인리스 304 스푼이 들어 있습니다.", S),
+    ("유리 양념통을 식기세척기에 넣어도 되나요?", "시노글라스 유리 양념통은 70도 이하에서 식기세척기를 쓸 수 있고, 블랙엣지 내열유리 양념통의 유리 용기도 식기세척기에 넣을 수 있습니다. 세척 후에는 물기를 닦아 바람이 잘 통하는 곳에서 말립니다.", S + "one-touch/"),
+    ("유리 양념통을 냉동실이나 전자레인지에 넣어도 되나요?", "시노글라스 플립 양념통 유리병은 냉동 보관과 전자레인지 사용이 안 됩니다. 블랙엣지 내열유리 양념통의 유리 용기는 영하 20도~120도에서 쓸 수 있고 전자레인지는 3분 이내로 안내합니다.", S + "heat-resistant-glass/"),
+    ("양념통 선반 세트는 어떻게 구성되어 있나요?", "키텐실 클링팟 양념통 세트는 380ml 양념통 4개와 전용 2단 철제 선반입니다. 양념통 하나는 5.9 × 14.9 × 10cm, 선반은 14.5 × 11.5 × 18.5cm입니다.", S + "shelf-set/"),
+    ("클링팟 양념통은 어떤 소재인가요?", "양념통은 AS·PP와 실리콘, 선반은 철제·ABS입니다. AS는 유리처럼 투명하면서 가볍고 쉽게 깨지지 않으며, 착색과 변색에 강하다고 안내합니다.", S + "shelf-set/"),
+    ("양념이 굳거나 눅눅해지지 않게 하려면?", "뚜껑이 꼭 닫히는 밀폐 양념통에 담아 습기를 막는 것이 좋습니다. 클링팟은 뚜껑에 실리콘 실링이 있고, 플립 양념통은 실리콘링으로 밀폐됩니다.", S + "shelf-set/"),
+    ("입구가 넓은 양념통이 있나요?", "블랙엣지 내열유리 양념통은 입구가 6.3cm, 플립 양념통은 입구 안지름이 60mm라 큰 스푼으로 덜거나 내용물을 채우기 편합니다.", S + "heat-resistant-glass/"),
+    ("양념통에 붙일 이름 스티커가 있나요?", "블랙엣지 내열유리 양념통은 양념 이름이 적힌 방수 스티커 세트가 함께 들어 있습니다.", S + "heat-resistant-glass/"),
+    ("소금·후추를 뿌려 쓰는 작은 양념병이 있나요?", "시노글라스 원터치 양념병 2p는 유리로 된 80ml 양념병으로, 원터치로 열어 톡톡 뿌려 쓸 수 있고 바닥에 미끄럼 방지 엠보 처리가 되어 있습니다.", S + "basic/"),
+    ("트라이탄 양념통은 어떤 용량이 있나요?", "키텐실 양념통은 트라이탄 200·350·500ml와 유리 170·270ml가 있고, 뚜껑은 블랙과 화이트 중에 고릅니다.", S + "basic/"),
+    ("쌀이나 원두를 진공으로 보관하는 용기가 있나요?", "키텐실 블랙엣지 에어아웃 글래스는 내용물을 넣고 에어홀을 연 뒤 진공캡을 누르면 공기가 빠지는 용기입니다. 실리콘 패킹 2개로 이중 밀폐되며 900·1300·2000ml가 있습니다.", S + "canister/"),
+    ("파스타·시리얼 보관용기는 어떤 크기가 있나요?", "사각 타워 3P 세트는 650·1300·2100ml, 원형 4P 세트는 450·700·1000·1650ml입니다. 둘 다 내열유리 몸체에 스테인리스 304 뚜껑과 실리콘 패킹입니다.", S + "canister/"),
+    ("캠핑 양념통 세트에는 무엇이 들어 있나요?", "키텐실 캠핑 양념통 세트는 100ml 미니 양념병 8개와 하드케이스 가방(아이보리·블랙)입니다. 가방 크기는 224 × 145 × 145mm입니다.", S + "camping/"),
+    ("캠핑 양념통 가방은 방수가 되나요?", "가방 표면에 방수 기능이 있고, 안쪽 충격 흡수 폼이 양념병을 잡아 줍니다. 폼을 빼면 다용도 파우치로도 씁니다.", S + "camping/"),
+    ("스테인리스 양념통도 있나요?", "키텐실 마그넷 양념통 6P 세트는 스테인리스 304 양념통 6개와 거치대로, 뚜껑을 돌려 3가지 토출구로 양을 조절합니다.", S + "shelf-set/"),
+]
+
+SPICE_HUB_BODY = f'''
+<section class="hub-hero"><div class="wrap-wide">
+  <p class="eyebrow">키텐실 양념통 가이드</p>
+  <h1>양념통 고르는 법</h1>
+  <p class="lead">매일 쓰는 소금·설탕부터 쌀·원두 보관, 캠핑까지. 어디에 무엇을 담을지 고르면 맞는 양념통을 알려드려요.</p>
+  <div class="finder-hero" id="finder">
+    <div class="finder-photo">
+      <img src="{IMG_SPICE}" alt="키텐실 클링팟 양념통 세트와 2단 선반" width="1000" height="1000" fetchpriority="high">
+      <span class="tag">원터치 · 선반 세트 · 내열유리 · 캠핑</span>
+    </div>
+    <div class="finder-panel">
+      <h2>내게 맞는 양념통 찾기</h2>
+      <p class="finder-intro">질문 한두 개에 답하면 맞는 양념통과 추천 이유를 보여드립니다. 개인정보는 묻지 않습니다.</p>
+      <div data-tree-finder aria-live="polite"><noscript><p>추천 도구는 JavaScript가 필요합니다. 위 메뉴의 주제별 안내를 참고해 주세요.</p></noscript></div>
+      <div class="presets">
+        <p>이런 분께 바로 추천</p>
+        <ul>
+          <li><button type="button" data-tree-preset="daily,onehand">요리하며 한 손으로</button></li>
+          <li><button type="button" data-tree-preset="daily,set">조리대 정리</button></li>
+          <li><button type="button" data-tree-preset="store,air">쌀·원두 보관</button></li>
+          <li><button type="button" data-tree-preset="camp">캠핑 양념</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>주방에서 양념이 놓이는 자리부터 생각하세요</h2>
+  <ol class="steps3">
+    <li><b>불 옆, 매일 쓰는 양념</b><span>소금·설탕·고춧가루는 한 손으로 열리는 원터치 양념통에</span></li>
+    <li><b>조리대·수납장 정리</b><span>크기를 맞춘 선반 세트나 이름표 붙인 양념병으로 한 줄로</span></li>
+    <li><b>오래 두는 식재료</b><span>쌀·잡곡·원두·파스타는 공기를 막는 밀폐 보관용기에</span></li>
+  </ol>
+  <p class="note">밖에서 요리한다면 양념병 8개를 하드케이스에 담는 캠핑 양념통 세트가 있습니다.</p>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>소재로 비교하기</h2>
+  {table("양념통 소재 비교", ["소재", "장점", "키텐실 상품"], [
+      ["유리", "냄새·색이 잘 배지 않음, 열탕 소독", "플립 양념통, 원터치 양념병, 유리 양념병"],
+      ["내열유리(붕규산)", "온도 변화에 강함, 식기세척기·전자레인지(유리 용기 기준)", "블랙엣지 양념통, 에어아웃 글래스, 사각·원형 보관용기"],
+      ["트라이탄·AS", "가볍고 잘 깨지지 않음, 투명", "트라이탄 양념병, 클링팟 양념통"],
+      ["스테인리스 304", "깨지지 않고 빛을 가림", "마그넷 양념통"]], row_head=True)}
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>종류별로 알아보기</h2>
+  <ul class="topics">
+    <li><a href="{S}one-touch/"><b>원터치 양념통</b><span>손잡이 터치로 250도 플립, 350ml, 4가지 색</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{S}shelf-set/"><b>선반 세트·정리</b><span>클링팟 380ml 4개 + 2단 선반, 마그넷 양념통</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{S}heat-resistant-glass/"><b>내열유리 양념통</b><span>블랙엣지 300·450ml, 스텐 스푼, 방수 스티커</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{S}basic/"><b>기본 양념병</b><span>트라이탄·유리 용량별, 80ml 소금·후추병</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{S}canister/"><b>쌀·원두 보관용기</b><span>진공 에어아웃 글래스, 사각·원형 세트</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{S}camping/"><b>캠핑 양념통</b><span>100ml 8개 + 하드케이스 가방</span><em>자세히 보기 →</em></a></li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>많이 묻는 질문</h2>
+  <div class="quick">
+    {"".join(f'<details><summary>{q}</summary><p>{a} <a href="{u}">자세히 보기</a></p></details>' for q, a, u in FAQ_S[:5])}
+  </div>
+  <a class="more" href="{S}faq/">질문 더 보기 →</a>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>가이드에 나온 상품</h2>
+  {prods([
+    ("product/big/20240202/c7f0bb1253d64097f24ea58355e31c82.jpg", "50% 50%", "키텐실 시노글라스 플립 양념통 350ml", "원터치 250도 플립 · 스푼 포함 · 4색", [("cafe24", P95), ("naver", N_FLIP)]),
+    ("product/big/20250918/f9a49247bf8aecade00ec6ee6f8ad9cd.jpg", "50% 50%", "키텐실 클링팟 양념통 세트", "380ml 4개 + 2단 선반", [("cafe24", P141), ("naver", N_CLING), ("coupang", COUPANG)]),
+    ("product/big/20250728/f7918d913205c417ef885b412154241f.jpg", "50% 50%", "블랙엣지 내열유리 양념통 2p", "300·450ml · 스텐 스푼 · 방수 스티커", [("cafe24", P134), ("naver", N_BE)]),
+    ("product/big/20230407/16f8b3f4038f90fafe4f7a6deaa21376.jpg", "50% 50%", "키텐실 트라이탄·유리 양념통", "트라이탄 200·350·500ml · 유리 170·270ml", [("cafe24", P20), ("naver", N_TRI)]),
+    ("product/big/20240807/615a30fc951dc2772dc03482a72cc557.jpg", "50% 50%", "블랙엣지 에어아웃 글래스", "진공 밀폐 · 900·1300·2000ml", [("cafe24", P111), ("naver", N_AIR)]),
+    ("upload/test/oil_camping/img/option_a.jpg", "50% 20%", "키텐실 캠핑 양념통 세트", "100ml 8개 + 하드케이스 가방", [("naver", N_CAMP), ("coupang", COUPANG)]),
+  ])}
+</div></section>
+'''
+
+add(S + "one-touch/",
+    "원터치 양념통 | 한 손으로 여는 플립 양념통 350ml | 키텐실",
+    "손잡이를 터치하면 뚜껑이 250도 열리는 키텐실 시노글라스 플립 양념통. 350ml, 유리병, 전용 스푼, 실리콘링 3단 분리 세척, 화이트·핑크·옐로우·그린.",
+    "원터치 양념통", "요리하면서 한 손으로 열고 바로 덜어 쓰려면 원터치 양념통이 편합니다. 키텐실 시노글라스 플립 양념통은 손잡이를 터치하면 뚜껑이 250도 열리는 350ml 유리 양념통입니다.",
+    table("시노글라스 플립 양념통", ["항목", "내용"], [
+        ["용량", "350ml"], ["크기", "지름 85mm · 높이 108mm(뚜껑 포함) · 손잡이까지 가로 128mm"], ["입구", "안지름 60mm"],
+        ["색상", "화이트, 핑크, 옐로우, 그린"], ["재질", "유리, PP, 실리콘 · 스푼 PP"], ["구성", "양념통 + 전용 스푼"]], row_head=True)
+    + '<h2>왜 플립 양념통일까요?</h2><ul class="checks"><li><b>원터치 플립</b>: 손잡이를 터치하면 뚜껑이 250도 열려, 다른 손에 스푼을 든 채로 씁니다.</li><li><b>밀폐</b>: 실리콘링이 공기와 습기를 막아 양념이 눅눅해지는 것을 줄입니다.</li><li><b>유리병</b>: 냄새와 색이 잘 배지 않고 열탕 소독을 할 수 있습니다.</li><li><b>넓은 입구</b>: 큰 스푼도 들어가고 내용물을 채우기 쉽습니다.</li><li><b>분리 세척</b>: 실리콘링까지 3단으로 분리해 구석구석 씻습니다.</li></ul>'
+    + '<h2>쓰고 관리할 때</h2><ul class="checks"><li>스펀지와 중성세제로 씻고, 물기를 닦아 바람이 잘 통하는 곳에서 말립니다.</li><li>식기세척기는 70도 이하에서 씁니다.</li><li>유리병은 냉동실 보관과 전자레인지·오븐 사용이 안 됩니다.</li><li>연마제가 든 수세미는 흠집과 파손의 원인이 됩니다.</li></ul>',
+    [(S + "shelf-set/", "여러 개를 선반으로 정리하기"), (S + "heat-resistant-glass/", "내열유리 양념통"), (S, "내게 맞는 양념통 추천받기")],
+    [SRC_S_FLIP], section="spice", faq_src=FAQ_S, label="원터치 양념통")
+
+add(S + "shelf-set/",
+    "양념통 선반 세트 | 클링팟 380ml 4P + 2단 선반 | 키텐실",
+    "조리대 위 양념을 한 번에 정리하는 키텐실 클링팟 양념통 세트: 380ml 4개와 2단 철제 선반, 원터치 손잡이, 5ml 계량 스푼과 스크래퍼, 실리콘 실링. 스테인리스 마그넷 양념통 6P도.",
+    "양념통 선반 세트·정리", "자주 쓰는 양념을 조리대 한쪽에 모아 두려면 선반이 함께 있는 세트가 편합니다. 키텐실 클링팟 양념통 세트는 380ml 양념통 4개와 2단 철제 선반으로 되어 있습니다.",
+    table("클링팟 양념통 세트", ["항목", "내용"], [
+        ["구성", "양념통 380ml 4개 + 2단 철제 선반"], ["양념통 크기", "5.9 × 14.9 × 10cm"], ["선반 크기", "14.5 × 11.5 × 18.5cm"],
+        ["재질", "양념통 AS·PP·실리콘 · 선반 철제·ABS"], ["양념통마다", "5ml(1작은술) 계량 스푼 + 스크래퍼 겸 스푼 거치대"]], row_head=True)
+    + '<h2>클링팟이 편한 이유</h2><ul class="checks"><li><b>원터치 오픈 손잡이</b>: 손잡이를 잡는 것과 거의 동시에 뚜껑이 90도로 열립니다.</li><li><b>계량 스푼과 스크래퍼</b>: 5ml 스푼으로 덜고, 스크래퍼로 윗면을 깎아 필요한 양만 씁니다. 스푼이 거치대에 걸려 양념에 닿지 않습니다.</li><li><b>실리콘 실링</b>: 뚜껑 안 실리콘이 공기·먼지·습기를 막습니다.</li><li><b>U형 곡선 내부</b>: 모서리가 둥글어 끝까지 덜어 쓰고 씻기 쉽습니다.</li><li><b>AS 소재</b>: 유리처럼 투명하지만 가볍고 잘 깨지지 않으며, 착색·변색에 강하다고 안내합니다.</li><li><b>2단 선반</b>: 4개를 위아래로 세워 조리대 공간을 아낍니다.</li></ul>'
+    + '<h2>스테인리스로 정리하고 싶다면</h2><p>키텐실 마그넷 양념통 6P 세트는 스테인리스 304 양념통 6개와 거치대로 되어 있고, 뚜껑을 돌려 3가지 토출구로 양을 조절합니다.</p>'
+    + prods([("product/big/20240527/248f6b45e8ca24f9cb4b8a59f370eb68.jpg", "50% 50%", "키텐실 마그넷 양념통 6P 세트", "스테인리스 304 · 거치대 · 3가지 토출구", [("cafe24", P108)])]),
+    [(S + "one-touch/", "원터치 플립 양념통"), (S + "basic/", "용량별 기본 양념병"), (S, "내게 맞는 양념통 추천받기")],
+    [SRC_S_CLING, SRC_S_MAG], section="spice", faq_src=FAQ_S, label="선반 세트·정리")
+
+add(S + "heat-resistant-glass/",
+    "내열유리 양념통 | 블랙엣지 300·450ml, 스텐 스푼 | 키텐실",
+    "붕규산 내열유리 몸체에 원터치 뚜껑, 스테인리스 304 스푼, 6.3cm 넓은 입구. 키텐실 블랙엣지 내열유리 양념통 300ml·450ml 2p, 방수 이름 스티커 포함.",
+    "내열유리 양념통", "열탕 소독과 식기세척기까지 마음 편히 쓰려면 내열유리 양념통이 맞습니다. 키텐실 블랙엣지 양념통은 붕규산 내열유리 몸체에 원터치 뚜껑과 스테인리스 304 스푼을 더했습니다.",
+    table("블랙엣지 내열유리 양념통", ["항목", "내용"], [
+        ["용량·구성", "300ml 2개 또는 450ml 2개"], ["입구", "6.3cm"], ["스푼", "스테인리스 304 전용 스푼"],
+        ["함께 주는 것", "양념 이름 방수 스티커 세트"], ["디자인", "ㄱ자 스테인리스 손잡이, 블랙 엣지"]], row_head=True)
+    + '<h2>내열유리라서 되는 것</h2><p>내열유리(붕규산 유리)는 붕소를 섞어 열에 강하고 잘 깨지지 않는 유리입니다. 상품 안내 기준으로 유리 용기는 아래처럼 쓸 수 있습니다.</p><ul class="checks"><li>식기세척기, 열탕 소독</li><li>전자레인지 3분 이내</li><li>영하 20도~120도, 냉장 보관</li><li>BPA Free</li></ul>'
+    + '<p class="note">뚜껑과 스푼은 유리 용기와 따로 분리해 관리해 주세요.</p>'
+    + '<h2>이런 분께 맞아요</h2><ul class="checks"><li>양념통을 자주 열탕 소독하는 분</li><li>큰 스푼으로 듬뿍 덜어 쓰는 분</li><li>이름표를 붙여 깔끔하게 줄 세우고 싶은 분</li></ul>',
+    [(S + "canister/", "내열유리 보관용기"), (S + "one-touch/", "원터치 플립 양념통"), (S, "내게 맞는 양념통 추천받기")],
+    [SRC_S_BE], section="spice", faq_src=FAQ_S, label="내열유리 양념통")
+
+add(S + "basic/",
+    "기본 양념병 고르기 | 트라이탄·유리 용량별, 소금·후추병 | 키텐실",
+    "용량별로 맞춰 쓰는 키텐실 양념통: 트라이탄 200·350·500ml, 유리 170·270ml, 블랙·화이트 뚜껑. 톡톡 뿌려 쓰는 시노글라스 원터치 양념병 80ml 2p.",
+    "기본 양념병", "양념마다 쓰는 양이 다르면 용량을 골라 맞추는 기본 양념병이 좋습니다. 가볍게 쓰려면 트라이탄, 냄새 배임이 걱정되면 유리를 고르세요.",
+    table("키텐실 양념통 용량", ["소재", "용량", "뚜껑"], [
+        ["트라이탄", "200ml, 350ml, 500ml", "블랙 또는 화이트"],
+        ["유리", "170ml, 270ml", "블랙 또는 화이트"]], row_head=True)
+    + '<h2>용량 고르는 법</h2><ul class="checks"><li>소금·후추·깨처럼 조금씩 쓰는 양념: 170~200ml</li><li>설탕·고춧가루처럼 자주 쓰는 양념: 270~350ml</li><li>밀가루·전분처럼 많이 쓰는 가루: 500ml</li></ul><p class="note">용량 안내는 고르는 데 참고할 기준입니다.</p>'
+    + '<h2>톡톡 뿌려 쓰는 소금·후추병</h2><p>시노글라스 원터치 양념병 2p는 유리로 된 80ml 양념병입니다. 원터치로 열어 뿌려 쓰고, 바닥에 엠보 처리를 해서 잘 미끄러지지 않습니다. 소포장 양념을 옮겨 담기 좋은 크기입니다.</p>'
+    + prods([("product/big/20240206/b003b39e977d4ad1f2072bb067ecbf49.jpg", "50% 50%", "시노글라스 원터치 양념병 2p", "유리 80ml · 원터치 · 미끄럼 방지", [("cafe24", P17), ("naver", N_SHAKE)])]),
+    [(S + "shelf-set/", "선반 세트로 정리하기"), (S, "내게 맞는 양념통 추천받기")],
+    [SRC_S_TRI, SRC_S_SHAKE], section="spice", faq_src=FAQ_S, label="기본 양념병")
+
+add(S + "canister/",
+    "쌀·원두·파스타 보관용기 | 진공 에어아웃 글래스, 내열유리 세트 | 키텐실",
+    "쌀·잡곡·원두·시리얼·파스타를 오래 두는 밀폐 보관용기. 키텐실 블랙엣지 에어아웃 글래스(진공, 900·1300·2000ml)와 사각 3P(650·1300·2100ml)·원형 4P(450·700·1000·1650ml) 세트.",
+    "쌀·원두 보관용기", "쌀·원두처럼 오래 두고 쓰는 식재료는 공기를 막는 밀폐 보관용기에 담습니다. 공기까지 빼고 싶다면 진공 에어아웃 글래스, 크기별로 정리하려면 사각·원형 세트가 맞습니다.",
+    table("보관용기 비교", ["", "블랙엣지 에어아웃 글래스", "사각 타워 3P 세트", "원형 4P 세트"], [
+        ["밀폐 방식", "진공캡을 눌러 공기를 빼는 진공 밀폐, 실리콘 패킹 2개", "실리콘 패킹 뚜껑", "실리콘 패킹 뚜껑"],
+        ["용량", "900 · 1300 · 2000ml", "650 · 1300 · 2100ml", "450 · 700 · 1000 · 1650ml"],
+        ["소재", "붕규산 내열유리", "내열유리 + 스테인리스 304 뚜껑", "내열유리 + 스테인리스 304 뚜껑"],
+        ["어울리는 것", "원두, 쌀·잡곡, 시리얼", "파스타, 시리얼, 곡물", "견과, 차, 곡물, 파스타"]], row_head=True)
+    + '<h2>에어아웃 글래스 쓰는 법</h2><ol><li>내용물을 넣고 뚜껑을 닫습니다.</li><li>뚜껑의 에어홀을 열고 진공캡을 누르면 공기가 빠져나가 진공 상태가 됩니다.</li></ol><p>실리콘 패킹 2개로 이중 밀폐되어, 상품 안내에서는 액체를 담아도 새지 않는다고 설명합니다.</p>'
+    + '<h2>고를 때 볼 것</h2><ul class="checks"><li>원두·쌀처럼 공기와 습기에 예민한 것은 진공 밀폐</li><li>파스타처럼 긴 것은 높이가 있는 사각 2100ml·원형 1650ml</li><li>여러 식재료를 줄 맞춰 두려면 같은 디자인의 세트</li></ul>'
+    + prods([("product/big/20240524/d90bebba359b7dd4da5ee689c0ffb31c.jpg", "50% 50%", "키텐실 사각 타워 보관용기 3P", "650·1300·2100ml · 스텐 뚜껑", [("cafe24", P107)]),
+             ("product/big/20240524/f6aa1507f7f77c144b3ee0d1ae2057cd.jpg", "50% 50%", "키텐실 원형 보관용기 4P", "450·700·1000·1650ml · 스텐 뚜껑", [("cafe24", P106)])]),
+    [(S + "heat-resistant-glass/", "내열유리 양념통"), (S, "내게 맞는 보관용기 추천받기")],
+    [SRC_S_AIR, SRC_S_TOWER], section="spice", faq_src=FAQ_S, label="쌀·원두 보관용기")
+
+add(S + "camping/",
+    "캠핑 양념통 세트 | 100ml 양념병 8개 + 하드케이스 가방 | 키텐실",
+    "캠핑·차박에 양념을 한 번에 챙기는 키텐실 캠핑 양념통 세트: 100ml 미니 양념병 8개, 하드케이스 가방(아이보리·블랙, 224×145×145mm), 충격 흡수 폼, 표면 방수, 행거 고리.",
+    "캠핑 양념통", "캠핑에서 쓸 기름과 양념은 깨지지 않게 한 가방에 담아 가는 것이 편합니다. 키텐실 캠핑 양념통 세트는 100ml 미니 양념병 8개와 하드케이스 가방으로 되어 있습니다.",
+    table("캠핑 양념통 세트", ["항목", "내용"], [
+        ["구성", "100ml 미니 양념병 8개 + 캠핑 양념병 가방"], ["가방 색상", "아이보리, 블랙"], ["가방 크기", "가로 224 × 세로 145 × 높이 145mm"],
+        ["가방 재질", "PE, EVA, PP, PU, PVC, 합성수지, 스테인리스, 합금, 스틸"], ["양념병 마개", "오일용 마개, 가루 조미료용 마개"]], row_head=True)
+    + '<h2>가방의 7가지 포인트</h2><ol><li>견고한 하드케이스로 양념병 보호</li><li>충격 흡수 폼 가드가 병을 하나씩 잡아 줌</li><li>숨은 플랫 핸들</li><li>부드럽게 열리는 지퍼</li><li>표면 방수 기능</li><li>텐트·타프에 거는 행거 고리</li><li>폼을 빼면 다용도 파우치</li></ol>'
+    + '<h2>이렇게 챙기세요</h2><ul class="checks"><li>오일 2~3병(올리브유·참기름·들기름)과 가루 양념 5~6병으로 나누기</li><li>병마다 이름 스티커를 붙여 텐트 안에서도 바로 찾기</li></ul><p class="note">양념병 구성 예시는 참고용입니다.</p>'
+    + prods([("product/big/20240524/a95e54c6e6affa16241fc5e784bc7270.jpg", "50% 50%", "시노글라스 캠핑 미니 오일병 100ml", "낱개·2p·4p · 베이지·블랙 · 조미료 뚜껑", [("cafe24", P103)])]),
+    [(S + "basic/", "기본 양념병"), (S, "내게 맞는 양념통 추천받기")],
+    [SRC_S_CAMP], section="spice", faq_src=FAQ_S, label="캠핑 양념통")
+
+add(S + "faq/",
+    "양념통 자주 묻는 질문 | 소재, 크기, 세척, 보관용기, 캠핑 | 키텐실",
+    "유리·내열유리·트라이탄 양념통 차이, 원터치 양념통, 선반 세트 크기, 식기세척기·전자레인지, 쌀·원두 진공 보관용기, 캠핑 양념통까지 자주 묻는 질문.",
+    "양념통 자주 묻는 질문", "양념통과 보관용기를 고르고 쓸 때 가장 많이 묻는 질문을 모았습니다.",
+    "".join(f'<article class="qa"><h2>{q}</h2><p class="answer">{a}</p><p><a href="{u}">자세히 보기 →</a></p></article>' for q, a, u in FAQ_S),
+    [(S, "내게 맞는 양념통 추천받기")],
+    [SRC_S_FLIP, SRC_S_CLING, SRC_S_BE, SRC_S_TRI, SRC_S_AIR, SRC_S_CAMP], faq_urls=[u for _, _, u in FAQ_S], section="spice", faq_src=FAQ_S)
+
+
 SECTIONS = {
     "oil": {"base": "/oil-bottle-guide/", "name": "오일병", "title": "오일병 고르는 법", "tabs": OIL_TABS,
             "cta": "오일병 추천받기", "cta_text": "내 주방에 맞는 조합이 궁금하다면",
@@ -1088,6 +1305,9 @@ SECTIONS = {
     "wine": {"base": "/wine-guide/", "name": "와인", "title": "와인용품 고르는 법", "tabs": WINE_TABS,
              "cta": "와인용품 추천받기", "cta_text": "나에게 맞는 와인용품이 궁금하다면",
              "scripts": f'<script src="/assets/wine-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
+    "spice": {"base": "/spice-jar-guide/", "name": "양념통", "title": "양념통 고르는 법", "tabs": SPICE_TABS,
+              "cta": "양념통 추천받기", "cta_text": "나에게 맞는 양념통이 궁금하다면",
+              "scripts": f'<script src="/assets/spice-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
 }
 
 
@@ -1178,6 +1398,10 @@ def build():
                      title="와인용품 고르는 법 | 전동 와인오프너·진공 스토퍼·와인잔·선물세트 | 키텐실",
                      desc="와인 따기부터 남은 와인 보관, 와인잔, 와인렉, 선물세트까지. 키텐실 전동 와인 오프너와 진공 와인 스토퍼 비교, 사용법, 맞춤 추천.",
                      src=f"{SRC_W_OPEN}, {SRC_W_SET}, {SRC_W_GLASS}", img=IMG_WINE, again="아직 고민되시나요? 질문 한두 개면 충분해요."),
+        "spice": dict(body=SPICE_HUB_BODY, faq=FAQ_S, vids=[],
+                      title="양념통 고르는 법 | 원터치·선반 세트·내열유리·보관용기·캠핑 | 키텐실",
+                      desc="소금·설탕 매일 쓰는 양념통부터 쌀·원두 보관용기, 캠핑 양념통까지. 유리·내열유리·트라이탄 소재 비교, 크기, 세척, 맞춤 추천.",
+                      src=f"{SRC_S_FLIP}, {SRC_S_CLING}, {SRC_S_BE}", img=IMG_SPICE, again="아직 고민되시나요? 질문 한두 개면 충분해요."),
     }
     urls = ["/"]
     for key, sec in SECTIONS.items():
@@ -1199,7 +1423,7 @@ def build():
             body = p["body"].replace("{CALC}", "")
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
-            SRC_URL = {SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
+            SRC_URL = {SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
             src = "".join((f'<li><a href="{SRC_URL[x]}" target="_blank" rel="noopener">{x}</a></li>' if x in SRC_URL else f"<li>{x}</li>") for x in p["sources"])
             write(p["path"],
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])

@@ -53,7 +53,7 @@ def video_ld(ids):
 
 # 검색 등록 후 받은 확인 코드를 여기에 넣으면 모든 페이지 <head>에 들어갑니다.
 GA_ID = "G-VLN5WDBN9W"
-VERIFY = {"google-site-verification": "tvDQzmUgINita5Erdzmd5GOOzSxEyYBTJ0dZbn6J7mE", "naver-site-verification": ""}
+VERIFY = {"google-site-verification": "tvDQzmUgINita5Erdzmd5GOOzSxEyYBTJ0dZbn6J7mE", "naver-site-verification": "3a95d9714707c83ee45eb35b448bb259384f977f"}
 
 # ---------------------------------------------------------------- 가이드 목록 (확장용)
 CATEGORIES = [

@@ -52,7 +52,7 @@ def video_ld(ids):
 
 
 # 검색 등록 후 받은 확인 코드를 여기에 넣으면 모든 페이지 <head>에 들어갑니다.
-VERIFY = {"google-site-verification": "", "naver-site-verification": ""}
+VERIFY = {"google-site-verification": "tvDQzmUgINita5Erdzmd5GOOzSxEyYBTJ0dZbn6J7mE", "naver-site-verification": ""}
 
 # ---------------------------------------------------------------- 가이드 목록 (확장용)
 CATEGORIES = [

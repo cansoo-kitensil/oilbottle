@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-09"
 UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261209-3"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261209-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -64,8 +64,7 @@ CATEGORIES = [
     {"name": "양념통", "desc": "원터치·선반 세트·내열유리 양념통 고르는 법과 맞춤 추천", "href": "/spice-jar-guide/", "live": True},
     {"name": "쌀·원두 보관용기", "desc": "진공 에어아웃 글래스와 내열유리 보관용기 세트", "href": "/spice-jar-guide/canister/", "live": True},
     {"name": "캠핑 양념통 세트", "desc": "100ml 양념병 8개와 하드케이스 가방", "href": "/spice-jar-guide/camping/", "live": True},
-    {"name": "전동 칼갈이", "desc": "프리미엄 전동 칼갈이 사용과 고르기", "href": None, "live": False},
-    {"name": "전동 거품기", "desc": "충전식 우유 거품기로 홈카페 만들기", "href": None, "live": False},
+    {"name": "주방 필수템", "desc": "전동 칼갈이·만능 채칼 7종·전동 거품기 비교와 맞춤 추천", "href": "/kitchen-essentials-guide/", "live": True},
     {"name": "블랙엣지 라인업", "desc": "내열유리 오일병·보관병 블랙엣지 에디션", "href": None, "live": False},
 ]
 
@@ -1295,6 +1294,165 @@ add(S + "faq/",
     [SRC_S_FLIP, SRC_S_CLING, SRC_S_BE, SRC_S_TRI, SRC_S_AIR, SRC_S_CAMP], faq_urls=[u for _, _, u in FAQ_S], section="spice", faq_src=FAQ_S)
 
 
+# ---------------------------------------------------------------- 주방 필수템 가이드 (칼갈이·채칼·거품기)
+K = "/kitchen-essentials-guide/"
+P163, P149 = CF + "163", CF + "149"
+N_SHARP, N_SLICER, N_FROTH = (NB + i for i in ("13093827547", "13664998045", "13626285684"))
+IMG_KIT = W_IMG + "20260715/1d80e20d5872769ced50d0ce14d90344.jpg"
+IMG_SHARP = "upload/test/elec_knife_shapener/img/01.jpg"
+SRC_K_SHARP = "키텐실 프리미엄 전동칼갈이 상품 상세와 제품 사양"
+SRC_K_SLICER = "키텐실 만능채칼 7종 세트 상품 상세와 제품 사양"
+SRC_K_FROTH = "키텐실 커버형 전동 거품기 상품 상세와 제품 사양"
+
+KIT_TABS = [
+    (K, "추천받기"),
+    (K + "knife-sharpener/", "전동 칼갈이"),
+    (K + "slicer/", "만능 채칼"),
+    (K + "milk-frother/", "전동 거품기"),
+    (K + "faq/", "자주 묻는 질문"),
+]
+FAQ_K = [
+    ("전동 칼갈이는 어떻게 쓰나요?", "칼날을 연마 슬롯에 넣고 손잡이 쪽에서 칼끝까지 사용자 쪽으로 일정한 힘과 속도로 당깁니다. 각 단계의 왼쪽과 오른쪽 슬롯을 번갈아 쓰고, 연마 중에는 칼을 비틀지 않습니다.", K + "knife-sharpener/"),
+    ("키텐실 전동 칼갈이는 몇 단계인가요?", "다이아몬드와 세라믹 연마석으로 된 3단계 연마입니다. 모든 단계를 15도 각도에 맞춰 설계해 칼날 각도를 일정하게 유지합니다.", K + "knife-sharpener/"),
+    ("전동 칼갈이는 충전식인가요?", "리튬이온 배터리가 들어 있는 충전식입니다. 동봉된 C타입 케이블이나 5V 정격 충전기로 충전하고, 충전 중에는 사용하지 않습니다. 고속 충전기는 배터리 수명에 영향을 줄 수 있어 권장하지 않습니다.", K + "knife-sharpener/"),
+    ("칼갈이를 쓰면 칼이 닳지 않나요?", "세라믹 연마는 칼날을 깎아 내기보다 흐트러진 날을 정돈하는 과정이라고 안내합니다. 칼이 무뎌졌을 때 주기적으로 쓰면 칼을 더 오래 쓸 수 있습니다.", K + "knife-sharpener/"),
+    ("전동 칼갈이 크기와 사양은?", "약 28 × 8.5 × 6.6cm이며 모델명 H1233, 정격전압 DC 3.7V, 소비전력 12W입니다. KC 인증을 받았고 품질보증기간은 최초 구매일로부터 1년입니다.", K + "knife-sharpener/"),
+    ("빵칼이나 가위도 갈 수 있나요?", "상품 안내에는 톱니칼·가위 연마에 대한 설명이 없습니다. 쓰기 전에 키텐실 고객센터(0507-1338-0615)에 문의해 주세요.", K + "knife-sharpener/"),
+    ("만능 채칼 7종에는 어떤 칼날이 있나요?", "12mm·6mm 큐브 칼날(깍둑썰기·다지기), 일반 채칼, 얇은 채칼, 2mm 슬라이서, 웨이브 커터, 슈레더(강판) 7가지입니다.", K + "slicer/"),
+    ("채칼 세트 구성품은 무엇인가요?", "본체, 누름판, 트레이, 서랍, 안전홀더와 교체형 칼날 7종입니다. 크기는 26 × 14 × 12cm입니다.", K + "slicer/"),
+    ("채칼로 깍둑썰기는 어떻게 하나요?", "트레이 위에 본체를 올리고 누름판에 큐브 칼날을 끼운 뒤, 적당한 크기로 자른 재료를 올려 누름판을 눌러 내립니다. 12mm는 큼직한 깍둑썰기, 6mm는 잘게 다지기에 맞습니다.", K + "slicer/"),
+    ("손 다치지 않게 채칼을 쓰려면?", "재료가 작아지면 맨손 대신 안전홀더로 재료를 잡고 밀어 쓰세요. 큐브 칼날은 누름판으로 위에서 눌러 쓰는 방식이라 손이 칼날에 닿지 않습니다.", K + "slicer/"),
+    ("웨이브 커터로 와플 모양을 낼 수 있나요?", "재료를 90도씩 돌려 가며 교차해 썰면 벌집 모양을 낼 수 있습니다. 재료 크기와 힘 조절에 따라 모양 차이가 있을 수 있습니다.", K + "slicer/"),
+    ("전동 거품기로 무엇을 할 수 있나요?", "고속은 라테용 쫀쫀한 밀크폼, 저속은 튐 없는 혼합에 맞습니다. 우유 거품기 전용이라 머랭·생크림 같은 베이킹 용도로는 쓰기 어렵습니다.", K + "milk-frother/"),
+    ("거품기 커버는 어떤 역할을 하나요?", "일체형 커버를 씌워 거품기 헤드를 먼지와 오염에서 지키며 보관합니다. 세척 후 헤드가 밖에 드러나지 않아 위생적이고, 서랍이나 캠핑 가방에 넣기도 편합니다.", K + "milk-frother/"),
+    ("전동 거품기는 어떻게 충전하나요?", "C타입으로 충전하는 무선 충전식입니다(DC 3.7V, 500mAh). 전용 케이블이나 같은 전압의 케이블로 충전해 주세요.", K + "milk-frother/"),
+    ("거품기를 물에 통째로 씻어도 되나요?", "본체는 방수가 되지 않습니다. 헤드 부분만 물로 씻고 본체는 마른 천으로 닦아 주세요.", K + "milk-frother/"),
+    ("거품기 색상은 무엇이 있나요?", "블랙과 라이트 베이지 2가지입니다.", K + "milk-frother/"),
+    ("거품기를 오래 돌려도 되나요?", "모터 과열을 막기 위해 한 번에 2분 이내로 쓰는 것을 권장합니다. 가정용 제품이라 영업용으로는 맞지 않습니다.", K + "milk-frother/"),
+]
+
+KIT_HUB_BODY = f'''
+<section class="hub-hero"><div class="wrap-wide">
+  <p class="eyebrow">키텐실 주방 필수템 가이드</p>
+  <h1>주방 필수템 고르는 법</h1>
+  <p class="lead">무뎌진 칼, 오래 걸리는 채썰기, 집에서 만드는 라테. 매일 번거로운 일 하나를 골라 주세요. 맞는 도구를 알려드려요.</p>
+  <div class="finder-hero" id="finder">
+    <div class="finder-photo">
+      <img src="{IMG_KIT}" alt="키텐실 만능채칼 7종 세트" width="1000" height="1000" fetchpriority="high">
+      <span class="tag">전동 칼갈이 · 만능 채칼 · 전동 거품기</span>
+    </div>
+    <div class="finder-panel">
+      <h2>내게 맞는 주방 도구 찾기</h2>
+      <p class="finder-intro">질문 하나에 답하면 맞는 도구와 추천 이유를 보여드립니다. 개인정보는 묻지 않습니다.</p>
+      <div data-tree-finder aria-live="polite"><noscript><p>추천 도구는 JavaScript가 필요합니다. 위 메뉴의 주제별 안내를 참고해 주세요.</p></noscript></div>
+      <div class="presets">
+        <p>이런 분께 바로 추천</p>
+        <ul>
+          <li><button type="button" data-tree-preset="knife">칼이 잘 안 들어요</button></li>
+          <li><button type="button" data-tree-preset="slice">채썰기·다지기가 오래 걸려요</button></li>
+          <li><button type="button" data-tree-preset="latte">집에서 라테를 만들어요</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>세 가지 도구, 이럴 때 필요해요</h2>
+  {table("주방 필수템 비교", ["도구", "이럴 때", "핵심 특징"], [
+      ["전동 칼갈이", "토마토 껍질이 미끄러지고 칼질에 힘이 들어갈 때", "다이아몬드+세라믹 3단계 연마, 모든 단계 15도, 충전식"],
+      ["만능 채칼 7종", "김장·반찬 준비로 채썰기·깍둑썰기가 많을 때", "교체형 칼날 7종, 누름판으로 큐브 썰기, 안전홀더"],
+      ["전동 거품기", "집에서 라테·카푸치노를 만들 때", "2단 속도, C타입 충전, 일체형 커버 보관"]], row_head=True)}
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>종류별로 알아보기</h2>
+  <ul class="topics">
+    <li><a href="{K}knife-sharpener/"><b>전동 칼갈이</b><span>3단계 연마, 15도 각도, 사용법과 주의사항</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{K}slicer/"><b>만능 채칼 7종</b><span>칼날 7가지, 큐브 썰기, 안전하게 쓰는 법</span><em>자세히 보기 →</em></a></li>
+    <li><a href="{K}milk-frother/"><b>전동 거품기</b><span>밀크폼 만들기, 충전·세척·보관</span><em>자세히 보기 →</em></a></li>
+  </ul>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>많이 묻는 질문</h2>
+  <div class="quick">
+    {"".join(f'<details><summary>{q}</summary><p>{a} <a href="{u}">자세히 보기</a></p></details>' for q, a, u in FAQ_K[:5])}
+  </div>
+  <a class="more" href="{K}faq/">질문 더 보기 →</a>
+</div></section>
+
+<section class="block"><div class="wrap-wide">
+  <h2>가이드에 나온 상품</h2>
+  {prods([
+    (IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP)]),
+    ("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P163), ("naver", N_SLICER)]),
+    ("product/big/20261116/8a65d03748223d1253984247048a71ef.jpg", "50% 50%", "키텐실 커버형 전동 거품기", "2단 속도 · C타입 충전 · 블랙/라이트 베이지", [("cafe24", P149), ("naver", N_FROTH)]),
+  ])}
+</div></section>
+'''
+
+add(K + "knife-sharpener/",
+    "전동 칼갈이 사용법과 고르는 법 | 3단계 연마 15도 | 키텐실",
+    "무뎌진 칼을 집에서 다듬는 키텐실 프리미엄 전동 칼갈이: 다이아몬드+세라믹 3단계 연마, 모든 단계 15도, 충전식(C타입), KC 인증. 사용법, 주의사항, 사양.",
+    "전동 칼갈이", "칼이 무뎌졌다면 전동 칼갈이로 날을 다시 세울 수 있습니다. 키텐실 프리미엄 전동 칼갈이는 다이아몬드와 세라믹으로 3단계 연마하고, 모든 단계를 15도에 맞춰 칼날 각도를 일정하게 유지합니다.",
+    table("키텐실 프리미엄 전동 칼갈이", ["항목", "내용"], [
+        ["연마", "다이아몬드 + 세라믹 3단계, 모든 단계 15도"], ["크기", "약 28 × 8.5 × 6.6cm"], ["모델명", "H1233"],
+        ["전원", "리튬이온 배터리 충전식(C타입), 정격전압 DC 3.7V, 소비전력 12W"], ["인증", "KC 인증"], ["품질보증", "최초 구매일로부터 1년"]], row_head=True)
+    + '<h2>칼은 왜 관리해야 할까요?</h2><ul class="checks"><li><b>안전</b>: 무딘 칼은 힘을 줘야 해서 미끄러지기 쉽습니다. 날이 선 칼은 적은 힘으로 정확하게 썰립니다.</li><li><b>칼 수명</b>: 주기적으로 날을 정돈하면 교체 주기가 길어집니다.</li><li><b>각도가 핵심</b>: 숫돌은 손으로 각도를 맞추기 어렵지만, 전동 칼갈이는 슬롯이 각도를 잡아 줘 처음 쓰는 분도 일정하게 갈 수 있습니다.</li></ul>'
+    + '<h2>이렇게 쓰세요</h2><ol><li>전원을 켭니다. 작동 후 약 1초 뒤에 연마석이 돌기 시작하는 안전 설계입니다.</li><li>칼날을 슬롯에 넣고 손잡이 쪽에서 칼끝까지 사용자 쪽으로 당깁니다. 바깥쪽으로 밀지 않습니다.</li><li>각 단계의 왼쪽·오른쪽 슬롯을 번갈아 쓰며, 일정한 힘과 속도를 유지합니다.</li></ol>'
+    + '<h2>주의사항</h2><ul class="checks"><li>연마 중 칼을 비틀지 마세요.</li><li>연마 슬롯 외 다른 부분에 손을 넣지 마세요.</li><li>젖은 손으로 쓰거나 물에 닿지 않게 하세요.</li><li>충전 중에는 쓰지 마세요. 동봉된 C타입 케이블이나 5V 정격 충전기를 쓰고, 고속 충전기는 권장하지 않습니다.</li><li>어린이 손이 닿지 않는 곳에 보관하세요.</li></ul>'
+    + '<p class="note">톱니칼·가위 연마는 상품 안내에 없으니 고객센터(0507-1338-0615)에 먼저 문의해 주세요.</p>'
+    + prods([(IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP)])]),
+    [(K + "slicer/", "만능 채칼 7종"), (K, "내게 맞는 주방 도구 추천받기")],
+    [SRC_K_SHARP], section="kitchen", faq_src=FAQ_K, label="전동 칼갈이")
+
+add(K + "slicer/",
+    "만능 채칼 7종 세트 | 채썰기·깍둑썰기·다지기 칼날 고르는 법 | 키텐실",
+    "칼날 7가지를 바꿔 끼우는 키텐실 만능채칼: 12mm·6mm 큐브, 일반·얇은 채칼, 2mm 슬라이서, 웨이브 커터, 슈레더. 누름판 큐브 썰기, 안전홀더, 26×14×12cm.",
+    "만능 채칼 7종", "채썰기·슬라이스·깍둑썰기를 한 도구로 하려면 칼날을 바꿔 끼우는 만능 채칼이 편합니다. 키텐실 만능채칼 세트는 스테인리스 칼날 7종으로 무·양배추·감자·양파를 원하는 모양으로 썹니다.",
+    table("칼날 7종", ["칼날", "모양", "어울리는 요리"], [
+        ["12mm 큐브 칼날", "큼직한 깍둑썰기", "카레, 깍두기, 볶음밥 재료"],
+        ["6mm 큐브 칼날", "잘게 다지기", "양파·당근 다짐, 볶음밥"],
+        ["일반 채칼", "보통 굵기 채", "무생채, 볶음"],
+        ["얇은 채칼", "가는 채", "양배추 샐러드, 무채"],
+        ["2mm 슬라이서", "얇은 슬라이스", "오이·감자 슬라이스"],
+        ["웨이브 커터", "물결 모양, 90도 교차 시 벌집 모양", "감자칩, 장식용 채소"],
+        ["슈레더(강판)", "곱게 간 형태", "감자전, 무즙"]], row_head=True)
+    + '<p class="note">어울리는 요리는 고르는 데 참고할 예시입니다.</p>'
+    + table("만능채칼 세트 사양", ["항목", "내용"], [
+        ["구성", "본체, 누름판, 트레이, 서랍, 안전홀더, 교체형 칼날 7종"], ["크기", "26 × 14 × 12cm"], ["소재", "ABS, PP, PS, 스테인리스"]], row_head=True)
+    + '<h2>큐브 칼날 쓰는 법</h2><ol><li>투명 트레이 위에 본체를 올립니다.</li><li>누름판의 버튼을 눌러 열고 큐브 칼날을 끼웁니다.</li><li>재료를 적당한 크기로 잘라 칼날 위에 올리고 누름판을 눌러 내립니다.</li></ol>'
+    + '<h2>채칼·슬라이서 쓰는 법</h2><ol><li>트레이 위에 본체를 올리고 쓸 칼날을 끼웁니다.</li><li>재료를 안전홀더로 잡고 앞뒤로 밀어 썹니다. 썬 재료는 아래 트레이에 모입니다.</li></ol>'
+    + '<h2>안전하게 쓰려면</h2><ul class="checks"><li>재료가 작아지면 맨손 대신 안전홀더를 쓰세요.</li><li>칼날을 바꿀 때는 날 부분을 잡지 마세요.</li><li>재료의 크기와 힘 조절에 따라 썬 모양이 조금씩 다를 수 있습니다.</li></ul>'
+    + prods([("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P163), ("naver", N_SLICER)])]),
+    [(K + "knife-sharpener/", "전동 칼갈이"), (K, "내게 맞는 주방 도구 추천받기")],
+    [SRC_K_SLICER], section="kitchen", faq_src=FAQ_K, label="만능 채칼")
+
+add(K + "milk-frother/",
+    "전동 우유 거품기 | 홈카페 밀크폼 만들기, 충전·세척 | 키텐실",
+    "집에서 라테 밀크폼을 만드는 키텐실 커버형 전동 거품기: 2단 속도(고속 밀크폼·저속 혼합), C타입 충전, 304 스테인리스 이중코일, 일체형 커버, 블랙·라이트 베이지.",
+    "전동 거품기", "집에서 라테나 카푸치노를 만들 때는 충전식 우유 거품기 하나면 밀크폼을 낼 수 있습니다. 키텐실 커버형 전동 거품기는 2단 속도와 C타입 충전, 쓰고 나서 헤드를 덮는 일체형 커버가 특징입니다.",
+    table("키텐실 커버형 전동 거품기", ["항목", "내용"], [
+        ["속도", "2단계: 고속(쫀쫀한 밀크폼), 저속(튐 없는 혼합)"], ["헤드", "이중코일 304 스테인리스"], ["전원", "무선 충전식, C타입 충전, DC 3.7V 500mAh"],
+        ["보관", "일체형 커버"], ["색상", "블랙, 라이트 베이지"], ["모델명", "KJBQ-F33DX"], ["인증", "KC 전기안전·전파 인증"]], row_head=True)
+    + '<h2>밀크폼 만드는 법</h2><ol><li>깊은 컵이나 피처에 우유를 담습니다. 거품이 부풀 자리를 남겨 두세요.</li><li>헤드를 우유에 완전히 잠기게 넣은 뒤 고속으로 켭니다.</li><li>원하는 거품이 나면 끄고 꺼낸 뒤, 커피 위에 부어 라테를 완성합니다.</li></ol>'
+    + '<p class="note">우유 양과 온도에 따라 거품 양이 달라집니다. 넓은 그릇보다 깊은 컵에서 써야 덜 튑니다.</p>'
+    + '<h2>쓰고 보관할 때</h2><ul class="checks"><li><b>세척</b>: 본체는 방수가 되지 않습니다. 헤드만 물로 씻고 본체는 마른 천으로 닦으세요.</li><li><b>보관</b>: 일체형 커버를 씌우면 헤드가 먼지와 오염에서 지켜지고, 서랍이나 캠핑 가방에 넣기 편합니다.</li><li><b>사용 시간</b>: 모터 과열을 막기 위해 한 번에 2분 이내로 쓰세요.</li><li><b>충전</b>: 전용 케이블이나 같은 전압의 케이블을 쓰세요.</li></ul>'
+    + '<h2>이런 용도는 맞지 않아요</h2><ul class="checks"><li>우유 거품기 전용이라 머랭·생크림 같은 베이킹에는 쓰기 어렵습니다.</li><li>점성이 높거나 수분이 적은 재료는 고장의 원인이 될 수 있습니다.</li><li>헤드를 무리하게 당기거나 구부리지 마세요.</li><li>가정용 제품이라 영업용으로는 맞지 않습니다.</li></ul>'
+    + prods([("product/big/20261116/8a65d03748223d1253984247048a71ef.jpg", "50% 50%", "키텐실 커버형 전동 거품기", "2단 속도 · C타입 충전 · 블랙/라이트 베이지", [("cafe24", P149), ("naver", N_FROTH)])]),
+    [("/grinder-guide/", "전동 그라인더 가이드"), (K, "내게 맞는 주방 도구 추천받기")],
+    [SRC_K_FROTH], section="kitchen", faq_src=FAQ_K, label="전동 거품기")
+
+add(K + "faq/",
+    "주방 필수템 자주 묻는 질문 | 전동 칼갈이·만능 채칼·전동 거품기 | 키텐실",
+    "전동 칼갈이 사용법과 충전, 만능 채칼 칼날 7종과 안전한 사용, 전동 우유 거품기 밀크폼·세척·보관까지 자주 묻는 질문.",
+    "주방 필수템 자주 묻는 질문", "전동 칼갈이, 만능 채칼, 전동 거품기를 고르고 쓸 때 가장 많이 묻는 질문을 모았습니다.",
+    "".join(f'<article class="qa"><h2>{q}</h2><p class="answer">{a}</p><p><a href="{u}">자세히 보기 →</a></p></article>' for q, a, u in FAQ_K),
+    [(K, "내게 맞는 주방 도구 추천받기")],
+    [SRC_K_SHARP, SRC_K_SLICER, SRC_K_FROTH], faq_urls=[u for _, _, u in FAQ_K], section="kitchen", faq_src=FAQ_K)
+
+
 SECTIONS = {
     "oil": {"base": "/oil-bottle-guide/", "name": "오일병", "title": "오일병 고르는 법", "tabs": OIL_TABS,
             "cta": "오일병 추천받기", "cta_text": "내 주방에 맞는 조합이 궁금하다면",
@@ -1311,6 +1469,9 @@ SECTIONS = {
     "spice": {"base": "/spice-jar-guide/", "name": "양념통", "title": "양념통 고르는 법", "tabs": SPICE_TABS,
               "cta": "양념통 추천받기", "cta_text": "나에게 맞는 양념통이 궁금하다면",
               "scripts": f'<script src="/assets/spice-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
+    "kitchen": {"base": "/kitchen-essentials-guide/", "name": "주방 필수템", "title": "주방 필수템 고르는 법", "tabs": KIT_TABS,
+                "cta": "주방 도구 추천받기", "cta_text": "나에게 맞는 주방 도구가 궁금하다면",
+                "scripts": f'<script src="/assets/kitchen-config.js?v={ASSET_V}"></script>\n<script src="/assets/tree-finder.js?v={ASSET_V}" defer></script>'},
 }
 
 
@@ -1405,6 +1566,10 @@ def build():
                       title="양념통 고르는 법 | 원터치·선반 세트·내열유리·보관용기·캠핑 | 키텐실",
                       desc="소금·설탕 매일 쓰는 양념통부터 쌀·원두 보관용기, 캠핑 양념통까지. 유리·내열유리·트라이탄 소재 비교, 크기, 세척, 맞춤 추천.",
                       src=f"{SRC_S_FLIP}, {SRC_S_CLING}, {SRC_S_BE}", img=IMG_SPICE, again="아직 고민되시나요? 질문 한두 개면 충분해요."),
+        "kitchen": dict(body=KIT_HUB_BODY, faq=FAQ_K, vids=[],
+                        title="주방 필수템 고르는 법 | 전동 칼갈이·만능 채칼·전동 거품기 | 키텐실",
+                        desc="무뎌진 칼은 전동 칼갈이, 채썰기·깍둑썰기는 만능 채칼 7종, 홈카페 라테는 충전식 우유 거품기. 키텐실 주방 필수템 비교, 사용법, 주의사항과 맞춤 추천.",
+                        src=f"{SRC_K_SHARP}, {SRC_K_SLICER}, {SRC_K_FROTH}", img=IMG_KIT, again="아직 고민되시나요? 질문 하나면 충분해요."),
     }
     urls = ["/"]
     for key, sec in SECTIONS.items():
@@ -1426,7 +1591,7 @@ def build():
             body = p["body"].replace("{CALC}", "")
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
-            SRC_URL = {SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
+            SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P163, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
             src = "".join((f'<li><a href="{SRC_URL[x]}" target="_blank" rel="noopener">{x}</a></li>' if x in SRC_URL else f"<li>{x}</li>") for x in p["sources"])
             write(p["path"],
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])

@@ -110,12 +110,12 @@
       var ch = r.channels[k];
       if (!ch || !ch.url || ch.status !== "verified") return;
       buy.appendChild(el("a", { class: "kt-buy-btn kt-buy-" + k, href: ch.url, target: "_blank", rel: "noopener", "data-channel": k,
-        onclick: function () { track("oil_buy_click", { channel: k, product_id: cur.result, recommendation_id: rid }); } },
+        onclick: function () { track("buy_click", { channel: k, product_id: cur.result, recommendation_id: rid }); } },
         [el("span", { text: C.channelLabels[k] }), ch.note ? el("small", { text: ch.note }) : null]));
     });
     wrap.appendChild(buy);
     wrap.appendChild(nav(true));
-    track("oil_guide_complete", { recommendation_id: rid });
+    track("guide_complete", { recommendation_id: rid });
     return wrap;
   }
 
@@ -134,7 +134,7 @@
     }
   }
   function start(presetPath) {
-    if (!started) track("oil_guide_start", presetPath ? { preset: presetPath.map(function (p) { return p.value; }).join("-") } : {});
+    if (!started) track("guide_start", presetPath ? { preset: presetPath.map(function (p) { return p.value; }).join("-") } : {});
     started = true;
     path = presetPath || [];
     var box = app.closest(".finder-panel"); if (box) box.classList.add("kt-started");

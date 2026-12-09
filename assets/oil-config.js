@@ -178,5 +178,5 @@ window.KT_OIL = {
     "실리콘 노즐 평생 무상 교환 · 오일병 파손 시 평생 무상 교환 (발송 택배비 고객 부담)"
   ],
 
-  events: { start: "oil_guide_start", complete: "oil_guide_complete", buy: "oil_buy_click" }
+  events: { start: "guide_start", complete: "guide_complete", buy: "buy_click" }
 };

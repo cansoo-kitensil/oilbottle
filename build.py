@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-09"
 UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261209-2"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261209-3"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -52,6 +52,7 @@ def video_ld(ids):
 
 
 # 검색 등록 후 받은 확인 코드를 여기에 넣으면 모든 페이지 <head>에 들어갑니다.
+GA_ID = "G-VLN5WDBN9W"
 VERIFY = {"google-site-verification": "tvDQzmUgINita5Erdzmd5GOOzSxEyYBTJ0dZbn6J7mE", "naver-site-verification": ""}
 
 # ---------------------------------------------------------------- 가이드 목록 (확장용)
@@ -81,7 +82,7 @@ def prods(items):
                   f'<span><strong>{name}</strong><small>{desc}</small></span></a><div class="chs">{chips}</div></li>')
     return ('<ul class="prods">' + "".join(li) + '</ul>'
             + '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy]");if(!a)return;'
-            + 'var p={channel:a.dataset.buy,product_id:a.dataset.prod,location:"product_list"};window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:"oil_buy_click"},p));if(window.gtag)gtag("event","oil_buy_click",p);});</script>')
+            + 'var p={channel:a.dataset.buy,product_id:a.dataset.prod,location:"product_list"};window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:"buy_click"},p));if(window.gtag)gtag("event","buy_click",p);});</script>')
 
 
 OIL_TABS = [
@@ -839,6 +840,8 @@ def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path}">

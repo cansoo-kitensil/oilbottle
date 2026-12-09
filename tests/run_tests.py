@@ -111,12 +111,12 @@ with sync_playwright() as p:
 
     # 8. 이벤트
     ev =pg.evaluate("window.__ktEvents.map(e=>e.name)")
-    check("이벤트 start 기록", ev.count("oil_guide_start") >= 1, str(ev))
-    check("이벤트 complete 기록", "oil_guide_complete" in ev)
+    check("이벤트 start 기록", ev.count("guide_start") >= 1, str(ev))
+    check("이벤트 complete 기록", "guide_complete" in ev)
     pg.evaluate("document.querySelector('.kt-buy-btn').addEventListener('click',e=>e.preventDefault())")
     pg.click(".kt-buy-btn")
     last = pg.evaluate("window.__ktEvents[window.__ktEvents.length-1]")
-    check("이벤트 buy_click 값", last["name"] == "oil_buy_click" and last["params"]["channel"] == "coupang" and last["params"]["recommendation_id"].startswith("i170-s"), json.dumps(last, ensure_ascii=False))
+    check("이벤트 buy_click 값", last["name"] == "buy_click" and last["params"]["channel"] == "coupang" and last["params"]["recommendation_id"].startswith("i170-s"), json.dumps(last, ensure_ascii=False))
     check("콘솔 오류 없음", not errors, str(errors))
 
     # 9. 공개 모드: 검증 전 링크 숨김

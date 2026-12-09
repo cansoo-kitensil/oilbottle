@@ -18,7 +18,7 @@
 
   /* ---------- 분석 이벤트 ---------- */
   function track(name, params) {
-    params = params || {};
+    params = Object.assign({ category: "oil" }, params || {});
     try {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(Object.assign({ event: name }, params));

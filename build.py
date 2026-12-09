@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-09"
 UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261209-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261209-5"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -1207,7 +1207,7 @@ SPICE_HUB_BODY = f'''
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
   {prods([
-    ("product/big/20240202/c7f0bb1253d64097f24ea58355e31c82.jpg", "50% 50%", "키텐실 시노글라스 플립 양념통 350ml", "원터치 250도 플립 · 스푼 포함 · 4색", [("cafe24", P95), ("naver", N_FLIP)]),
+    ("product/big/20240202/c7f0bb1253d64097f24ea58355e31c82.jpg", "50% 50%", "키텐실 시노글라스 플립 양념통 350ml", "원터치 250도 플립 · 스푼 포함 · 4색", [("cafe24", P95), ("naver", N_FLIP), ("coupang", COUPANG)]),
     ("product/big/20250918/f9a49247bf8aecade00ec6ee6f8ad9cd.jpg", "50% 50%", "키텐실 클링팟 양념통 세트", "380ml 4개 + 2단 선반", [("cafe24", P141), ("naver", N_CLING), ("coupang", COUPANG)]),
     ("product/big/20250728/f7918d913205c417ef885b412154241f.jpg", "50% 50%", "블랙엣지 내열유리 양념통 2p", "300·450ml · 스텐 스푼 · 방수 스티커", [("cafe24", P134), ("naver", N_BE)]),
     ("product/big/20230407/16f8b3f4038f90fafe4f7a6deaa21376.jpg", "50% 50%", "키텐실 트라이탄·유리 양념통", "트라이탄 200·350·500ml · 유리 170·270ml", [("cafe24", P20), ("naver", N_TRI)]),
@@ -1402,7 +1402,7 @@ KIT_HUB_BODY = f'''
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
   {prods([
-    (IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP)]),
+    (IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP), ("coupang", COUPANG)]),
     ("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P163), ("naver", N_SLICER)]),
     ("product/big/20261116/8a65d03748223d1253984247048a71ef.jpg", "50% 50%", "키텐실 커버형 전동 거품기", "2단 속도 · C타입 충전 · 블랙/라이트 베이지", [("cafe24", P149), ("naver", N_FROTH)]),
   ])}
@@ -1420,7 +1420,7 @@ add(K + "knife-sharpener/",
     + '<h2>이렇게 쓰세요</h2><ol><li>전원을 켭니다. 작동 후 약 1초 뒤에 연마석이 돌기 시작하는 안전 설계입니다.</li><li>칼날을 슬롯에 넣고 손잡이 쪽에서 칼끝까지 사용자 쪽으로 당깁니다. 바깥쪽으로 밀지 않습니다.</li><li>각 단계의 왼쪽·오른쪽 슬롯을 번갈아 쓰며, 일정한 힘과 속도를 유지합니다.</li></ol>'
     + '<h2>주의사항</h2><ul class="checks"><li>연마 중 칼을 비틀지 마세요.</li><li>연마 슬롯 외 다른 부분에 손을 넣지 마세요.</li><li>젖은 손으로 쓰거나 물에 닿지 않게 하세요.</li><li>충전 중에는 쓰지 마세요. 동봉된 C타입 케이블이나 5V 정격 충전기를 쓰고, 고속 충전기는 권장하지 않습니다.</li><li>어린이 손이 닿지 않는 곳에 보관하세요.</li></ul>'
     + '<p class="note">톱니칼·가위 연마는 상품 안내에 없으니 고객센터(0507-1338-0615)에 먼저 문의해 주세요.</p>'
-    + prods([(IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP)])]),
+    + prods([(IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP), ("coupang", COUPANG)])]),
     [(K + "slicer/", "만능 채칼 7종"), (K, "내게 맞는 주방 도구 추천받기")],
     [SRC_K_SHARP], section="kitchen", faq_src=FAQ_K, label="전동 칼갈이")
 

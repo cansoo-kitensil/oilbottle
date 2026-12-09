@@ -2,9 +2,10 @@
 (function () {
   function cafe(n) { return { status: "verified", url: "https://kitensil.co.kr/product/detail.html?product_no=" + n, note: "키텐실 공식몰" }; }
   function naver(id) { return { status: "verified", url: "https://brand.naver.com/kitensil/products/" + id, note: "키텐실 브랜드스토어" }; }
+  var COUPANG = { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵" };
   var R = {
     sharpener: { title: "키텐실 프리미엄 전동 칼갈이", lines: ["다이아몬드 + 세라믹 3단계 연마", "모든 단계 15도 · C타입 충전식"],
-      reasons: ["슬롯이 15도 각도를 잡아 줘, 숫돌이 어려운 분도 일정하게 날을 세울 수 있습니다.", "충전식이라 선 없이 조리대 어디서나 쓰고, KC 인증을 받았습니다."], channels: { naver: naver("13093827547") } },
+      reasons: ["슬롯이 15도 각도를 잡아 줘, 숫돌이 어려운 분도 일정하게 날을 세울 수 있습니다.", "충전식이라 선 없이 조리대 어디서나 쓰고, KC 인증을 받았습니다."], channels: { naver: naver("13093827547"), coupang: COUPANG } },
     slicer: { title: "키텐실 만능채칼 7종 세트", lines: ["큐브 12·6mm · 채칼 2종 · 2mm 슬라이서", "웨이브 커터 · 슈레더 · 안전홀더"],
       reasons: ["칼날만 바꿔 채썰기·슬라이스·깍둑썰기·강판까지 한 도구로 합니다.", "큐브 썰기는 누름판으로 눌러 내려 손이 칼날에 닿지 않습니다."], channels: { cafe24: cafe(163), naver: naver("13664998045") } },
     frother: { title: "키텐실 커버형 전동 거품기", lines: ["2단 속도 · C타입 충전", "일체형 커버 · 블랙 / 라이트 베이지"],

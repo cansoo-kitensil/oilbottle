@@ -5,7 +5,7 @@
   var COUPANG = { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵" };
   var R = {
     flip: { title: "키텐실 시노글라스 플립 양념통 350ml", lines: ["원터치 250도 플립 · 전용 스푼", "화이트 · 핑크 · 옐로우 · 그린"],
-      reasons: ["손잡이를 터치하면 뚜껑이 열려, 요리하면서 한 손으로 바로 덜어 쓸 수 있습니다.", "유리병이라 냄새·색이 잘 배지 않고, 실리콘링까지 분리해 씻습니다."], channels: { cafe24: cafe(95), naver: naver("9904801898") } },
+      reasons: ["손잡이를 터치하면 뚜껑이 열려, 요리하면서 한 손으로 바로 덜어 쓸 수 있습니다.", "유리병이라 냄새·색이 잘 배지 않고, 실리콘링까지 분리해 씻습니다."], channels: { cafe24: cafe(95), naver: naver("9904801898"), coupang: COUPANG } },
     cling: { title: "키텐실 클링팟 양념통 세트", lines: ["380ml 4개 + 2단 철제 선반", "5ml 계량 스푼 · 스크래퍼 겸 거치대"],
       reasons: ["4개를 2단 선반에 세워 조리대 한쪽에 양념 자리를 만들 수 있습니다.", "손잡이를 잡으면 뚜껑이 90도로 열리고, 실리콘 실링이 습기를 막습니다."], channels: { cafe24: cafe(141), naver: naver("12369470133"), coupang: COUPANG } },
     be: { title: "블랙엣지 내열유리 양념통 2p", lines: ["300ml 또는 450ml · 6.3cm 넓은 입구", "스테인리스 304 스푼 · 방수 이름 스티커"],

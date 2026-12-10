@@ -52,6 +52,11 @@
       "source": "/grinder-guide/care/",
       "destination": "/grinder-guide/electric/care/",
       "permanent": true
+    },
+    {
+      "source": "/blackedge-guide/gift-set/",
+      "destination": "/blackedge-guide/",
+      "permanent": true
     }
   ]
 }

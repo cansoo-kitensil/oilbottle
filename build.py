@@ -238,7 +238,7 @@ HUB_BODY = f'''
   <h2>가이드에 나온 상품</h2>
   {prods([
     ("product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg", "50% 50%", "키텐실 시노글라스 컬러 에디션 오일병", "병 7종 · S·M·G캡 · 뚜껑 18색", [("cafe24", P122), ("naver", NAVER_COLOR), ("coupang", COUPANG)]),
-    ("product/big/20261014/e4f81aae3065dc1b8e10a6614af446c0.jpg", "50% 50%", "키텐실 버티컬 오일스프레이 100ml", "팬 위로 바로 뿌리는 수직분사", [("cafe24", P166), ("coupang", COUPANG)]),
+    ("product/big/20261014/e4f81aae3065dc1b8e10a6614af446c0.jpg", "50% 50%", "키텐실 버티컬 오일스프레이 100ml", "팬 위로 바로 뿌리는 수직분사", [("cafe24", P166), ("naver", "https://brand.naver.com/kitensil/products/13746451289"), ("coupang", COUPANG)]),
   ])}
 </div></section>
 '''
@@ -518,7 +518,7 @@ G_HUB_BODY = f'''
   {prods([
     ("product/big/20250716/e255957c81481d60644d8256fe9f7db6.jpg", "50% 50%", "키텐실 충전식 전동 소금·후추 그라인더", "USB-C 충전 · 5단계 굵기 · 5가지 색", [("cafe24", P133), ("naver", NAVER_GRINDER), ("coupang", COUPANG)]),
     ("product/big/20250918/dfa8e40ea090d51eda7922970caa40b7.jpg", "50% 50%", "전동 그라인더 전용 받침대", "2개를 나란히 세우는 2구 받침대", [("cafe24", P140)]),
-    ("product/big/20240206/730e4f45a7c769ce7c7b19ab3f1ab63b.jpg", "50% 50%", "시노글라스 소금 후추 그라인더", "수동 · 304 스테인리스·세라믹 연마심", [("cafe24", P18)]),
+    ("product/big/20240206/730e4f45a7c769ce7c7b19ab3f1ab63b.jpg", "50% 50%", "시노글라스 소금 후추 그라인더", "수동 · 304 스테인리스·세라믹 연마심", [("cafe24", P18), ("naver", "https://brand.naver.com/kitensil/products/7368300462")]),
     ("product/big/20240412/47a393d9af196714d431ece5d50833e8.jpg", "50% 50%", "키텐실 세라믹 그라인더(깨갈이)", "세라믹날 수동 · 화이트·블랙 · 깨·통후추·소금", [("cafe24", P99), ("naver", NAVER_CERAMIC), ("coupang", COUPANG)]),
   ])}
 </div></section>

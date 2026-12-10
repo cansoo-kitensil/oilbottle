@@ -4,6 +4,8 @@
   function naver(id) { return { status: "verified", url: "https://brand.naver.com/kitensil/products/" + id, note: "키텐실 브랜드스토어" }; }
   var COUPANG = { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵" };
   var R = {
+    mini: { title: "시노글라스 미니 양념병", lines: ["50ml · 100ml", "실리콘 노즐 · 양념캡(별도) · 블랙/베이지"],
+      reasons: ["참기름처럼 조금씩 쓰는 기름이나 도시락 소스를 소량으로 담기 좋습니다.", "양념캡으로 바꾸면 소금·설탕을 뿌려 쓰고, 5단으로 분리해 씻습니다."], channels: { naver: naver("10302117426"), cafe24: cafe(103) } },
     flip: { title: "키텐실 시노글라스 플립 양념통 350ml", lines: ["원터치 250도 플립 · 전용 스푼", "화이트 · 핑크 · 옐로우 · 그린"],
       reasons: ["손잡이를 터치하면 뚜껑이 열려, 요리하면서 한 손으로 바로 덜어 쓸 수 있습니다.", "유리병이라 냄새·색이 잘 배지 않고, 실리콘링까지 분리해 씻습니다."], channels: { cafe24: cafe(95), naver: naver("9904801898"), coupang: COUPANG } },
     cling: { title: "키텐실 클링팟 양념통 세트", lines: ["380ml 4개 + 2단 철제 선반", "5ml 계량 스푼 · 스크래퍼 겸 거치대"],
@@ -36,6 +38,7 @@
         { v: "daily", t: "매일 쓰는 소금·설탕·고춧가루", d: "불 옆에 두고 자주 덜어 쓰는 양념", next: "daily_style" },
         { v: "shake", t: "톡톡 뿌리는 소금·후추", d: "식탁에 두는 작은 양념병", result: "shake" },
         { v: "store", t: "쌀·원두·파스타 보관", d: "오래 두고 쓰는 식재료", next: "store_style" },
+        { v: "mini", t: "조금씩 쓰는 50·100ml 미니병", d: "1인 가구·도시락 소스", result: "mini" },
         { v: "camp", t: "캠핑·차박에 가져갈 양념", d: "기름과 양념을 한 가방에", result: "camp" }
       ] },
       daily_style: { q: "어떤 점이 가장 중요하세요?", options: [

@@ -251,7 +251,7 @@ with sync_playwright() as p:
     sctx = b.new_context(java_script_enabled=False); sctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
     sp = sctx.new_page(); sp.goto(SURL)
     check("양념통 JS 없이 본문·소재 비교", all(k in sp.inner_text("main") for k in ["양념통 고르는 법", "소재로 비교하기", "내열유리"]))
-    check("양념통 탭 8개·메뉴 활성", sp.locator(".subnav a").count() == 8 and sp.locator('.catbar a[aria-current=page]').inner_text() == "양념통")
+    check("양념통 탭 9개·메뉴 활성", sp.locator(".subnav a").count() == 9 and sp.locator('.catbar a[aria-current=page]').inner_text() == "양념통")
     for slug, kw in {"one-touch": "250도", "shelf-set": "380ml", "heat-resistant-glass": "6.3cm", "basic": "80ml", "canister": "2100ml", "camping": "224", "faq": "자주 묻는 질문"}.items():
         sp.goto(SURL + slug + "/")
         ldj = json.loads(sp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
@@ -289,6 +289,19 @@ with sync_playwright() as p:
     check("주방 필수템 콘솔 오류 없음", not kerr, str(kerr))
     km = new_page(viewport={"width": 375, "height": 812}, is_mobile=True); km.goto(KURL)
     check("주방 필수템 모바일 넘침 없음", km.evaluate("document.documentElement.scrollWidth") <= 375)
+    BURL = f"http://127.0.0.1:{PORT}/blackedge-guide/"
+    bx = new_page(); berr = []; bx.on("pageerror", lambda e: berr.append(str(e))); bx.goto(BURL)
+    check("블랙엣지 허브 본문", all(k in bx.inner_text("main") for k in ["블랙엣지 라인업 고르는 법", "커브드", "쌀통", "양념통"]))
+    check("블랙엣지 탭 6개·메뉴 활성", bx.locator(".subnav a").count() == 6 and bx.locator('.catbar a[aria-current=page]').inner_text() == "블랙엣지 라인업")
+    bx.click("[data-start]"); pick(bx, "oil"); pick(bx, "curved")
+    check("커브드 결과", "커브드" in bx.inner_text(".kt-step-title"))
+    bx.goto(BURL); bx.click("[data-tree-preset=rice]")
+    check("블랙엣지 쌀통 바로 추천 2채널", "쌀통" in bx.inner_text(".kt-step-title") and len(channels(bx)) == 2, str(channels(bx)))
+    for slug, kw in {"oil-bottle": "152mm", "storage": "1100ml", "spice-jar": "6.3cm", "gift-set": "프리미엄 세트", "faq": "자주 묻는 질문"}.items():
+        bx.goto(BURL + slug + "/"); check(f"블랙엣지 {slug}", kw in bx.inner_text("main"))
+    bx.goto(f"http://127.0.0.1:{PORT}/spice-jar-guide/mini/")
+    check("미니 양념병 페이지·네이버 링크", "50ml" in bx.inner_text("main") and bx.locator('a[href*="10302117426"]').count() >= 1)
+    check("블랙엣지 콘솔 오류 없음", not berr, str(berr))
     b.close()
 
 srv.shutdown()

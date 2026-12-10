@@ -97,6 +97,22 @@ window.KT_OIL = {
         coupang: { status: "verified", url: "https://shop.coupang.com/A00502501?source=brandstore_sdp_atf_topbadge&pid=7445426978&viid=90823239532&platform=p&brandId=0&btcEnableForce=false", note: "키텐실 쿠팡 브랜드샵", checkedAt: "2026-12-08" }
       }
     },
+    auto: {
+      name: "키텐실 그래비티 오토캡 오일병 5개 세트",
+      short: "오토캡 오일병 5개 세트",
+      lines: ["G캡(그래비티캡) 160 · 320 · 500ml 중 선택, 같은 용량 5개", "뚜껑 색 화이트 · 블랙 · 옐로우"],
+      channels: {
+        naver: { status: "verified", url: "https://brand.naver.com/kitensil/products/9769574785", note: "160·320·500ml × 5개", checkedAt: "2026-12-10" }
+      }
+    },
+    easyspray: {
+      name: "키텐실 이지 오일스프레이 260ml",
+      short: "이지 오일스프레이 260ml",
+      lines: ["넉넉한 260ml 기본형", "가볍게 눌러 쓰는 레버 · 오일이 흐르지 않는 돌출형 노즐"],
+      channels: {
+        naver: { status: "verified", url: "https://brand.naver.com/kitensil/products/12369758883", note: "260ml", checkedAt: "2026-12-10" }
+      }
+    },
     spray: {
       name: "키텐실 버티컬 오일스프레이 100ml",
       short: "버티컬 오일스프레이 100ml",

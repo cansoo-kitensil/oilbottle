@@ -9,7 +9,7 @@ import json, os, html
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "2026-12-09"
 UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261210-3"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261210-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -104,6 +104,10 @@ COLORS = [("블랙", "#1f1f1f"), ("그레이", "#9b9b9b"), ("크림 화이트", 
 
 SRC_DETAIL = "키텐실 공식몰 컬러 에디션 오일병 상품 상세와 제품 사양"
 SRC_SPRAY = "키텐실 공식몰 버티컬 오일스프레이 상품 상세"
+SRC_EASYSPRAY = "키텐실 이지 오일스프레이 상품 상세와 제품 사양"
+SRC_AUTO = "키텐실 그래비티 오토캡 오일병 상품 상세"
+N_EASYSPRAY = "https://brand.naver.com/kitensil/products/12369758883"
+N_AUTO = "https://brand.naver.com/kitensil/products/9769574785"
 SRC_DECK = "키텐실(주식회사 캔수) 발표 기준, 2026년 5월"
 SRC_AS = "키텐실 구매고객 혜택 안내(평생 무상 교환)"
 SRC_QA = "키텐실 상품 상세 공식 Q&A"
@@ -155,6 +159,8 @@ FAQ_ALL = [
     ('새 오일병은 처음에 어떻게 준비하나요?', '처음 쓰기 전에 병·노즐·뚜껑을 분리해 중성세제로 씻고, 물기를 완전히 말린 뒤 기름을 담으세요. 열탕 소독도 할 수 있습니다.', '/oil-bottle-guide/care/'),
     ('오일스프레이가 처음에 물줄기처럼 나와요.', '처음 몇 번은 펌프 안에 기름이 차는 동안 고르게 퍼지지 않을 수 있습니다. 몇 번 눌러 기름을 채운 뒤 쓰고, 끝까지 한 번에 눌러야 고르게 분사됩니다.', '/oil-bottle-guide/pour-or-spray/'),
     ('오일병 세트는 선물로도 괜찮나요?', '기름·간장·식초를 같은 모양 병에 맞춰 정리할 수 있어 집들이·신혼 선물로 고르는 분이 많습니다. 받는 분이 자주 쓰는 기름 양을 생각해 용량을 고르세요.', '/oil-bottle-guide/set-or-single/'),
+    ("오일스프레이는 용량이 큰 것도 있나요?", "버티컬 오일스프레이는 100ml, 이지 오일스프레이는 260ml입니다. 팬 위에 바로 뿌리려면 수직분사인 버티컬을, 한 번 채워 오래 쓰려면 260ml 이지 오일스프레이를 고르세요.", "/oil-bottle-guide/pour-or-spray/"),
+    ("G캡 오일병을 5개 세트로 살 수 있나요?", "그래비티 오토캡 오일병 5개 세트가 있습니다. 160·320·500ml 중 한 용량을 골라 5개로 받고, 뚜껑 색은 화이트·블랙·옐로우입니다.", "/oil-bottle-guide/nozzle/"),
 ]
 
 
@@ -239,6 +245,7 @@ HUB_BODY = f'''
   {prods([
     ("product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg", "50% 50%", "키텐실 시노글라스 컬러 에디션 오일병", "병 7종 · S·M·G캡 · 뚜껑 18색", [("cafe24", P122), ("naver", NAVER_COLOR), ("coupang", COUPANG)]),
     ("product/big/20261014/e4f81aae3065dc1b8e10a6614af446c0.jpg", "50% 50%", "키텐실 버티컬 오일스프레이 100ml", "팬 위로 바로 뿌리는 수직분사", [("cafe24", P166), ("naver", "https://brand.naver.com/kitensil/products/13746451289"), ("coupang", COUPANG)]),
+    ("upload/test/oilspray/img/01.jpg", "50% 30%", "키텐실 이지 오일스프레이 260ml", "넉넉한 기본형 오일스프레이", [("naver", N_EASYSPRAY)]),
   ])}
 </div></section>
 '''
@@ -298,11 +305,13 @@ add("/oil-bottle-guide/nozzle/",
         ["S캡 · 싱글캡", "따르기 편하고 묻어남이 적은 기본 노즐. 실리콘을 빼면 소금·설탕 같은 가루나 큰 알갱이도 담을 수 있음", "처음 오일병을 쓰거나 단순한 구조를 원하는 분", "18색", "높이 40 × 지름 56mm"],
         ["M캡 · 멀티캡", "입구 두 개로 양을 조절하는 양방향 노즐(특허 등록)", "조금 따를 때와 많이 따를 때를 나눠 쓰고 싶은 분", "18색", "높이 42 × 지름 56mm"],
         ["G캡 · 그래비티캡", "기울이면 열리고 세우면 닫히는 뚜껑 일체형 노즐", "요리 중 한 손으로 여닫는 동작을 줄이고 싶은 분", "화이트·블랙·옐로우", "지름 55 × 57mm"]], row_head=True)
-    + '<h2>자동개폐 오일병을 찾는다면</h2><p>뚜껑을 열고 닫는 일이 번거롭다면 G캡을 고르세요. 병을 기울이면 노즐이 열리고, 세우면 다시 닫힙니다. 뚜껑 색은 화이트·블랙·옐로우 세 가지입니다.</p>'
+    + '<h2>자동개폐 오일병을 찾는다면</h2><p>뚜껑을 열고 닫는 일이 번거롭다면 G캡을 고르세요. 병을 기울이면 중력으로 노즐이 열리고, 세우면 다시 닫힙니다. 뚜껑 색은 화이트·블랙·옐로우 세 가지입니다.</p>'
+    + '<p>G캡 병을 여러 개 맞추려면 <b>그래비티 오토캡 오일병 5개 세트</b>가 있습니다. 손에 잡기 편한 곡선 바디의 병을 160·320·500ml 중에서 골라 같은 용량 5개로 받습니다. 병은 식약처 검사를 받은 친환경 유리입니다.</p>'
+    + prods([("upload/test/oil_gcap/img/01.jpg", "50% 25%", "키텐실 그래비티 오토캡 오일병 5개 세트", "G캡 · 160·320·500ml × 5 · 화이트·블랙·옐로우", [("naver", N_AUTO)])])
     + '<h2>노즐 고르기가 어렵다면</h2><p>기본형인 S캡을 먼저 쓰고, 양 조절이 아쉬우면 M캡, 한 손 사용이 중요하면 G캡으로 바꾸면 됩니다. 노즐과 뚜껑은 따로 구매할 수 있는 상품도 있습니다.</p>'
     + '<p class="note">병마다 함께 쓸 수 있는 노즐은 구매처 상품 옵션에서 확인해 주세요. 노즐 재질은 PP·PS와 실리콘입니다.</p>',
     [("/oil-bottle-guide/colors/", "노즐별 뚜껑 색 18가지"), ("/oil-bottle-guide/care/", "노즐 세척과 관리"), ("/oil-bottle-guide/", "내게 맞는 노즐 추천받기")],
-    [SRC_DETAIL, SRC_DECK + " · 멀티캡(양방향 노즐) 특허 등록"])
+    [SRC_DETAIL, SRC_DECK + " · 멀티캡(양방향 노즐) 특허 등록", SRC_AUTO])
 
 add("/oil-bottle-guide/colors/",
     "색상 다양한 오일병: 병 모양 3종과 뚜껑 18색 | 키텐실",
@@ -337,10 +346,17 @@ add("/oil-bottle-guide/pour-or-spray/",
     table("따르기와 뿌리기 비교", ["", "노즐 오일병", "오일스프레이"], [
         ["잘 맞는 요리", "무침, 드레싱, 볶음, 튀김", "팬 코팅, 구이, 계란 프라이"],
         ["양 조절", "노즐로 붓는 양 조절", "얇고 넓게 분사"],
-        ["키텐실 제품", "컬러 에디션, 5개 세트", "버티컬 오일스프레이 100ml"]], row_head=True)
-    + f'<h2>키텐실 버티컬 오일스프레이 100ml</h2><p>팬 위에서 아래로 바로 뿌리는 수직분사 방식입니다. 용량은 100ml이고, 색상은 스노우화이트와 샌드베이지 두 가지입니다. 노즐이 아래쪽에 있는 하향분사 구조라 세워둔 그대로 쓸 수 있고, 360° 원형으로 분사됩니다. <a href="{P166}" target="_blank" rel="noopener">공식몰에서 보기</a></p>' + video("4zlImlukL5w"),
+        ["키텐실 제품", "컬러 에디션, 5개 세트", "버티컬 오일스프레이 100ml, 이지 오일스프레이 260ml"]], row_head=True)
+    + f'<h2>키텐실 버티컬 오일스프레이 100ml</h2><p>팬 위에서 아래로 바로 뿌리는 수직분사 방식입니다. 용량은 100ml이고, 색상은 스노우화이트와 샌드베이지 두 가지입니다. 노즐이 아래쪽에 있는 하향분사 구조라 세워둔 그대로 쓸 수 있고, 360° 원형으로 분사됩니다. <a href="{P166}" target="_blank" rel="noopener">공식몰에서 보기</a></p>' + video("4zlImlukL5w")
+    + '<h2>키텐실 이지 오일스프레이 260ml</h2><p>넉넉한 260ml 용량의 기본형 오일스프레이입니다. 지렛대 역할을 하는 긴 피스톤 레버라 가볍게 눌러 뿌리고, 돌출형 노즐 구조라 쓰고 난 뒤 오일이 흘러내리지 않습니다. 펌프 라인이 바닥 가까이까지 내려가 있어 마지막까지 쓰기 좋고, 에어프라이어·그릴·샐러드에 두루 씁니다.</p>'
+    + table("두 스프레이 비교", ["", "버티컬 오일스프레이", "이지 오일스프레이"], [
+        ["용량", "100ml", "260ml"], ["뿌리는 방식", "팬 위에서 아래로 수직분사", "레버를 눌러 앞으로 분사"],
+        ["이런 분께", "팬 위에 바로 뿌리고 싶은 분", "한 번 채워 오래 쓰고 싶은 분"]], row_head=True)
+    + '<p class="note">이지 오일스프레이 크기는 가로 75 × 세로 95 × 높이 170mm입니다. 점성이 강하거나 입자가 있는 액체는 넣지 마세요.</p>'
+    + prods([("product/big/20261014/e4f81aae3065dc1b8e10a6614af446c0.jpg", "50% 50%", "키텐실 버티컬 오일스프레이 100ml", "수직분사 · 스노우화이트·샌드베이지", [("cafe24", P166), ("naver", "https://brand.naver.com/kitensil/products/13746451289"), ("coupang", COUPANG)]),
+             ("upload/test/oilspray/img/01.jpg", "50% 30%", "키텐실 이지 오일스프레이 260ml", "넉넉한 기본형 · 가벼운 레버", [("naver", N_EASYSPRAY)])]),
     [("/oil-bottle-guide/nozzle/", "따르는 오일병의 노즐 고르기"), ("/oil-bottle-guide/", "사용 방식으로 추천받기")],
-    [SRC_SPRAY])
+    [SRC_SPRAY, SRC_EASYSPRAY])
 
 add("/oil-bottle-guide/care/",
     "유리 오일병 세척·식기세척기·소재 안전 | 키텐실",
@@ -655,6 +671,7 @@ MW_TABS = [
     ("/microwave-cooking-guide/", "추천받기"),
     ("/microwave-cooking-guide/multi-cooker/", "멀티 쿠커"),
     ("/microwave-cooking-guide/sandwich-maker/", "샌드위치 메이커"),
+    ("/microwave-cooking-guide/frozen-rice/", "냉동밥 용기"),
     ("/microwave-cooking-guide/menu/", "메뉴·레시피"),
     ("/microwave-cooking-guide/single-household/", "1인 가구·자취"),
     ("/microwave-cooking-guide/safety/", "사용 주의사항"),
@@ -681,6 +698,7 @@ FAQ_MW = [
     ('샌드위치 메이커로 붕어빵도 만들 수 있나요?', '네. 핫케이크 믹스로 네모난 붕어빵을 만들 수 있습니다. 핫도그 식빵, 가래떡 구이, 초코바나나도 가능합니다.', '/microwave-cooking-guide/menu/'),
     ('조리 후 바로 꺼내도 되나요?', '본체가 매우 뜨거우니 반드시 주방장갑을 끼고 꺼내고, 충분히 식힌 뒤 세척합니다.', '/microwave-cooking-guide/safety/'),
     ('샌드위치 메이커에 속재료는 얼마나 넣나요?', '식빵 한 장에 재료를 올려 접는 크기라 속재료는 얇게 한두 가지가 알맞습니다. 너무 많이 넣으면 잘 닫히지 않습니다.', '/microwave-cooking-guide/sandwich-maker/'),
+    ("얼린 밥을 용기째 전자레인지에 데워도 되나요?", "키텐실 스팀락 냉동밥 보관용기는 -20~120℃에서 쓸 수 있어 냉동실에서 꺼내 뚜껑의 스팀홀을 열고 바로 데우면 됩니다. 350ml로 밥 한 공기씩 소분하기 좋습니다.", "/microwave-cooking-guide/frozen-rice/"),
 ]
 
 MW_HUB_BODY = f'''
@@ -786,6 +804,22 @@ add("/microwave-cooking-guide/sandwich-maker/",
     + '<h2>사용 순서</h2><ol><li>설명서 레시피를 참고해 재료를 올립니다.</li><li>재료가 빠지지 않게 꾹 눌러 잠금장치를 닫습니다.</li><li>전자레인지에서 3분 조리합니다.</li><li>주방장갑을 낀 채 꺼내 잠금을 풀고 뚜껑을 엽니다.</li><li>충분히 식힌 뒤 분리해 세척합니다.</li></ol>' + video("SQUFKPFmIFc"),
     [("/microwave-cooking-guide/menu/", "샌드위치 메이커로 만드는 간식"), ("/microwave-cooking-guide/care/", "세척과 인증"), ("/microwave-cooking-guide/", "내게 맞는 조리도구 추천받기")],
     [SRC_SW], section="microwave", faq_src=FAQ_MW)
+
+N_STEAM = "https://brand.naver.com/kitensil/products/12186290279"
+SRC_STEAM = "키텐실 스팀락 냉동밥 보관용기 상품 상세와 제품 사양"
+add("/microwave-cooking-guide/frozen-rice/",
+    "냉동밥 보관용기 | 스팀락 350ml, 얼린 밥 전자레인지로 바로 | 키텐실",
+    "밥을 소분해 얼렸다가 뚜껑째 전자레인지에 데우는 키텐실 스팀락 냉동밥 보관용기 350ml 10p. 스팀홀, -20~120℃ 내구성, BPA Free, 쌓아 보관하는 모듈형.",
+    "냉동밥 보관용기 스팀락", "밥을 한 번에 지어 한 공기씩 얼려 두면 바쁜 날 전자레인지로 바로 데워 먹을 수 있습니다. 키텐실 스팀락은 뚜껑의 스팀홀로 수증기를 빼 주는 350ml 냉동밥 용기입니다.",
+    table("스팀락 냉동밥 보관용기", ["항목", "내용"], [
+        ["용량", "350ml (밥 한 공기 소분)"], ["구성", "10개"], ["크기", "지름 약 12cm"], ["재질", "PP"],
+        ["사용 온도", "-20℃ ~ 120℃, 냉동실에서 꺼내 전자레인지까지"], ["안전", "BPA Free, 식약처 검사 통과 소재라고 안내"]], row_head=True)
+    + '<h2>왜 냉동밥 용기를 따로 쓸까요?</h2><ul class="checks"><li>밥솥 보온을 오래 하면 밥맛이 떨어집니다. 갓 지은 밥을 소분해 얼리면 데웠을 때 맛이 더 낫습니다.</li><li>뚜껑의 스팀홀이 데울 때 수증기를 조절해 밥이 마르지 않게 돕습니다.</li><li>모양이 같아 냉동실에 차곡차곡 쌓을 수 있습니다.</li></ul>'
+    + '<h2>이렇게 쓰세요</h2><ol><li>갓 지은 밥을 한 공기씩 담고 뚜껑을 닫아 냉동합니다.</li><li>먹을 때 뚜껑의 스팀홀을 열고 전자레인지에 데웁니다.</li><li>데운 뒤에는 뜨거우니 주방장갑을 끼고 꺼냅니다.</li></ol>'
+    + '<h2>주의할 점</h2><ul class="checks"><li>완전 밀폐 용기가 아니라서 들고 다닐 때는 바닥이 아래, 뚜껑이 위로 가게 두세요.</li><li>처음 쓰기 전에 세척하고, 철수세미 같은 강한 연마제는 쓰지 마세요.</li><li>직화용으로 쓰지 말고 화기에 가까이 두지 마세요.</li></ul>'
+    + prods([("upload/test/steamlock/img/01.jpg", "50% 30%", "키텐실 스팀락 냉동밥 보관용기 10p", "350ml × 10 · 스팀홀 · -20~120℃", [("naver", N_STEAM)])]),
+    [("/microwave-cooking-guide/single-household/", "1인 가구·자취 조리"), ("/microwave-cooking-guide/multi-cooker/", "멀티 쿠커로 밥 짓기"), ("/microwave-cooking-guide/", "내게 맞는 조리도구 추천받기")],
+    [SRC_STEAM], section="microwave", faq_src=FAQ_MW, label="냉동밥 용기")
 
 add("/microwave-cooking-guide/menu/",
     "전자레인지로 만드는 한 끼·간식 메뉴 | 키텐실",
@@ -1114,6 +1148,7 @@ SPICE_TABS = [
     (S + "heat-resistant-glass/", "내열유리 양념통"),
     (S + "basic/", "기본 양념병"),
     (S + "canister/", "쌀통·원두 보관용기"),
+    (S + "sauce-bottle/", "소스통"),
     (S + "mini/", "미니 양념병"),
     (S + "camping/", "캠핑 양념통"),
     (S + "faq/", "자주 묻는 질문"),
@@ -1142,6 +1177,8 @@ FAQ_S = [
     ("스테인리스 양념통도 있나요?", "키텐실 마그넷 양념통 6P 세트는 스테인리스 304 양념통 6개와 거치대로, 뚜껑을 돌려 3가지 토출구로 양을 조절합니다.", S + "shelf-set/"),
     ('캠핑 양념병 뚜껑이 가방 안에서 열리지 않게 하려면?', '가루용 마개는 끝까지 눌러 닫았는지 확인하고, 병을 폼 가드에 똑바로 세워 넣으세요. 기름은 오일용 마개를 끼워 담습니다.', '/spice-jar-guide/camping/'),
     ("50ml 같은 아주 작은 양념병이 있나요?", "시노글라스 미니 양념병은 50ml·100ml 두 가지입니다. 실리콘 노즐로 기름을 따르고, 양념캡(별도 구매)으로 바꾸면 소금·설탕을 뿌려 쓸 수 있어 1인 가구·도시락·캠핑에 맞습니다.", S + "mini/"),
+    ("케첩·마요네즈를 옮겨 담을 소스통이 있나요?", "키텐실 소스통은 350ml로, 투웨이는 8mm·2mm 두 가지 굵기로 짜고 원웨이는 4mm 한 가지입니다. 짠 뒤 묻어남이 적은 고정캡과 눌러 짜기 쉬운 소프트 바디입니다.", S + "sauce-bottle/"),
+    ("소스통을 식기세척기에 넣어도 되나요?", "아니요. 상품 안내에 오븐·전자레인지·식기세척기에 사용하지 말라고 되어 있습니다. 손으로 씻어 주세요.", S + "sauce-bottle/"),
 ]
 
 SPICE_HUB_BODY = f'''
@@ -1301,6 +1338,27 @@ add(S + "canister/",
 
 N_MINI = NB + "10302117426"
 SRC_S_MINI = "시노글라스 미니 오일병 50·100ml 상품 상세"
+N_TWOWAY, N_ONEWAY = NB + "8494588160", NB + "9463281202"
+SRC_S_SAUCE = "키텐실 투웨이·원웨이 소스통 상품 상세와 제품 사양"
+add(S + "sauce-bottle/",
+    "소스통 고르는 법 | 투웨이 2단 굵기·원웨이 350ml 소스통 | 키텐실",
+    "케첩·마요네즈·드레싱을 옮겨 담는 키텐실 소스통. 투웨이는 8mm·2mm 2단 굵기 노즐, 원웨이는 4mm 노즐. 둘 다 350ml, 묻어남 없는 고정캡, 짜기 쉬운 소프트 바디.",
+    "소스통 350ml", "사 온 소스를 그대로 쓰기보다 소스통에 옮겨 담으면 원하는 굵기로 짜고 냉장고도 깔끔해집니다. 키텐실 소스통은 굵기를 두 가지로 바꾸는 투웨이와 4mm 한 가지인 원웨이가 있습니다.",
+    table("투웨이 vs 원웨이 소스통", ["", "투웨이 소스통", "원웨이 소스통"], [
+        ["노즐", "8mm · 2mm 2단 굵기 조절", "4mm 한 가지"],
+        ["용량", "350ml", "350ml"],
+        ["크기", "지름 60 × 높이 210mm(뚜껑 포함), 입구 30mm", "지름 60 × 높이 225mm(뚜껑 포함), 입구 40mm"],
+        ["색상", "화이트·베이지·블랙 (5개 세트)", "화이트"],
+        ["재질", "몸체 PE, 캡 PP", "몸체 PE, 캡 PP"],
+        ["이런 분께", "양을 많이 짜다가 데코도 하고 싶은 분", "한 가지 굵기로 간단히 쓰고 싶은 분"]], row_head=True)
+    + '<h2>공통 특징</h2><ul class="checks"><li><b>묻어남 없는 고정캡</b>: 짠 뒤 소스가 깔끔하게 끊기고, 노즐 캡을 열어 둔 채 고정할 수 있습니다.</li><li><b>소프트 바디</b>: 손힘이 약해도 눌러 짜기 쉽습니다.</li><li><b>넓은 주입구</b>: 소스를 옮겨 담고 씻기 편합니다.</li><li><b>막힘 없이</b>: 어떤 소스도 끝까지 짜 쓰기 좋게 설계했다고 안내합니다.</li></ul>'
+    + '<h2>이렇게 쓰세요</h2><ul class="checks"><li>투웨이 8mm: 볶음밥 위 케첩, 돈가스 소스처럼 많이 뿌릴 때</li><li>투웨이 2mm: 와플·디저트 위 시럽 데코처럼 가늘게</li><li>원웨이 4mm: 마요네즈·드레싱·참깨소스를 매일 적당히</li></ul>'
+    + '<p class="note">소스통은 가열 조리, 오븐·전자레인지·식기세척기에 쓰지 마세요. 소스 이름을 붙이는 스티커를 함께 살 수 있습니다.</p>'
+    + prods([("upload/test/sauce_twoway_5p/img/01.jpg", "50% 20%", "키텐실 투웨이 소스통 5P 세트", "350ml × 5 · 8mm·2mm 2단 굵기", [("naver", N_TWOWAY)]),
+             ("upload/test/sauce_oneway/img/01.jpg", "50% 20%", "키텐실 원웨이 소스통", "350ml · 4mm 노즐 · 낱개", [("naver", N_ONEWAY)])]),
+    [(S + "basic/", "양념병 용량 고르기"), ("/oil-bottle-guide/", "오일병 가이드"), (S, "내게 맞는 양념통 추천받기")],
+    [SRC_S_SAUCE], section="spice", faq_src=FAQ_S, label="소스통")
+
 add(S + "mini/",
     "미니 양념병 50·100ml | 소금·참기름 소량 양념병, 도시락 소스통 | 키텐실",
     "50ml·100ml 시노글라스 미니 양념병: 실리콘 노즐로 오일을 따르고 양념캡(별도 구매)으로 소금·설탕을 뿌립니다. 계량 눈금, 5단 분리 세척, 블랙·베이지. 1인 가구·도시락·캠핑용.",
@@ -1813,7 +1871,7 @@ def build():
             body = p["body"].replace("{CALC}", "")
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
-            SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P153, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_MINI: N_MINI, SRC_BE_CURVED: P148, SRC_BE_OIL: P105, SRC_S_RICE: P100, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
+            SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P153, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_SAUCE: N_TWOWAY, SRC_STEAM: N_STEAM, SRC_EASYSPRAY: N_EASYSPRAY, SRC_AUTO: N_AUTO, SRC_S_MINI: N_MINI, SRC_BE_CURVED: P148, SRC_BE_OIL: P105, SRC_S_RICE: P100, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
             src = "".join((f'<li><a href="{SRC_URL[x]}" target="_blank" rel="noopener">{x}</a></li>' if x in SRC_URL else f"<li>{x}</li>") for x in p["sources"])
             write(p["path"],
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])

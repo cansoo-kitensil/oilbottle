@@ -144,6 +144,7 @@
       r.lines = ["용량 100ml", "팬 위에서 아래로 뿌리는 수직분사 방식", "색상 " + C.products.spray.colors.join(" · ")];
       r.reasons = ["팬에 뿌려 쓰신다고 하셔서, 따르는 병 대신 위에서 바로 뿌리는 스프레이를 골랐습니다."];
       r.id = "spray";
+      if (C.products.easyspray) r.also = { h: "넉넉한 용량이 필요하다면", p: C.products.easyspray };
       return r;
     }
     var b = bottleById(state.bottle);
@@ -182,6 +183,7 @@
     var colors = colorList(nz);
     var ci = state.color === "any" ? "any" : colors.map(function (c) { return c.name; }).indexOf(state.color);
     r.id = [b.id, nz, "c" + ci].join("-").toLowerCase();
+    if (nz === "G" && C.products.auto) r.also = { h: "G캡 병을 여러 개 맞추고 싶다면", p: C.products.auto };
     return r;
   }
 
@@ -280,6 +282,19 @@
       if (vc.hiddenByColor.length) buy.appendChild(el("button", { type: "button", class: "kt-btn", text: "다른 색 고르기", onclick: function () { delete state.color; render(true); } }));
     }
     wrap.appendChild(buy);
+    if (r.also) {
+      var ap = r.also.p, al = el("div", { class: "kt-also" }, [el("p", { class: "kt-buy-h", text: r.also.h }), el("strong", { text: ap.name })]);
+      var als = el("ul", { class: "kt-spec" });
+      (ap.lines || []).forEach(function (l) { als.appendChild(el("li", { text: l })); });
+      al.appendChild(als);
+      Object.keys(ap.channels).forEach(function (k) {
+        var ch = ap.channels[k];
+        al.appendChild(el("a", { class: "kt-buy-btn kt-buy-" + k, href: ch.url, target: "_blank", rel: "noopener", "data-channel": k, "data-status": ch.status, "data-also": "1",
+          onclick: function () { track(C.events.buy, { channel: k, product_id: ap.short, recommendation_id: r.id + "-also" }); } },
+          [el("span", { text: C.channelLabels[k] }), ch.note ? el("small", { text: ch.note }) : null]));
+      });
+      wrap.appendChild(al);
+    }
     wrap.appendChild(nav(true));
     if (vc.list.length) track(C.events.complete, { recommendation_id: r.id, channels: vc.list.map(function (x) { return x.key; }).join(",") });
     return wrap;

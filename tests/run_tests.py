@@ -20,7 +20,7 @@ def pick(page, value):
     page.locator(f'.kt-option[data-value="{value}"]').click()
 
 def channels(page):
-    return page.eval_on_selector_all(".kt-buy-btn", "els=>els.map(e=>e.dataset.channel+':'+e.dataset.status)")
+    return page.eval_on_selector_all(".kt-buy-btn:not([data-also])", "els=>els.map(e=>e.dataset.channel+':'+e.dataset.status)")
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -74,6 +74,7 @@ with sync_playwright() as p:
     pick(pg, "블랙")
     check("G캡 블랙: 세 채널", channels(pg) == ["coupang:verified", "naver:verified", "cafe24:verified"], str(channels(pg)))
     check("G캡: 조합 확인 문구", pg.locator(".kt-caution").count() == 1)
+    check("G캡: 오토캡 5개 세트 안내", pg.locator('.kt-also a[href*="9769574785"]').count() == 1)
     pg.screenshot(path=os.path.join(OUT, "desktop_result_gcap.png"), full_page=False)
 
     # 4. 이전 단계 변경 → 후속 선택 해제
@@ -204,7 +205,7 @@ with sync_playwright() as p:
     mt = mp.inner_text("main")
     for kw in ["전자레인지 조리도구 고르는 법", "멀티 쿠커", "샌드위치 메이커", "식기세척기"]:
         check(f"전자레인지 JS 없이 '{kw}'", kw in mt)
-    check("전자레인지 탭 8개", mp.locator(".subnav a").count() == 8)
+    check("전자레인지 탭 9개", mp.locator(".subnav a").count() == 9)
     for slug, kw in {"multi-cooker": "HEATWAVE", "sandwich-maker": "3분", "menu": "달걀찜", "single-household": "자취", "safety": "1200W", "care": "LFGB", "faq": "자주 묻는 질문"}.items():
         mp.goto(MURL + slug + "/")
         ldj = json.loads(mp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
@@ -251,7 +252,7 @@ with sync_playwright() as p:
     sctx = b.new_context(java_script_enabled=False); sctx.route(re.compile(r"^https?://(?!127\.0\.0\.1).*"), lambda r: r.abort())
     sp = sctx.new_page(); sp.goto(SURL)
     check("양념통 JS 없이 본문·소재 비교", all(k in sp.inner_text("main") for k in ["양념통 고르는 법", "소재로 비교하기", "내열유리"]))
-    check("양념통 탭 9개·메뉴 활성", sp.locator(".subnav a").count() == 9 and sp.locator('.catbar a[aria-current=page]').inner_text() == "양념통")
+    check("양념통 탭 10개·메뉴 활성", sp.locator(".subnav a").count() == 10 and sp.locator('.catbar a[aria-current=page]').inner_text() == "양념통")
     for slug, kw in {"one-touch": "250도", "shelf-set": "380ml", "heat-resistant-glass": "6.3cm", "basic": "80ml", "canister": "2100ml", "camping": "224", "faq": "자주 묻는 질문"}.items():
         sp.goto(SURL + slug + "/")
         ldj = json.loads(sp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
@@ -304,6 +305,14 @@ with sync_playwright() as p:
     bx.goto(f"http://127.0.0.1:{PORT}/spice-jar-guide/mini/")
     check("미니 양념병 페이지·네이버 링크", "50ml" in bx.inner_text("main") and bx.locator('a[href*="10302117426"]').count() >= 1)
     check("블랙엣지 콘솔 오류 없음", not berr, str(berr))
+    tx = new_page(); tx.goto(f"http://127.0.0.1:{PORT}/spice-jar-guide/sauce-bottle/")
+    check("소스통 페이지·투웨이·원웨이 링크", "8mm" in tx.inner_text("main") and tx.locator('a[href*="8494588160"]').count() >= 1 and tx.locator('a[href*="9463281202"]').count() >= 1)
+    tx.goto(f"http://127.0.0.1:{PORT}/microwave-cooking-guide/frozen-rice/")
+    check("냉동밥 용기 페이지·링크", "스팀홀" in tx.inner_text("main") and tx.locator('a[href*="12186290279"]').count() >= 1)
+    tx.goto(f"http://127.0.0.1:{PORT}/oil-bottle-guide/pour-or-spray/")
+    check("이지 오일스프레이 260ml", "260ml" in tx.inner_text("main") and tx.locator('a[href*="12369758883"]').count() >= 1)
+    tx.goto(f"http://127.0.0.1:{PORT}/oil-bottle-guide/nozzle/")
+    check("오토캡 5개 세트 링크", tx.locator('a[href*="9769574785"]').count() >= 1)
     b.close()
 
 srv.shutdown()

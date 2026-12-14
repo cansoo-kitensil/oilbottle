@@ -239,7 +239,7 @@ with sync_playwright() as p:
     wctx.close()
     w = new_page(); werr = []; w.on("pageerror", lambda e: werr.append(str(e))); w.goto(WURL)
     w.click("[data-start]"); pick(w, "keep"); pick(w, "many")
-    check("와인 스토퍼 세트 결과 2채널", "스토퍼 세트" in w.inner_text(".kt-step-title") and len(channels(w)) == 2, str(channels(w)))
+    check("와인 스토퍼 세트 결과 3채널(쿠팡 포함)", "스토퍼 세트" in w.inner_text(".kt-step-title") and len(channels(w)) == 3, str(channels(w)))
     w.click("text=처음부터"); pick(w, "glass")
     check("와인잔 1단계 결과", "와인잔" in w.inner_text(".kt-step-title"))
     w.goto(WURL); w.click("text=집들이 선물")

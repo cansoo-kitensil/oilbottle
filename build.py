@@ -908,6 +908,7 @@ add("/microwave-cooking-guide/faq/",
 # ---------------------------------------------------------------- 템플릿
 def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image-preview:large"):
     v = "".join(f'<meta name="{k}" content="{c}">\n' for k, c in VERIFY.items() if c)
+    v += '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
     v += '<link rel="alternate" type="application/rss+xml" title="키텐실 주방 가이드" href="https://guide.kitensil.co.kr/rss.xml">\n'
     return f'''<!doctype html>
 <html lang="ko">

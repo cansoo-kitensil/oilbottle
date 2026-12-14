@@ -40,7 +40,7 @@ with sync_playwright() as p:
     check("JS 없이 상품 링크 122", pg.locator('a[href*="product_no=122"]').count() > 0)
     ld = pg.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent")
     check("canonical", pg.eval_on_selector('link[rel=canonical]', "e=>e.href") == "https://guide.kitensil.co.kr/oil-bottle-guide/")
-    check("구조화 데이터 FAQ 포함", any(g["@type"] == "FAQPage" for g in json.loads(ld)["@graph"]))
+    check("허브는 FAQ 마크업 없음(중복 방지)", not any(g["@type"] == "FAQPage" for g in json.loads(ld)["@graph"]))
     check("탭 메뉴 10개", pg.locator(".subnav a").count() == 10)
     # 하위 페이지: JS 없이 본문·구조화 데이터·canonical
     SUBS = {"capacity": "100~170ml", "nozzle": "자동개폐", "colors": "네이비", "set-or-single": "5개 세트", "pour-or-spray": "수직분사",
@@ -51,7 +51,7 @@ with sync_playwright() as p:
         ldj = json.loads(pg.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
         canon = pg.eval_on_selector('link[rel=canonical]', "e=>e.href")
         cur = pg.eval_on_selector('.subnav a[aria-current=page]', "e=>e.textContent")
-        check(f"하위 페이지 {slug}: 본문·H1·FAQ·canonical·현재 탭", ok and any(g["@type"] == "FAQPage" for g in ldj["@graph"]) and canon.endswith(f"/oil-bottle-guide/{slug}/") and bool(cur), cur)
+        check(f"하위 페이지 {slug}: 본문·H1·FAQ·canonical·현재 탭", ok and ((slug == "faq") == any(g["@type"] == "FAQPage" for g in ldj["@graph"])) and canon.endswith(f"/oil-bottle-guide/{slug}/") and bool(cur), cur)
     ctx.close()
 
     # 1. 소량용 오일병 (S-CAP 100ml) — 검토 모드로 강제해 '검토용' 링크까지 확인
@@ -177,7 +177,7 @@ with sync_playwright() as p:
     for slug, kw in {"electric": "USB-C", "electric/charging": "6개월", "electric/grind-size": "5단계", "electric/colors": "딥 그린", "electric/care": "받침대", "manual": "세라믹", "sesame": "깨", "cheese": "파르미지아노", "faq": "자주 묻는 질문"}.items():
         gp.goto(GURL + slug + "/")
         ldj = json.loads(gp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
-        check(f"그라인더 {slug}: 본문·FAQ 구조화", kw in gp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+        check(f"그라인더 {slug}: 본문·FAQ 구조화", kw in gp.inner_text("main") and ((slug == "faq") == any(g["@type"] == "FAQPage" for g in ldj["@graph"])))
     gctx.close()
     g = new_page(); gerr = []; g.on("pageerror", lambda e: gerr.append(str(e))); g.goto(GURL)
     g.click("[data-start]")
@@ -209,7 +209,7 @@ with sync_playwright() as p:
     for slug, kw in {"multi-cooker": "HEATWAVE", "sandwich-maker": "3분", "menu": "달걀찜", "single-household": "자취", "safety": "1200W", "care": "LFGB", "faq": "자주 묻는 질문"}.items():
         mp.goto(MURL + slug + "/")
         ldj = json.loads(mp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
-        check(f"전자레인지 {slug}: 본문·FAQ 구조화", kw in mp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+        check(f"전자레인지 {slug}: 본문·FAQ 구조화", kw in mp.inner_text("main") and ((slug == "faq") == any(g["@type"] == "FAQPage" for g in ldj["@graph"])))
     mctx.close()
     m = new_page(); merr = []; m.on("pageerror", lambda e: merr.append(str(e))); m.goto(MURL)
     m.click("[data-start]"); pick(m, "meal"); pick(m, "solo")
@@ -235,7 +235,7 @@ with sync_playwright() as p:
     for slug, kw in {"opener": "약 6초", "stopper": "10~15회", "leftover-wine": "최대 7일", "glass": "Lead free", "rack": "28.5", "gift-set": "스탠다드", "faq": "자주 묻는 질문"}.items():
         wp.goto(WURL + slug + "/")
         ldj = json.loads(wp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
-        check(f"와인 {slug}: 본문·FAQ 구조화", kw in wp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+        check(f"와인 {slug}: 본문·FAQ 구조화", kw in wp.inner_text("main") and ((slug == "faq") == any(g["@type"] == "FAQPage" for g in ldj["@graph"])))
     wctx.close()
     w = new_page(); werr = []; w.on("pageerror", lambda e: werr.append(str(e))); w.goto(WURL)
     w.click("[data-start]"); pick(w, "keep"); pick(w, "many")
@@ -256,7 +256,7 @@ with sync_playwright() as p:
     for slug, kw in {"one-touch": "250도", "shelf-set": "380ml", "heat-resistant-glass": "6.3cm", "basic": "80ml", "canister": "2100ml", "camping": "224", "faq": "자주 묻는 질문"}.items():
         sp.goto(SURL + slug + "/")
         ldj = json.loads(sp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
-        check(f"양념통 {slug}: 본문·FAQ 구조화", kw in sp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+        check(f"양념통 {slug}: 본문·FAQ 구조화", kw in sp.inner_text("main") and ((slug == "faq") == any(g["@type"] == "FAQPage" for g in ldj["@graph"])))
     sctx.close()
     sx = new_page(); serr = []; sx.on("pageerror", lambda e: serr.append(str(e))); sx.goto(SURL)
     sx.click("[data-start]"); pick(sx, "daily"); pick(sx, "set")
@@ -278,7 +278,7 @@ with sync_playwright() as p:
     for slug, kw in {"knife-sharpener": "15도", "slicer": "웨이브 커터", "milk-frother": "2분", "faq": "자주 묻는 질문"}.items():
         kp.goto(KURL + slug + "/")
         ldj = json.loads(kp.eval_on_selector('script[type="application/ld+json"]', "e=>e.textContent"))
-        check(f"주방 필수템 {slug}: 본문·FAQ 구조화", kw in kp.inner_text("main") and any(g["@type"] == "FAQPage" for g in ldj["@graph"]))
+        check(f"주방 필수템 {slug}: 본문·FAQ 구조화", kw in kp.inner_text("main") and ((slug == "faq") == any(g["@type"] == "FAQPage" for g in ldj["@graph"])))
     kctx.close()
     kx = new_page(); kerr = []; kx.on("pageerror", lambda e: kerr.append(str(e))); kx.goto(KURL)
     kx.click("[data-start]"); pick(kx, "slice")
@@ -292,7 +292,7 @@ with sync_playwright() as p:
     check("주방 필수템 모바일 넘침 없음", km.evaluate("document.documentElement.scrollWidth") <= 375)
     BURL = f"http://127.0.0.1:{PORT}/blackedge-guide/"
     bx = new_page(); berr = []; bx.on("pageerror", lambda e: berr.append(str(e))); bx.goto(BURL)
-    check("블랙엣지 허브 본문", all(k in bx.inner_text("main") for k in ["블랙엣지 라인업 고르는 법", "커브드", "쌀통", "양념통"]))
+    check("블랙엣지 허브 본문", all(k in bx.inner_text("main") for k in ["블랙엣지 내열유리 오일병·쌀통·양념통 고르는 법", "커브드", "쌀통", "제품별 사용 범위"]))
     check("블랙엣지 탭 5개·메뉴 활성", bx.locator(".subnav a").count() == 5 and bx.locator('.catbar a[aria-current=page]').inner_text() == "블랙엣지 라인업")
     bx.click("[data-start]"); pick(bx, "oil"); pick(bx, "curved")
     check("커브드 결과 3채널", "커브드" in bx.inner_text(".kt-step-title") and len(channels(bx)) == 3, str(channels(bx)))
@@ -300,7 +300,7 @@ with sync_playwright() as p:
     check("플랫 결과 네이버 9642013960", "플랫" in bx.inner_text(".kt-step-title") and bx.locator(".kt-buy-btn[href*=\"9642013960\"]").count() == 1, str(channels(bx)))
     bx.goto(BURL); bx.click("[data-tree-preset=rice]")
     check("블랙엣지 쌀통 바로 추천 2채널", "쌀통" in bx.inner_text(".kt-step-title") and len(channels(bx)) == 2, str(channels(bx)))
-    for slug, kw in {"oil-bottle": "152mm", "storage": "1100ml", "spice-jar": "6.3cm", "faq": "자주 묻는 질문"}.items():
+    for slug, kw in {"oil-bottle": "152mm", "storage": "1100ml", "spice-jar": "450ml", "faq": "자주 묻는 질문"}.items():
         bx.goto(BURL + slug + "/"); check(f"블랙엣지 {slug}", kw in bx.inner_text("main"))
     bx.goto(f"http://127.0.0.1:{PORT}/spice-jar-guide/mini/")
     check("미니 양념병 페이지·네이버 링크", "50ml" in bx.inner_text("main") and bx.locator('a[href*="10302117426"]').count() >= 1)
@@ -318,6 +318,16 @@ with sync_playwright() as p:
     check("사진 모아보기는 하단 메뉴에만", ph.locator('.site-foot a[href="/photos/"]').count() == 1 and ph.locator('.catbar a[href="/photos/"]').count() == 0)
     ph.goto(f"http://127.0.0.1:{PORT}/oil-bottle-guide/")
     check("오일병 유형별 추천 블록", ph.locator(".picks .pick-list li").count() >= 6 and "추천 대상" in ph.inner_text(".picks"))
+    ax = new_page()
+    for u, kw in {"/about/": "650만 병", "/support/replacement-policy/": "평생 무상 교환", "/oil-bottle-guide/sinoglass-vs-blackedge/": "붕규산", "/oil-bottle-guide/drip-free/": "실리콘 노즐", "/": "어떤 고민이 있으신가요?"}.items():
+        ax.goto(f"http://127.0.0.1:{PORT}{u}"); check(f"새 페이지 {u}", kw in ax.inner_text("main"))
+    ax.goto(f"http://127.0.0.1:{PORT}/oil-bottle-guide/care/")
+    ld = ax.eval_on_selector_all('script[type="application/ld+json"]', "els=>els.map(e=>e.textContent).join(' ')")
+    check("주제 페이지: 질문은 화면에, FAQ 마크업은 없음", ax.locator(".page-faq h3").count() >= 5 and '"FAQPage"' not in ld)
+    ax.goto(f"http://127.0.0.1:{PORT}/oil-bottle-guide/faq/")
+    ld = ax.eval_on_selector_all('script[type="application/ld+json"]', "els=>els.map(e=>e.textContent).join(' ')")
+    qs = ax.eval_on_selector_all("article.qa h2", "els=>els.map(e=>e.textContent)")
+    check("FAQ 모음: 마크업 질문 = 화면 질문", len(qs) >= 20 and all(q in ld for q in qs) and ld.count('"Question"') == len(qs), f"{len(qs)} vs {ld.count(chr(34)+'Question'+chr(34))}")
     b.close()
 
 srv.shutdown()

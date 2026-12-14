@@ -4,12 +4,12 @@ python3 build.py  → 각 폴더의 index.html, sitemap.xml을 다시 만듭니�
 새 상품 가이드(예: 전동그라인더)는 SECTIONS에 섹션을 추가하고 PAGES에 페이지를 넣으면 됩니다.
 페이지 본문은 HTML 그대로 들어가며, JavaScript 없이도 읽힙니다.
 """
-import json, os, html
+import json, os, html, re
 
 SITE = "https://guide.kitensil.co.kr"
-UPDATED = "2026-12-14"
-UPDATED_KO = "2026년 12월 14일"
-ASSET_V = "20261214-1"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+UPDATED = "__LASTMOD_ISO__"  # 페이지별 실제 변경일로 치환 (lastmod.json)
+UPDATED_KO = "__LASTMOD_KO__"
+ASSET_V = "20261214-3"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -1174,7 +1174,7 @@ FAQ_S = [
     ("소금·후추를 뿌려 쓰는 작은 양념병이 있나요?", "시노글라스 원터치 양념병 2p는 유리로 된 80ml 양념병으로, 원터치로 열어 톡톡 뿌려 쓸 수 있고 바닥에 미끄럼 방지 엠보 처리가 되어 있습니다.", S + "basic/"),
     ("트라이탄 양념통은 어떤 용량이 있나요?", "키텐실 양념통은 트라이탄 200·350·500ml와 유리 170·270ml가 있고, 뚜껑은 블랙과 화이트 중에 고릅니다.", S + "basic/"),
     ("원두를 진공으로 보관하는 용기가 있나요?", "키텐실 블랙엣지 에어아웃 글래스는 내용물을 넣고 에어홀을 연 뒤 진공캡을 누르면 공기가 빠지는 원두 보관용기입니다. 실리콘 패킹 2개로 이중 밀폐됩니다. 네이버 스토어에서는 900ml, 공식몰에서는 900·1300·2000ml를 고를 수 있습니다.", S + "canister/"),
-    ("유리 쌀통은 어떤 게 있나요?", "키텐실 블랙엣지 내열유리 쌀통은 1100ml 보로실리케이트 유리병으로, 쌀 1kg이 넉넉히 들어갑니다. 입구의 4.8cm 실리콘 노즐로 쌀·잡곡을 흘리지 않고 따를 수 있고, 지름 90mm·높이 275mm라 냉장고 문 선반에 세워 두기 좋습니다.", S + "canister/"),
+    ("유리 쌀통은 어떤 게 있나요?", "키텐실 블랙엣지 내열유리 쌀통은 1100ml 보로실리케이트 유리병으로, 상품 안내 기준 쌀 약 1kg이 들어갑니다. 입구의 4.8cm 실리콘 노즐로 쌀·잡곡을 흘리지 않고 따를 수 있고, 지름 90mm·높이 275mm라 냉장고 문 선반에 세워 두기 좋습니다.", S + "canister/"),
     ("유리 쌀통은 어떻게 세척하나요?", "유리병, 실리콘링, 노즐캡, 실리콘 노즐, 뚜껑 5개로 모두 분리해 씻습니다. 유리병은 열탕 소독할 수 있고, 뚜껑과 마개는 열탕 소독 때 변형될 수 있으니 따로 씻어 주세요.", S + "canister/"),
     ("파스타·시리얼 보관용기는 어떤 크기가 있나요?", "사각 타워 3P 세트는 650·1300·2100ml, 원형 4P 세트는 450·700·1000·1650ml입니다. 둘 다 내열유리 몸체에 스테인리스 304 뚜껑과 실리콘 패킹입니다.", S + "canister/"),
     ("캠핑 양념통 세트에는 무엇이 들어 있나요?", "키텐실 캠핑 양념통 세트는 100ml 미니 양념병 8개와 하드케이스 가방(아이보리·블랙)입니다. 가방 크기는 224 × 145 × 145mm입니다.", S + "camping/"),
@@ -1259,7 +1259,7 @@ SPICE_HUB_BODY = f'''
     ("product/big/20250918/f9a49247bf8aecade00ec6ee6f8ad9cd.jpg", "50% 50%", "키텐실 클링팟 양념통 세트", "380ml 4개 + 2단 선반", [("cafe24", P141), ("naver", N_CLING), ("coupang", COUPANG)]),
     ("product/big/20250728/f7918d913205c417ef885b412154241f.jpg", "50% 50%", "블랙엣지 내열유리 양념통 2p", "300·450ml · 스텐 스푼 · 방수 스티커", [("cafe24", P134), ("naver", N_BE)]),
     ("product/big/20230407/16f8b3f4038f90fafe4f7a6deaa21376.jpg", "50% 50%", "키텐실 트라이탄·유리 양념통", "트라이탄 200·350·500ml · 유리 170·270ml", [("cafe24", P20), ("naver", N_TRI)]),
-    ("product/big/20260506/f0215ec704f8743bcd3dd5109dfdf075.jpg", "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 1kg · 4.8cm 실리콘 노즐 · 5단 분리 세척", [("cafe24", P100), ("naver", N_RICE)]),
+    ("product/big/20260506/f0215ec704f8743bcd3dd5109dfdf075.jpg", "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 약 1kg · 4.8cm 실리콘 노즐 · 5단 분리 세척", [("cafe24", P100), ("naver", N_RICE)]),
     ("product/big/20240807/615a30fc951dc2772dc03482a72cc557.jpg", "50% 50%", "블랙엣지 에어아웃 글래스(원두)", "진공 밀폐 · 네이버 900ml · 공식몰 900·1300·2000ml", [("cafe24", P111), ("naver", N_AIR)]),
     ("upload/test/oil_camping/img/03.jpg", "50% 0%", "키텐실 캠핑 양념통 세트", "100ml 8개 + 하드케이스 가방", [("naver", N_CAMP), ("coupang", COUPANG)]),
   ])}
@@ -1292,16 +1292,21 @@ add(S + "shelf-set/",
     [SRC_S_CLING, SRC_S_MAG], section="spice", faq_src=FAQ_S, label="선반 세트·정리")
 
 add(S + "heat-resistant-glass/",
-    "내열유리 양념통 | 블랙엣지 300·450ml, 스텐 스푼 | 키텐실",
-    "붕규산 내열유리 몸체에 원터치 뚜껑, 스테인리스 304 스푼, 6.3cm 넓은 입구. 키텐실 블랙엣지 내열유리 양념통 300ml·450ml 2p, 방수 이름 스티커 포함.",
+    "내열유리 양념통 장단점과 관리 | 식기세척기·열탕 소독·전자레인지 | 키텐실",
+    "내열유리(붕규산) 양념통은 열탕 소독·식기세척기·전자레인지(유리 용기 기준)를 쓸 수 있어 위생 관리가 편합니다. 일반 유리·트라이탄과 차이, 관리 방법, 키텐실 블랙엣지 양념통 사양.",
     "내열유리 양념통", "열탕 소독과 식기세척기까지 마음 편히 쓰려면 내열유리 양념통이 맞습니다. 키텐실 블랙엣지 양념통은 붕규산 내열유리 몸체에 원터치 뚜껑과 스테인리스 304 스푼을 더했습니다.",
     table("블랙엣지 내열유리 양념통", ["항목", "내용"], [
         ["용량·구성", "300ml 2개 또는 450ml 2개"], ["입구", "6.3cm"], ["스푼", "스테인리스 304 전용 스푼"],
         ["함께 주는 것", "양념 이름 방수 스티커 세트"], ["디자인", "ㄱ자 스테인리스 손잡이, 블랙 엣지"]], row_head=True)
     + '<h2>내열유리라서 되는 것</h2><p>내열유리(붕규산 유리)는 붕소를 섞어 열에 강하고 잘 깨지지 않는 유리입니다. 상품 안내 기준으로 유리 용기는 아래처럼 쓸 수 있습니다.</p><ul class="checks"><li>식기세척기, 열탕 소독</li><li>전자레인지 3분 이내</li><li>영하 20도~120도, 냉장 보관</li><li>BPA Free</li></ul>'
     + '<p class="note">뚜껑과 스푼은 유리 용기와 따로 분리해 관리해 주세요.</p>'
-    + '<h2>이런 분께 맞아요</h2><ul class="checks"><li>양념통을 자주 열탕 소독하는 분</li><li>큰 스푼으로 듬뿍 덜어 쓰는 분</li><li>이름표를 붙여 깔끔하게 줄 세우고 싶은 분</li></ul>',
-    [(S + "canister/", "내열유리 보관용기"), (S + "one-touch/", "원터치 플립 양념통"), (S, "내게 맞는 양념통 추천받기")],
+    + '<h2>이런 분께 맞아요</h2><ul class="checks"><li>양념통을 자주 열탕 소독하는 분</li><li>큰 스푼으로 듬뿍 덜어 쓰는 분</li><li>이름표를 붙여 깔끔하게 줄 세우고 싶은 분</li></ul>'
+    + table("양념통 소재 비교", ["소재", "좋은 점", "아쉬운 점"], [
+        ["내열유리(붕규산)", "열탕 소독·식기세척기·전자레인지(유리 용기 기준), 냄새·색 배임이 적음", "무겁고 떨어뜨리면 깨질 수 있음"],
+        ["일반 유리", "냄새 배임이 적고 투명함", "급격한 온도 변화에 약함"],
+        ["트라이탄", "가볍고 잘 깨지지 않음", "열탕 소독에는 맞지 않음"]], row_head=True)
+    + '<p>300ml와 450ml 중 무엇을 살지, 2개 세트와 낱개 중 어떻게 살지는 <a href="/blackedge-guide/spice-jar/">블랙엣지 양념통 고르기</a>에서 정리했습니다.</p>',
+    [(S + "canister/", "내열유리 보관용기"), ("/blackedge-guide/spice-jar/", "블랙엣지 양념통 옵션 고르기"), (S, "내게 맞는 양념통 추천받기")],
     [SRC_S_BE], section="spice", faq_src=FAQ_S, label="내열유리 양념통")
 
 add(S + "basic/",
@@ -1319,20 +1324,20 @@ add(S + "basic/",
 
 add(S + "canister/",
     "쌀통·원두 보관용기 | 내열유리 쌀통 1100ml, 원두 진공 용기 | 키텐실",
-    "냉장고에 넣는 키텐실 블랙엣지 내열유리 쌀통 1100ml(쌀 1kg, 4.8cm 실리콘 노즐, 5단 분리 세척), 원두를 진공 보관하는 에어아웃 글래스, 파스타·시리얼용 사각 3P·원형 4P 세트.",
-    "쌀통·원두 보관용기", "쌀은 따르기 편한 유리 쌀통에, 원두는 공기를 빼는 진공 용기에 담으면 좋습니다. 키텐실 블랙엣지 내열유리 쌀통 1100ml는 쌀 1kg이 넉넉히 들어가고, 실리콘 노즐로 흘리지 않고 따릅니다.",
+    "냉장고에 넣는 키텐실 블랙엣지 내열유리 쌀통 1100ml(쌀 약 1kg, 4.8cm 실리콘 노즐, 5단 분리 세척), 원두를 진공 보관하는 에어아웃 글래스, 파스타·시리얼용 사각 3P·원형 4P 세트.",
+    "쌀통·원두 보관용기", "쌀은 따르기 편한 유리 쌀통에, 원두는 공기를 빼는 진공 용기에 담으면 좋습니다. 키텐실 블랙엣지 내열유리 쌀통 1100ml는 상품 안내 기준 쌀 약 1kg이 들어가고, 실리콘 노즐로 흘리지 않고 따릅니다.",
     table("보관용기 비교", ["", "블랙엣지 내열유리 쌀통", "블랙엣지 에어아웃 글래스", "사각 3P · 원형 4P 세트"], [
         ["어울리는 것", "쌀, 잡곡, 시리얼, 사료, 육수", "원두", "파스타, 시리얼, 견과, 차"],
-        ["용량", "1100ml (쌀 1kg 이상)", "네이버 900ml · 공식몰 900·1300·2000ml", "사각 650·1300·2100ml · 원형 450·700·1000·1650ml"],
+        ["용량", "1100ml (쌀 약 1kg(상품 안내 기준))", "네이버 900ml · 공식몰 900·1300·2000ml", "사각 650·1300·2100ml · 원형 450·700·1000·1650ml"],
         ["입구·밀폐", "4.8cm 실리콘 노즐로 따르기, 실리콘링 밀폐", "진공캡을 눌러 공기를 빼는 진공 밀폐, 실리콘 패킹 2개", "실리콘 패킹 뚜껑"],
         ["소재", "보로실리케이트 내열유리, 스테인리스, PMMA, ABS, 실리콘", "붕규산 내열유리", "내열유리 + 스테인리스 304 뚜껑"]], row_head=True)
     + '<h2>유리 쌀통 1100ml</h2>'
     + table("블랙엣지 내열유리 쌀통", ["항목", "내용"], [
-        ["용량", "1100ml, 쌀 1kg 이상"], ["크기", "지름 90mm(유리병), 높이 275mm(뚜껑 포함)"], ["색상", "블랙"],
+        ["용량", "1100ml, 쌀 약 1kg(상품 안내 기준)"], ["크기", "지름 90mm(유리병), 높이 275mm(뚜껑 포함)"], ["색상", "블랙"],
         ["구성", "1p, 3p, 5p"], ["분리 세척", "유리병, 실리콘링, 노즐캡, 실리콘 노즐, 뚜껑 5단 분리"]], row_head=True)
     + '<ul class="checks"><li><b>넓은 실리콘 노즐</b>: 4.8cm 노즐로 쌀·잡곡은 물론 육수 같은 액체도 흘리지 않고 따릅니다.</li><li><b>계량 눈금 뚜껑</b>: 뚜껑에 눈금이 있어 쌀을 덜어 쓸 때 편합니다.</li><li><b>보로실리케이트 유리</b>: 투명해서 남은 양이 보이고 냄새가 잘 배지 않습니다.</li><li><b>열탕 소독</b>: 유리병은 열탕 소독할 수 있습니다. 소독 중 깨지면 무상 교환해 준다고 안내합니다. 뚜껑과 마개는 열탕 때 변형될 수 있어 따로 씻습니다.</li><li><b>식약처 검사</b>: 식약처(MFDS) 식품용기 검사를 받은 소재라고 안내합니다.</li></ul>'
     + '<p class="note">유리는 직화 가열할 수 없습니다. 노즐과 실리콘링을 끝까지 끼워야 밀폐가 잘 됩니다.</p>'
-    + prods([("product/big/20260506/f0215ec704f8743bcd3dd5109dfdf075.jpg", "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 1kg · 4.8cm 실리콘 노즐 · 1p/3p/5p", [("cafe24", P100), ("naver", N_RICE)])])
+    + prods([("product/big/20260506/f0215ec704f8743bcd3dd5109dfdf075.jpg", "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 약 1kg · 4.8cm 실리콘 노즐 · 1p/3p/5p", [("cafe24", P100), ("naver", N_RICE)])])
     + '<h2>원두는 에어아웃 글래스</h2><ol><li>원두를 넣고 뚜껑을 닫습니다.</li><li>뚜껑의 에어홀을 열고 진공캡을 누르면 공기가 빠져나가 진공 상태가 됩니다.</li></ol><p>실리콘 패킹 2개로 이중 밀폐됩니다. 네이버 스토어는 900ml 원두 보관용기로, 공식몰은 900·1300·2000ml 중에 골라 살 수 있습니다.</p>'
     + prods([("product/big/20240807/615a30fc951dc2772dc03482a72cc557.jpg", "50% 50%", "블랙엣지 에어아웃 글래스(원두)", "진공 밀폐 · 네이버 900ml · 공식몰 900·1300·2000ml", [("naver", N_AIR), ("cafe24", P111)])])
     + '<h2>파스타·시리얼은 크기별 세트</h2><ul class="checks"><li>파스타처럼 긴 것은 높이가 있는 사각 2100ml·원형 1650ml</li><li>여러 식재료를 줄 맞춰 두려면 같은 디자인의 세트</li></ul>'
@@ -1426,19 +1431,21 @@ FAQ_BE = [
     ("커브드와 플랫 오일병은 무엇이 다른가요?", "용량과 크기, 소재는 같고 병 모양이 다릅니다. 커브드는 어깨선이 둥글어 부드러운 느낌이고, 플랫은 곧게 뻗은 일자형이라 여러 병을 줄 맞춰 두기 좋습니다.", BE + "oil-bottle/"),
     ("블랙엣지 오일병을 전자레인지나 오븐에 넣어도 되나요?", "아니요. 상품 안내에 가열 조리용, 오븐, 전자레인지 사용을 하지 말라고 되어 있습니다.", BE + "oil-bottle/"),
     ("블랙엣지 뚜껑이 깨지면 어떻게 하나요?", "키텐실은 구매 후 뚜껑이 깨질 경우 뚜껑을 100% 무상 교환해 준다고 안내합니다. 블랙엣지 전용 뚜껑만 따로 살 수도 있습니다.", BE),
-    ("블랙엣지 쌀통에는 쌀이 얼마나 들어가나요?", "1100ml 보관병에 쌀 1kg이 넉넉히 들어갑니다. 4.8cm 실리콘 노즐로 쌀·잡곡을 흘리지 않고 따르고, 지름 90mm·높이 275mm라 냉장고 문 선반에 세워 둘 수 있습니다.", BE + "storage/"),
+    ("블랙엣지 쌀통에는 쌀이 얼마나 들어가나요?", "1100ml 보관병에 상품 안내 기준 쌀 약 1kg이 들어갑니다. 4.8cm 실리콘 노즐로 쌀·잡곡을 흘리지 않고 따르고, 지름 90mm·높이 275mm라 냉장고 문 선반에 세워 둘 수 있습니다.", BE + "storage/"),
     ("반려동물 사료도 담을 수 있나요?", "네. 같은 1100ml 블랙엣지 보관병을 사료 보관통(1kg)으로도 판매합니다. 투명해서 남은 양이 보이고 실리콘 노즐로 따라 줍니다.", BE + "storage/"),
     ("원두는 어떤 블랙엣지 용기에 담나요?", "에어아웃 글래스에 담으세요. 에어홀을 열고 진공캡을 누르면 공기가 빠지는 진공 밀폐 용기입니다. 네이버 스토어는 900ml, 공식몰은 900·1300·2000ml가 있습니다.", BE + "storage/"),
     ("블랙엣지 물병 용량은?", "1100ml와 1300ml 두 가지입니다.", BE + "storage/"),
     ("블랙엣지 양념통은 어떤 구성인가요?", "붕규산 내열유리 몸체에 원터치 뚜껑과 스테인리스 304 스푼을 더한 양념통으로, 300ml·450ml 2개 세트에 방수 이름 스티커가 들어 있습니다. 네이버에서는 300ml 낱개도 살 수 있습니다.", BE + "spice-jar/"),
     ("블랙엣지 제품은 세척을 어떻게 하나요?", "부품을 모두 분리해 씻습니다. 쌀통은 유리병·실리콘링·노즐캡·실리콘 노즐·뚜껑 5단으로 분리됩니다. 유리병은 열탕 소독할 수 있고, 뚜껑과 마개는 열탕 때 변형될 수 있어 따로 씻습니다.", BE + "storage/"),
+    ("높이 20cm 선반에 블랙엣지 오일병이 들어가나요?", "뚜껑 포함 높이가 250ml는 15.2cm, 400ml는 21cm라 20cm 선반에는 250ml만 세워 넣을 수 있습니다.", BE + "oil-bottle/"),
+    ("블랙엣지 오일병 4개를 나란히 놓으려면 폭이 얼마나 필요한가요?", "밑면 지름이 6.5cm라 붙여 세우면 최소 26cm, 병 사이 간격을 두면 30cm 정도가 필요합니다.", BE + "oil-bottle/"),
 ]
 
 BE_HUB_BODY = f'''
 <section class="hub-hero"><div class="wrap-wide">
   <p class="eyebrow">키텐실 블랙엣지 프리미엄 라인</p>
-  <h1>블랙엣지 라인업 고르는 법</h1>
-  <p class="lead">투명한 내열유리에 스테인리스 테두리. 오일병부터 쌀통, 원두 용기, 양념통까지 같은 디자인으로 맞추면 주방이 한결 정돈돼 보입니다.</p>
+  <h1>블랙엣지 내열유리 오일병·쌀통·양념통 고르는 법</h1>
+  <p class="lead">키텐실 블랙엣지는 투명한 붕규산(보로실리케이트) 내열유리에 스테인리스 테두리를 두른 주방용품 시리즈입니다. 오일병은 250·400ml, 양념통은 300·450ml, 쌀통은 1100ml입니다. 담을 식재료와 수납 공간에 맞춰 고르면 됩니다.</p>
   <div class="finder-hero" id="finder">
     <div class="finder-photo">
       <img src="{IMGB}{IMG_BE_CURVED}" alt="키텐실 블랙엣지 커브드 오일병" width="1000" height="1000" fetchpriority="high">
@@ -1465,7 +1472,7 @@ BE_HUB_BODY = f'''
   {table("블랙엣지 라인업", ["제품", "용량", "이럴 때"], [
       ["커브드 오일병", "250 · 400ml", "둥근 어깨선으로 조리대 위에 부드럽게 두고 싶을 때"],
       ["플랫 오일병", "250 · 400ml", "곧은 일자형으로 여러 병을 줄 맞춰 둘 때"],
-      ["내열유리 쌀통", "1100ml (쌀 1kg)", "냉장고에 쌀·잡곡·사료를 세워 둘 때"],
+      ["내열유리 쌀통", "1100ml (쌀 약 1kg)", "냉장고에 쌀·잡곡·사료를 세워 둘 때"],
       ["에어아웃 글래스", "900ml (공식몰 900·1300·2000ml)", "원두를 진공으로 보관할 때"],
       ["내열유리 양념통", "300 · 450ml", "소금·설탕을 스푼으로 덜어 쓸 때"],
       ["내열유리 물병", "1100 · 1300ml", "냉장고 물병을 같은 디자인으로 맞출 때"]], row_head=True)}
@@ -1474,12 +1481,18 @@ BE_HUB_BODY = f'''
 <section class="block"><div class="wrap-wide">
   <h2>블랙엣지가 다른 점</h2>
   <ul class="checks">
-    <li><b>보로실리케이트 내열유리</b>: 투명도가 높고 열에 강한 유리라 열탕 소독이 가능합니다(오븐·전자레인지 조리는 불가).</li>
+    <li><b>보로실리케이트 내열유리</b>: 투명도가 높고 온도 변화에 강한 유리입니다. 다만 제품마다 쓸 수 있는 범위가 다르니 아래 표를 확인하세요.</li>
     <li><b>스테인리스 블랙엣지</b>: 유리와 스테인리스를 함께 써 고급스러운 디자인입니다.</li>
     <li><b>실리콘 노즐</b>: 오일병과 쌀통 모두 따른 뒤 흘러내림이 적습니다.</li>
     <li><b>눈금</b>: 병에 눈금이 있어 남은 양과 쓰는 양을 확인합니다.</li>
-    <li><b>뚜껑 무상 교환</b>: 구매 후 뚜껑이 깨지면 100% 무상 교환해 준다고 안내합니다.</li>
+    <li><b>뚜껑 무상 교환</b>: 구매 후 뚜껑이 깨지면 100% 무상 교환해 준다고 안내합니다. 자세한 조건은 <a href="/support/replacement-policy/">무상 교환 안내</a>에 모았습니다.</li>
   </ul>
+  {table("블랙엣지 제품별 사용 범위 (상품 안내 기준)", ["제품", "유리 본체", "뚜껑·마개·부품"], [
+      ["오일병(커브드·플랫)", "가열 조리, 오븐·전자레인지 사용 불가", "실리콘 노즐 캡은 분리해 세척"],
+      ["쌀통 1100ml", "열탕 소독 가능, 직화 불가", "뚜껑·마개는 열탕 시 변형될 수 있어 따로 세척"],
+      ["양념통 300·450ml", "식기세척기·열탕 소독, 전자레인지 3분 이내, -20~120℃", "뚜껑과 스푼은 유리 용기와 분리해 관리"],
+      ["에어아웃 글래스·물병", "상품 안내에서 확인 후 사용", "진공캡·패킹은 분리해 세척"]], row_head=True)}
+  <p class="note">같은 블랙엣지라도 제품마다 허용 범위가 다릅니다. 표에 없는 사용법은 고객센터(0507-1338-0615)에 먼저 확인해 주세요.</p>
 </div></section>
 
 <section class="block"><div class="wrap-wide">
@@ -1504,7 +1517,7 @@ BE_HUB_BODY = f'''
   {prods([
     (IMG_BE_CURVED, "50% 50%", "블랙엣지 커브드 오일병", "250·400ml · 둥근 어깨선", [("naver", N_BE_CURVED), ("cafe24", P148), ("coupang", COUPANG)]),
     (IMG_BE_OIL, "50% 50%", "블랙엣지 플랫 오일병", "250·400ml · 일자형", [("naver", N_BE_FLAT), ("cafe24", P105)]),
-    (IMG_BE_RICE, "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 1kg · 4.8cm 실리콘 노즐", [("naver", N_RICE), ("cafe24", P100)]),
+    (IMG_BE_RICE, "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 약 1kg · 4.8cm 실리콘 노즐", [("naver", N_RICE), ("cafe24", P100)]),
     (IMG_BE_AIR, "50% 50%", "블랙엣지 에어아웃 글래스(원두)", "진공 밀폐 · 네이버 900ml", [("naver", N_AIR), ("cafe24", P111)]),
     (IMG_BE_SPICE, "50% 50%", "블랙엣지 내열유리 양념통", "300·450ml 2p · 스텐 스푼", [("naver", N_BE), ("cafe24", P134)]),
     (IMG_BE_BOTTLE, "50% 50%", "블랙엣지 내열유리 물병", "1100·1300ml", [("cafe24", P109)]),
@@ -1522,6 +1535,8 @@ add(BE + "oil-bottle/",
     + '<p class="note">커브드와 플랫은 용량·크기·소재가 같고 병 모양만 다릅니다.</p>'
     + table("커브드 vs 플랫", ["", "커브드", "플랫"], [
         ["모양", "어깨선이 둥근 병", "곧게 뻗은 일자형 병"], ["어울리는 곳", "조리대 위에 한두 병 두기", "여러 병을 선반에 줄 맞춰 두기"]], row_head=True)
+    + '<h2>수납 공간에 들어갈까요?</h2><ul class="checks"><li><b>선반 높이 20cm</b>: 뚜껑 포함 높이가 250ml 15.2cm, 400ml 21cm라 20cm 선반에는 250ml만 세워 넣을 수 있습니다. 꺼낼 때 손이 들어갈 여유도 생각하세요.</li><li><b>4병 나란히</b>: 밑면 지름이 6.5cm라 4병을 붙여 세우려면 최소 26cm 폭이 필요합니다. 병 사이 간격을 두려면 30cm 정도로 잡으세요.</li><li><b>깔때기 없이 채우기</b>: 입구 안지름이 5cm라 기름을 옮겨 담기 쉽습니다.</li></ul>'
+    + '<p>기존 시노글라스 오일병과 무엇이 다른지는 <a href="/oil-bottle-guide/sinoglass-vs-blackedge/">시노글라스 vs 블랙엣지 비교</a>에 정리했습니다.</p>'
     + '<h2>핵심 포인트</h2><ul class="checks"><li>최상급 보로실리케이트 유리</li><li>환경호르몬 걱정 없는 친환경 소재</li><li>실리콘 노즐 캡으로 깔끔한 푸어링</li><li>강력한 밀폐력</li><li>위생적인 분리 세척</li><li>눈금 표기와 넓은 주입구</li></ul>'
     + '<h2>쓸 때 주의할 점</h2><ul class="checks"><li>가열 조리용으로 쓰지 마세요. 오븐·전자레인지에 넣지 않습니다.</li><li>영·유아와 어린이 손이 닿지 않는 곳에 보관하세요.</li><li>뚜껑이 깨지면 무상 교환을 안내받을 수 있습니다.</li></ul>'
     + prods([(IMG_BE_CURVED, "50% 50%", "블랙엣지 커브드 오일병", "250·400ml · 둥근 어깨선", [("naver", N_BE_CURVED), ("cafe24", P148), ("coupang", COUPANG)]),
@@ -1531,15 +1546,15 @@ add(BE + "oil-bottle/",
 
 add(BE + "storage/",
     "블랙엣지 쌀통·원두 용기·물병 | 내열유리 1100ml 보관병 | 키텐실",
-    "블랙엣지 내열유리 쌀통 1100ml(쌀 1kg, 4.8cm 실리콘 노즐, 지름 90mm·높이 275mm), 사료 보관통, 원두 진공 보관 에어아웃 글래스, 물병 1100·1300ml.",
-    "블랙엣지 쌀통·원두·물병", "냉장고 안까지 같은 디자인으로 맞추고 싶다면 블랙엣지 보관병이 좋습니다. 쌀통 1100ml는 쌀 1kg이 들어가고, 원두는 진공으로 공기를 빼는 에어아웃 글래스에 담습니다.",
+    "블랙엣지 내열유리 쌀통 1100ml(쌀 약 1kg, 4.8cm 실리콘 노즐, 지름 90mm·높이 275mm), 사료 보관통, 원두 진공 보관 에어아웃 글래스, 물병 1100·1300ml.",
+    "블랙엣지 쌀통·원두·물병", "냉장고 안까지 같은 디자인으로 맞추고 싶다면 블랙엣지 보관병이 좋습니다. 쌀통 1100ml는 쌀 약 1kg이 들어가고, 원두는 진공으로 공기를 빼는 에어아웃 글래스에 담습니다.",
     table("블랙엣지 보관 라인", ["제품", "용량", "특징"], [
-        ["내열유리 쌀통", "1100ml (쌀 1kg 이상)", "4.8cm 실리콘 노즐, 계량 눈금 뚜껑, 5단 분리 세척, 지름 90mm·높이 275mm"],
+        ["내열유리 쌀통", "1100ml (쌀 약 1kg(상품 안내 기준))", "4.8cm 실리콘 노즐, 계량 눈금 뚜껑, 5단 분리 세척, 지름 90mm·높이 275mm"],
         ["사료 보관통", "1100ml (사료 1kg)", "쌀통과 같은 보관병, 반려동물 사료용"],
         ["에어아웃 글래스", "네이버 900ml · 공식몰 900·1300·2000ml", "진공캡을 눌러 공기를 빼는 진공 밀폐, 원두용"],
         ["내열유리 물병", "1100 · 1300ml", "냉장고 물병"]], row_head=True)
     + '<ul class="checks"><li>쌀통 유리병은 열탕 소독할 수 있습니다. 뚜껑과 마개는 열탕 때 변형될 수 있어 따로 씻습니다.</li><li>유리는 직화 가열할 수 없습니다.</li><li>자세한 쌀통·원두 용기 비교는 <a href="/spice-jar-guide/canister/">쌀통·원두 보관용기 가이드</a>에 있습니다.</li></ul>'
-    + prods([(IMG_BE_RICE, "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 1kg · 1p/3p/5p", [("naver", N_RICE), ("cafe24", P100)]),
+    + prods([(IMG_BE_RICE, "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 약 1kg · 1p/3p/5p", [("naver", N_RICE), ("cafe24", P100)]),
              (IMG_BE_RICE, "50% 50%", "블랙엣지 사료 보관통 1kg", "1100ml 보관병 · 반려동물 사료", [("naver", N_BE_PET)]),
              (IMG_BE_AIR, "50% 50%", "블랙엣지 에어아웃 글래스(원두)", "진공 밀폐 · 네이버 900ml", [("naver", N_AIR), ("cafe24", P111)]),
              (IMG_BE_BOTTLE, "50% 50%", "블랙엣지 내열유리 물병", "1100·1300ml", [("cafe24", P109)])]),
@@ -1547,16 +1562,18 @@ add(BE + "storage/",
     [SRC_S_RICE, SRC_S_AIR], section="blackedge", faq_src=FAQ_BE, label="쌀통·원두·물병")
 
 add(BE + "spice-jar/",
-    "블랙엣지 내열유리 양념통 | 300·450ml 2p, 스텐 스푼 | 키텐실",
-    "붕규산 내열유리 몸체에 원터치 뚜껑과 스테인리스 304 스푼, 6.3cm 넓은 입구. 블랙엣지 내열유리 양념통 300ml·450ml 2p(방수 이름 스티커 포함), 300ml 낱개.",
-    "블랙엣지 양념통", "소금·설탕을 스푼으로 덜어 쓰는 양념통도 블랙엣지로 맞출 수 있습니다. 붕규산 내열유리 몸체에 원터치 뚜껑과 스테인리스 304 스푼이 들어 있습니다.",
-    table("블랙엣지 내열유리 양념통", ["항목", "내용"], [
-        ["용량·구성", "300ml 2개 또는 450ml 2개(네이버는 300ml 낱개도 판매)"], ["입구", "6.3cm"], ["스푼", "스테인리스 304 전용 스푼"],
-        ["함께 주는 것", "양념 이름 방수 스티커 세트"], ["디자인", "ㄱ자 스테인리스 손잡이, 블랙 엣지"]], row_head=True)
-    + '<ul class="checks"><li>유리 용기는 식기세척기·열탕 소독을 할 수 있습니다.</li><li>뚜껑과 스푼은 유리 용기와 따로 분리해 관리해 주세요.</li><li>더 자세한 내용은 <a href="/spice-jar-guide/heat-resistant-glass/">내열유리 양념통 가이드</a>에 있습니다.</li></ul>'
+    "블랙엣지 양념통 300ml vs 450ml, 2개 세트·낱개 고르기 | 키텐실",
+    "블랙엣지 내열유리 양념통을 살 때 고를 것: 300ml와 450ml 중 어느 쪽, 2개 세트와 300ml 낱개, 블랙엣지 오일병·쌀통과 디자인 맞추기. 소재와 관리법은 내열유리 양념통 가이드에서.",
+    "블랙엣지 양념통 고르기", "소금·설탕처럼 자주 덜어 쓰는 양념은 300ml, 대용량으로 사서 한 번에 옮겨 담는 양념은 450ml가 편합니다. 블랙엣지 오일병·쌀통과 같은 스테인리스 테두리라 조리대를 한 디자인으로 맞출 수 있습니다.",
+    table("블랙엣지 양념통 구매 옵션", ["구성", "이런 분께", "판매처"], [
+        ["300ml 2개 (이름 스티커 포함)", "소금·설탕을 나란히 두고 매일 덜어 쓰는 분", "공식몰, 네이버"],
+        ["450ml 2개 (이름 스티커 포함)", "설탕·굵은소금을 대용량으로 옮겨 담는 분", "공식몰, 네이버"],
+        ["300ml 낱개", "한 개만 추가하거나 바꾸려는 분", "네이버"]], row_head=True)
+    + '<h2>블랙엣지 라인과 맞추기</h2><ul class="checks"><li>오일병(커브드·플랫 250·400ml), 쌀통 1100ml와 같은 블랙 + 스테인리스 테두리 디자인입니다.</li><li>양념통에는 ㄱ자 스테인리스 손잡이와 스테인리스 304 전용 스푼이 있어, 오일병 옆에 두어도 톤이 맞습니다.</li></ul>'
+    + '<p>소재 특징(붕규산 내열유리), 식기세척기·열탕 소독·전자레인지 사용 범위, 입구 크기 같은 자세한 내용은 <a href="/spice-jar-guide/heat-resistant-glass/">내열유리 양념통 가이드</a>에 정리했습니다.</p>'
     + prods([(IMG_BE_SPICE, "50% 50%", "블랙엣지 내열유리 양념통 2p", "300·450ml · 스텐 스푼 · 스티커", [("naver", N_BE), ("cafe24", P134)]),
              (IMG_BE_SPICE, "50% 50%", "블랙엣지 내열유리 양념통 300ml", "낱개", [("naver", N_BE1)])]),
-    [("/spice-jar-guide/heat-resistant-glass/", "내열유리 양념통 가이드"), (BE, "내게 맞는 블랙엣지 추천받기")],
+    [("/spice-jar-guide/heat-resistant-glass/", "내열유리 양념통: 소재와 관리"), (BE + "oil-bottle/", "블랙엣지 오일병"), (BE, "내게 맞는 블랙엣지 추천받기")],
     [SRC_S_BE], section="blackedge", faq_src=FAQ_BE, label="양념통")
 
 add(BE + "faq/",
@@ -1566,6 +1583,47 @@ add(BE + "faq/",
     "".join(f'<article class="qa"><h2>{q}</h2><p class="answer">{a}</p><p><a href="{u}">자세히 보기 →</a></p></article>' for q, a, u in FAQ_BE),
     [(BE, "내게 맞는 블랙엣지 추천받기")],
     [SRC_BE_CURVED, SRC_BE_OIL, SRC_S_RICE, SRC_S_BE], faq_urls=[u for _, _, u in FAQ_BE], section="blackedge", faq_src=FAQ_BE)
+
+# ---------------------------------------------------------------- 비교·문제 해결형 페이지 (2026-12-14)
+add("/oil-bottle-guide/sinoglass-vs-blackedge/",
+    "시노글라스 오일병 vs 블랙엣지 오일병 차이 | 키텐실",
+    "키텐실 시노글라스 오일병(병 7종·S/M/G캡·뚜껑 18색)과 블랙엣지 내열유리 오일병(커브드·플랫 250·400ml)의 소재, 용량, 노즐, 디자인, 세척, 교환 조건 비교.",
+    "시노글라스와 블랙엣지 오일병, 무엇이 다를까", "색과 노즐을 골라 조합하고 싶다면 시노글라스, 내열유리와 스테인리스로 통일된 고급 디자인을 원하면 블랙엣지가 맞습니다. 둘 다 실리콘 노즐로 따르고 분리 세척합니다.",
+    table("시노글라스 vs 블랙엣지 오일병", ["", "키텐실 시노글라스 오일병", "키텐실 블랙엣지 오일병"], [
+        ["유리", "유리병", "붕규산(보로실리케이트) 내열유리"],
+        ["용량", "I 100·170·300ml, A 160·320·500ml, O 300ml (7종)", "250·400ml (커브드·플랫)"],
+        ["노즐", "S캡(기본)·M캡(양방향)·G캡(자동개폐)", "실리콘 노즐 캡"],
+        ["색·디자인", "뚜껑 18색, 병 모양 3종", "블랙 + 스테인리스 테두리"],
+        ["크기 예시", "A 500ml 지름 73 × 높이 206mm, I 300ml 지름 55 × 높이 168mm", "400ml 지름 65 × 높이 210mm, 250ml 지름 65 × 높이 152mm"],
+        ["세척", "분리 세척, 70℃ 이하 식기세척기, 열탕 소독", "분리 세척"],
+        ["쓰면 안 되는 것", "냉동실, 전자레인지·오븐, 가열 조리", "가열 조리, 오븐·전자레인지"],
+        ["교환", "실리콘 노즐 평생 무상 교환, 병 파손 시 평생 무상 교환(택배비 고객 부담)", "뚜껑 파손 시 무상 교환 안내"],
+        ["이런 분께", "기름마다 색을 달리하거나 노즐을 골라 쓰고 싶은 분", "조리대 위 병을 고급스럽게 통일하고 싶은 분"]], row_head=True)
+    + '<h2>고르는 순서</h2><ol><li>병을 여러 개 다른 색으로 구분하고 싶다 → 시노글라스</li><li>한 손으로 기울여 따르고 싶다(자동개폐) → 시노글라스 G캡</li><li>주방이 블랙·스테인리스 톤이다 → 블랙엣지</li><li>500ml 큰 병이 필요하다 → 시노글라스 A 500ml (블랙엣지는 400ml까지)</li></ol>'
+    + '<p class="note">교환 조건은 <a href="/support/replacement-policy/">무상 교환 안내</a>에서 한 번에 볼 수 있습니다.</p>'
+    + prods([("product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg", "50% 50%", "키텐실 시노글라스 컬러 에디션 오일병", "병 7종 · S·M·G캡 · 뚜껑 18색", [("cafe24", P122), ("naver", NAVER_COLOR), ("coupang", COUPANG)]),
+             (IMG_BE_CURVED, "50% 50%", "블랙엣지 커브드 오일병", "250·400ml · 내열유리", [("naver", N_BE_CURVED), ("cafe24", P148)]),
+             (IMG_BE_OIL, "50% 50%", "블랙엣지 플랫 오일병", "250·400ml · 일자형", [("naver", N_BE_FLAT), ("cafe24", P105)])]),
+    [("/oil-bottle-guide/nozzle/", "S캡·M캡·G캡 노즐 비교"), ("/blackedge-guide/oil-bottle/", "블랙엣지 오일병 자세히"), ("/oil-bottle-guide/", "내게 맞는 오일병 추천받기")],
+    [SRC_DETAIL, SRC_BE_CURVED, SRC_BE_OIL, SRC_AS], label="시노글라스 vs 블랙엣지")
+
+add("/oil-bottle-guide/drip-free/",
+    "기름 안 흐르는 오일병 고르는 법 | 흘러내림 원인과 노즐 선택 | 키텐실",
+    "오일병 옆면으로 기름이 흐르는 이유와 막는 법. 실리콘 노즐 밀착, 따른 뒤 세우는 법, 자동개폐 G캡, 끈적임 세척까지 키텐실 시노글라스 오일병 기준으로 정리.",
+    "기름이 안 흐르는 오일병 고르는 법", "기름이 병 옆으로 흐르는 건 따른 뒤 입구에 남은 기름이 병을 타고 내려오기 때문입니다. 입구에 밀착되는 실리콘 노즐을 고르고, 따른 뒤 병을 천천히 세우면 대부분 막을 수 있습니다.",
+    '<h2>왜 기름이 병을 타고 흐를까요?</h2><ul class="checks"><li><b>입구에 남은 기름</b>: 따르고 병을 세울 때 입구 끝에 맺힌 기름이 바깥으로 흘러내립니다.</li><li><b>노즐 틈</b>: 노즐이 입구에 끝까지 끼워지지 않으면 틈으로 기름이 샙니다.</li><li><b>빠르게 세우기</b>: 병을 급하게 세우면 끊기지 않은 기름 줄기가 병에 묻습니다.</li></ul>'
+    + '<h2>고를 때 볼 것</h2>'
+    + table("흘러내림을 줄이는 선택", ["선택", "이유", "키텐실 제품"], [
+        ["실리콘 노즐이 입구에 밀착", "따른 뒤 기름이 노즐 안쪽으로 되돌아가 바깥에 덜 묻음", "시노글라스 S캡(기본 노즐)"],
+        ["양 조절 노즐", "조금 따를 때 가는 줄기로 나와 넘치지 않음", "시노글라스 M캡(양방향)"],
+        ["자동개폐 뚜껑", "세우면 닫혀 먼지·기름 맺힘이 적음", "시노글라스 G캡, 그래비티 오토캡 5개 세트"],
+        ["분리 세척", "노즐에 낀 기름때를 씻어 끈적임을 없앰", "노즐·뚜껑 분리, 70℃ 이하 식기세척기"]], row_head=True)
+    + '<h2>이미 끈적해졌다면</h2><ol><li>노즐과 뚜껑을 분리합니다.</li><li>따뜻한 물에 주방세제를 풀어 담갔다가 부드러운 솔로 씻습니다.</li><li>물기를 완전히 말린 뒤 노즐을 입구에 끝까지 끼웁니다.</li></ol>'
+    + '<p class="note">실리콘 노즐이 늘어나 틈이 생겼다면 키텐실 실리콘 노즐 평생 무상 교환을 이용하세요(발송 택배비 고객 부담).</p>'
+    + prods([("product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg", "50% 50%", "키텐실 시노글라스 컬러 에디션 오일병", "S·M·G캡 · 병 7종 · 뚜껑 18색", [("cafe24", P122), ("naver", NAVER_COLOR), ("coupang", COUPANG)])]),
+    [("/oil-bottle-guide/nozzle/", "S캡·M캡·G캡 노즐 비교"), ("/oil-bottle-guide/care/", "오일병 세척과 관리"), ("/oil-bottle-guide/", "내게 맞는 오일병 추천받기")],
+    [SRC_DETAIL, SRC_AS], label="기름 안 흐르는 오일병")
+
 
 # ---------------------------------------------------------------- 주방 필수템 가이드 (칼갈이·채칼·거품기)
 K = "/kitchen-essentials-guide/"
@@ -1790,7 +1848,7 @@ def footer():
     return f'''<footer class="site-foot"><div class="wrap-wide">
   <div class="foot-grid">
     {seccols}
-    <div><h2>주방 가이드</h2><ul>{cats}<li><a href="/photos/">사진으로 보기</a></li></ul></div>
+    <div><h2>주방 가이드</h2><ul>{cats}<li><a href="/photos/">사진으로 보기</a></li><li><a href="/about/">키텐실 소개</a></li><li><a href="/support/replacement-policy/">무상 교환 안내</a></li></ul></div>
     <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul>
       <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" target="_blank" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
   </div>
@@ -1812,7 +1870,9 @@ def ld_for(path, name, faq, crumbs, vids=()):
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + h} for i, (h, n) in enumerate(crumbs)]},
     ]
     graph += video_ld(vids)
-    if faq:
+    # 같은 질문을 여러 페이지에 중복 마크업하지 않도록 FAQPage는 '자주 묻는 질문' 모음 페이지에만 넣는다.
+    # 주제 페이지와 허브는 같은 질문을 화면에 보여 주되 마크업하지 않는다.
+    if faq and path.endswith("/faq/"):
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     return {"@context": "https://schema.org", "@graph": graph}
 
@@ -1835,7 +1895,7 @@ def picks(h2, intro, groups):
     return "".join(out)
 
 PICKS_OIL = picks("오일병 추천: 쓰는 방식별로 고르기",
-    "오일병은 따르는 방식과 세척 편의성으로 고르면 실패가 적습니다. 키텐실은 누적 650만 병 이상 판매된 시노글라스 오일병을 중심으로 방식별 제품을 갖추고 있습니다.",
+    "오일병은 따르는 방식과 세척 편의성으로 고르면 실패가 적습니다. 키텐실은 누적 650만 병 이상 판매된 시노글라스 오일병을 중심으로 방식별 제품을 갖추고 있습니다. 기름이 흐르는 게 고민이면 <a href=\"/oil-bottle-guide/drip-free/\">기름 안 흐르는 오일병 고르는 법</a>, 블랙엣지와 비교하려면 <a href=\"/oil-bottle-guide/sinoglass-vs-blackedge/\">시노글라스 vs 블랙엣지</a>를 보세요.",
     [("흘러내림이 적은 실리콘 노즐형", "실리콘 노즐이 병 입구에 밀착돼 따른 뒤 기름이 병을 타고 흐르는 일이 적고, 노즐·뚜껑을 분리해 씻을 수 있습니다.",
       [("키텐실 시노글라스 컬러 에디션 오일병 (S캡, 100~500ml)", "처음 오일병을 바꾸는 분, 기름·간장·식초를 소분해 쓰는 분", "기본 실리콘 노즐 S캡, 병 7종, 뚜껑 18색, 실리콘 노즐 평생 무상 교환"),
        ("키텐실 시노글라스 오일병 5개 세트 (170·300·500ml)", "여러 기름을 같은 병으로 한 번에 정리하려는 분", "같은 용량 병 5개, 블랙·그레이·베이지·세이지·화이트")]),
@@ -1899,7 +1959,34 @@ for _p in PAGES:
     if _x: _p["body"] = _x + _p["body"]
 
 
+import hashlib, json as _json, datetime as _dt
+_LM_FILE = os.path.join(os.path.dirname(__file__), "lastmod.json")
+try:
+    LASTMOD = _json.load(open(_LM_FILE, encoding="utf-8"))
+except Exception:
+    LASTMOD = {}
+TODAY = os.environ.get("BUILD_DATE") or _dt.date.today().isoformat()
+
+
+HERO_IMG = {
+    "oil": (IMG_COLOR, "키텐실 시노글라스 컬러 에디션 오일병과 여러 색 뚜껑"),
+    "grinder": (IMG_GRINDER, "키텐실 충전식 전동 소금·후추 그라인더"),
+    "microwave": (IMG_MC, "키텐실 전자레인지 멀티 쿠커"),
+    "wine": (IMG_WINE, "키텐실 클레어 와인잔과 전동 와인 오프너, 와인 스토퍼"),
+    "spice": (IMG_SPICE, "키텐실 클링팟 양념통 세트와 2단 선반"),
+    "blackedge": (IMGB + IMG_BE_CURVED, "키텐실 블랙엣지 커브드 오일병"),
+    "kitchen": (IMG_KIT, "키텐실 만능채칼 7종 세트"),
+}
+
 def write(path, html_text):
+    """내용이 실제로 바뀐 페이지만 수정일을 오늘로 갱신한다 (자산 버전 문자열은 비교에서 제외)."""
+    norm = re.sub(r"\?v=[0-9A-Za-z-]+", "", html_text)
+    h = hashlib.sha1(norm.encode("utf-8")).hexdigest()
+    prev = LASTMOD.get(path)
+    date = prev[1] if prev and prev[0] == h else TODAY
+    LASTMOD[path] = [h, date]
+    y, m, d = date.split("-")
+    html_text = html_text.replace("__LASTMOD_ISO__", date).replace("__LASTMOD_KO__", f"{int(y)}년 {int(m)}월 {int(d)}일")
     out = os.path.join(os.path.dirname(__file__), path.strip("/"), "index.html") if path != "/" else os.path.join(os.path.dirname(__file__), "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html_text)
@@ -1928,7 +2015,7 @@ def build():
                       desc="소금·설탕 매일 쓰는 양념통부터 쌀·원두 보관용기, 캠핑 양념통까지. 유리·내열유리·트라이탄 소재 비교, 크기, 세척, 맞춤 추천.",
                       src=f"{SRC_S_FLIP}, {SRC_S_CLING}, {SRC_S_BE}", img=IMG_SPICE, again="아직 고민되시나요? 질문 한두 개면 충분해요."),
         "blackedge": dict(body=BE_HUB_BODY, faq=FAQ_BE, vids=[],
-                          title="블랙엣지 라인업 고르는 법 | 내열유리 프리미엄 오일병·쌀통·양념통 | 키텐실",
+                          title="키텐실 블랙엣지 내열유리 주방용품 | 오일병·쌀통·양념통 비교 | 키텐실",
                           desc="보로실리케이트 내열유리와 스테인리스로 만든 키텐실 블랙엣지 프리미엄 라인. 커브드·플랫 오일병 250·400ml, 쌀통 1100ml, 원두 진공 용기, 양념통, 물병 비교와 맞춤 추천.",
                           src=f"{SRC_BE_CURVED}, {SRC_BE_OIL}, {SRC_S_RICE}, {SRC_S_BE}", img=IMGB + IMG_BE_CURVED, again="아직 고민되시나요? 질문 하나면 충분해요."),
         "kitchen": dict(body=KIT_HUB_BODY, faq=FAQ_K, vids=[],
@@ -1954,6 +2041,10 @@ def build():
             if p.get("sub"):
                 sub = '<nav class="subnav2" aria-label="' + (p["parent"][1] if p.get("parent") else p["label"]) + ' 메뉴"><ul>' + "".join(f'<li><a href="{hh}"{" aria-current=" + chr(34) + "page" + chr(34) if hh == p["path"] else ""}>{n}</a></li>' for hh, n in p["sub"]) + '</ul></nav>'
             body = p["body"].replace("{CALC}", "")
+            if "<img" not in body:
+                _hi = HERO_IMG.get(key)
+                if _hi:
+                    body = f'<figure class="page-fig"><img src="{_hi[0]}" alt="{_hi[1]}" width="640" height="640" loading="lazy"><figcaption>{_hi[1]}</figcaption></figure>' + body
             calc = CALC if "{CALC}" in p["body"] else ""
             rel = "".join(f'<li><a href="{hh}">{n}</a></li>' for hh, n in p["related"])
             SRC_URL = {SRC_K_SHARP: N_SHARP, SRC_K_SLICER: P153, SRC_K_FROTH: P149, SRC_S_FLIP: P95, SRC_S_CLING: P141, SRC_S_BE: P134, SRC_S_TRI: P20, SRC_S_SHAKE: P17, SRC_S_AIR: P111, SRC_S_SAUCE: N_TWOWAY, SRC_STEAM: N_STEAM, SRC_EASYSPRAY: N_EASYSPRAY, SRC_AUTO: N_AUTO, SRC_S_MINI: N_MINI, SRC_BE_CURVED: P148, SRC_BE_OIL: P105, SRC_S_RICE: P100, SRC_S_TOWER: P107, SRC_S_MAG: P108, SRC_S_CAMP: N_CAMP, SRC_W_OPEN: P22, SRC_W_STOP: P23, SRC_W_SET: P24, SRC_W_GLASS: P86, SRC_W_RACK: P28, SRC_W_GIFT: P88, SRC_DETAIL: P122, SRC_SPRAY: P166, SRC_G: P133, SRC_G99: P99, SRC_G18: P18, SRC_GTV: "https://www.youtube.com/@kitensil", SRC_MC: P167, SRC_SW: NAVER_SW}
@@ -1962,7 +2053,9 @@ def build():
                   head(p["title"], p["desc"], p["path"], ld_for(p["path"], p["h1"], p["faq"], crumbs, [v for v in VIDEOS if f'data-yt="{v}"' in body]), og_img=h["img"])
                   + header(key) + subnav(p["path"], key) + '<main id="main">'
                   + f'<div class="wrap">{crumbs_html(crumbs)}{sub}<div class="page-head"><h1>{p["h1"]}</h1><span class="verified">정보 최종 확인 {UPDATED_KO}</span><p class="answer">{p["answer"]}</p></div>'
-                  + f'<div class="page-body">{body}</div></div>' + calc
+                  + f'<div class="page-body">{body}</div>'
+                  + (('<section class="page-faq"><h2>이 주제로 자주 묻는 질문</h2>' + "".join(f'<div class="qa-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in p["faq"]) + '</section>') if p["faq"] and not p["path"].endswith("/faq/") else "")
+                  + '</div>' + calc
                   + f'<section class="block"><div class="wrap"><div class="cta-band"><p>{sec["cta_text"]}</p><a href="{sec["base"]}#finder">{sec["cta"]}</a></div></div></section>'
                   + f'<section class="block related"><div class="wrap"><h2>함께 보면 좋은 글</h2><ul>{rel}</ul><div class="sources" style="margin-top:20px"><strong>출처</strong><ul>{src}</ul></div></div></section>'
                   + "</main>" + footer() + (VIDEO_JS if 'data-yt=' in body else "") + "</body></html>")
@@ -1970,11 +2063,71 @@ def build():
     # 전체 가이드 홈
     cats = "".join((f'<li><a href="{c["href"]}"><b>{c["name"]}</b><span>{c["desc"]}</span></a></li>' if c["live"]
                     else f'<li><div class="soon"><b>{c["name"]}</b><span>{c["desc"]} · 준비 중</span></div></li>') for c in CATEGORIES)
-    write("/", head("키텐실 주방 가이드 | 오일병·그라인더 등 주방용품 고르는 법", "키텐실이 만든 주방용품 구매 가이드. 오일병, 전동 그라인더 등 상품군별로 고르는 기준과 맞춤 추천을 안내합니다.", "/",
+    write("/", head("키텐실 주방 가이드 | 오일병·그라인더·양념통 고르는 법과 사용법", "기름 안 흐르는 오일병, 한 손 후추 그라인더, 남은 와인 보관, 양념통 정리까지. 키텐실이 공식 사양으로 만든 주방용품 구매·사용 가이드입니다.", "/",
                     ld_for("/", "키텐실 주방 가이드", [], [("/", "키텐실 주방 가이드")]))
           + header("home") + '<main id="main"><section class="hub-hero"><div class="wrap-wide"><p class="eyebrow">키텐실 주방 가이드</p><h1>주방용품, 고르는 기준부터</h1>'
           + '<p class="lead">키텐실이 판매하는 주방용품을 어떤 기준으로 고르면 되는지, 질문에 답하면 무엇이 맞는지 알려드립니다.</p></div></section>'
-          + f'<section class="block"><div class="wrap-wide"><h2>가이드</h2><ul class="cats">{cats}</ul></div></section></main>' + footer() + "</body></html>")
+          + '<section class="block"><div class="wrap-wide"><h2>어떤 고민이 있으신가요?</h2><ul class="topics">' + "".join(f'<li><a href="{h}"><b>{t}</b><span>{d}</span><em>바로 보기 →</em></a></li>' for t, d, h in [
+                ("기름이 자꾸 병을 타고 흘러요", "흘러내림 원인과 노즐 고르기", "/oil-bottle-guide/drip-free/"),
+                ("오일병 몇 ml가 맞을까요", "참기름·식용유별 용량", "/oil-bottle-guide/capacity/"),
+                ("후추를 한 손으로 갈고 싶어요", "충전식 전동 그라인더", "/grinder-guide/electric/"),
+                ("남은 와인을 보관하고 싶어요", "진공 스토퍼와 보관 기간", "/wine-guide/leftover-wine/"),
+                ("양념통 정리가 안 돼요", "선반 세트·원터치 양념통", "/spice-jar-guide/"),
+                ("쌀·원두를 냉장 보관하고 싶어요", "유리 쌀통·원두 진공 용기", "/spice-jar-guide/canister/"),
+                ("칼이 잘 안 들어요", "전동 칼갈이 사용법", "/kitchen-essentials-guide/knife-sharpener/"),
+                ("집에서 라테를 만들고 싶어요", "우유 거품기", "/kitchen-essentials-guide/milk-frother/"),
+                ("혼자 사는데 간단히 해 먹고 싶어요", "전자레인지 조리도구", "/microwave-cooking-guide/single-household/")]) + '</ul></div></section>'
+          + '<section class="block"><div class="wrap-wide"><h2>많이 비교하는 것</h2><ul class="topics">' + "".join(f'<li><a href="{h}"><b>{t}</b><em>비교 보기 →</em></a></li>' for t, h in [
+                ("시노글라스 vs 블랙엣지 오일병", "/oil-bottle-guide/sinoglass-vs-blackedge/"), ("S캡 vs M캡 vs G캡 노즐", "/oil-bottle-guide/nozzle/"),
+                ("오일병 vs 오일스프레이", "/oil-bottle-guide/pour-or-spray/"), ("전동 vs 수동 후추 그라인더", "/grinder-guide/manual/"),
+                ("진공 펌프 vs 원형 와인 스토퍼", "/wine-guide/stopper/"), ("투웨이 vs 원웨이 소스통", "/spice-jar-guide/sauce-bottle/")]) + '</ul></div></section>'
+          + f'<section class="block"><div class="wrap-wide"><h2>제품별 가이드</h2><ul class="cats">{cats}</ul>'
+          + '<p class="note" style="margin-top:16px">이 가이드는 키텐실(주식회사 캔수)이 공식 상품 사양을 바탕으로 만듭니다. <a href="/about/">키텐실 소개와 작성 기준</a> · <a href="/support/replacement-policy/">무상 교환 안내</a> · <a href="/photos/">사진으로 보기</a></p></div></section></main>' + footer() + "</body></html>")
+    # ---- 브랜드 소개·무상 교환 안내 (섹션 밖 단독 페이지)
+    def _simple(path, title, desc, h1, lead, body, kind="AboutPage"):
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Organization", "@id": "https://kitensil.co.kr/#org", "name": "키텐실", "alternateName": ["Kitensil", "키텐실 시노글라스"], "url": "https://kitensil.co.kr/",
+             "parentOrganization": {"@type": "Organization", "name": "주식회사 캔수"}, "telephone": "+82-507-1338-0615",
+             "address": {"@type": "PostalAddress", "streetAddress": "영동대로 602, 6층 H96호", "addressLocality": "강남구", "addressRegion": "서울특별시", "postalCode": "06083", "addressCountry": "KR"},
+             "sameAs": [h for _, h in SOCIAL] + [h for _, h in SHOPS[:2]]},
+            {"@type": kind, "@id": SITE + path, "url": SITE + path, "name": h1, "inLanguage": "ko", "dateModified": UPDATED, "publisher": {"@id": "https://kitensil.co.kr/#org"}},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "주방 가이드 홈", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": h1, "item": SITE + path}]}]}
+        write(path, head(title, desc, path, ld) + header("home") + '<main id="main"><div class="wrap">'
+              + crumbs_html([("/", "주방 가이드 홈"), (path, h1)])
+              + f'<div class="page-head"><h1>{h1}</h1><span class="verified">정보 최종 확인 {UPDATED_KO}</span><p class="answer">{lead}</p></div>'
+              + f'<div class="page-body">{body}</div></div></main>' + footer() + "</body></html>")
+        urls.append(path)
+
+    _simple("/about/", "키텐실 소개 | 주식회사 캔수의 주방용품 브랜드, 시노글라스·블랙엣지", "키텐실(Kitensil)은 주식회사 캔수가 운영하는 주방용품 브랜드입니다. 시노글라스 오일병, 블랙엣지 라인, 판매 실적과 집계 기준, 공식 판매처, 가이드 작성 기준.",
+        "키텐실 소개", "키텐실(Kitensil)은 주식회사 캔수가 운영하는 주방용품 브랜드입니다. 시노글라스 오일병을 중심으로 그라인더, 양념통, 와인용품, 블랙엣지 내열유리 라인, 주방 필수템을 판매합니다.",
+        '<h2>브랜드와 제품 라인</h2>'
+        + table("키텐실 제품 라인", ["라인", "설명"], [
+            ["키텐실 시노글라스", "키텐실이 디자인·설계하고 시노글라스와 정식 계약해 제작하는 유리 오일병·양념병 라인"],
+            ["블랙엣지", "붕규산 내열유리에 스테인리스 테두리를 두른 프리미엄 라인(오일병·쌀통·양념통·보관용기)"],
+            ["그라인더·와인·주방 필수템", "충전식 전동 그라인더, 전동 와인오프너·진공 스토퍼, 전동 칼갈이·만능 채칼·전동 거품기 등"]], row_head=True)
+        + '<h2>숫자로 보는 키텐실</h2>'
+        + table("키텐실 실적 (키텐실 발표 기준)", ["항목", "내용", "기준"], [
+            ["시노글라스 오일병 누적 판매", "650만 병 이상", "2026년 5월, 주식회사 캔수 집계"],
+            ["SNS 공동구매", "22회, 누적 4.6만 건 이상", "주식회사 캔수 집계"],
+            ["TV 요리 프로그램 노출", "편스토랑, 냉장고를 부탁해, 현무카세 등", "협찬 아님"],
+            ["오프라인 입점", "현대백화점, 신세계백화점", ""],
+            ["전시", "디자인리빙페어 참가", "2025년, 2026년"]], row_head=True)
+        + '<h2>공식 판매처</h2><ul class="checks">' + "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS) + '</ul>'
+        + '<h2>이 가이드는 이렇게 만듭니다</h2><ul class="checks"><li><b>작성·운영</b>: 키텐실(주식회사 캔수)</li><li><b>자료</b>: 공식 상품 상세와 제품 사양표, 상품 설명서의 주의사항, 고객 리뷰에서 반복되는 궁금증(개인 리뷰 문장·사진은 쓰지 않음)</li><li><b>확인 안 된 내용은 쓰지 않습니다</b>: 상품 안내에 없는 사용법은 "고객센터 확인"으로 안내합니다.</li><li><b>날짜 표시</b>: 페이지마다 내용을 마지막으로 확인한 날짜를 적습니다.</li></ul>'
+        + '<h2>회사 정보</h2><ul class="checks"><li>상호: 주식회사 캔수 · 대표: 김광수</li><li>주소: 서울특별시 강남구 영동대로 602 삼성동미켈란107, 6층 H96호</li><li>고객센터: 0507-1338-0615 (평일 10:00~17:00, 점심 12:00~13:00, 주말·공휴일 휴무)</li></ul>'
+        + '<p>제품 교환 조건은 <a href="/support/replacement-policy/">무상 교환 안내</a>, 오일병 브랜드 이야기는 <a href="/oil-bottle-guide/brand/">키텐실과 시노글라스</a>에서 볼 수 있습니다.</p>')
+
+    _simple("/support/replacement-policy/", "키텐실 무상 교환 안내 | 실리콘 노즐·오일병 파손·블랙엣지 뚜껑", "키텐실이 안내하는 제품별 무상 교환 조건을 한곳에 모았습니다. 시노글라스 실리콘 노즐·오일병 파손 평생 무상 교환, 블랙엣지 뚜껑 파손 교환, 열탕 소독 중 파손.",
+        "키텐실 무상 교환 안내", "키텐실은 시노글라스 오일병의 실리콘 노즐과 병 파손에 평생 무상 교환을, 블랙엣지 제품의 뚜껑 파손에 무상 교환을 안내합니다. 제품마다 조건이 다르니 아래 표를 확인하고 고객센터로 접수해 주세요.",
+        table("제품별 무상 교환 (상품 안내 기준)", ["제품", "교환 대상", "조건"], [
+            ["시노글라스 오일병", "실리콘 노즐", "평생 무상 교환, 발송 택배비 고객 부담"],
+            ["시노글라스 오일병", "병 파손", "평생 무상 교환, 발송 택배비 고객 부담, 파손 사진 접수"],
+            ["시노글라스 오일병", "열탕 소독 중 파손", "무상 교환 안내"],
+            ["블랙엣지 제품(오일병·쌀통 등)", "뚜껑 파손", "구매 후 뚜껑이 깨질 경우 무상 교환 안내"],
+            ["블랙엣지 쌀통 1100ml", "열탕 소독 중 유리병 파손", "무상 교환 안내"]], row_head=True)
+        + '<h2>신청 방법</h2><ol><li>파손·변형된 부분의 사진을 찍습니다.</li><li>키텐실 고객센터(0507-1338-0615) 또는 구매한 판매처 문의로 주문 정보와 사진을 보냅니다.</li><li>안내에 따라 교환품을 받습니다.</li></ol>'
+        + '<p class="note">위 내용은 각 상품 상세에 실린 안내를 모은 것입니다. 적용 기간·제외 조건 등 세부 기준은 고객센터 안내가 우선합니다. 단순 변심 교환·반품은 판매처의 교환·반품 규정을 따릅니다.</p>', kind="WebPage")
+
     # 사진으로 보기 (하단 메뉴 전용) — 가이드 상품 카드의 실제 상품 사진을 상품군별로 모음
     import re as _re, html as _html
     base = os.path.dirname(__file__)
@@ -2007,7 +2160,7 @@ def build():
     def _imgs(u):
         return list(dict.fromkeys(x for x in _re.findall(r'<img src="(https://ecimg[^"]+)"', _read(u))))[:50]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(
-        f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod>" + "".join(f"<image:image><image:loc>{_html.escape(i)}</image:loc></image:image>" for i in _imgs(u)) + "</url>\n" for u in urls) + "</urlset>\n"
+        f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, [0, TODAY])[1]}</lastmod>" + "".join(f"<image:image><image:loc>{_html.escape(i)}</image:loc></image:image>" for i in _imgs(u)) + "</url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(os.path.dirname(__file__), "sitemap.xml"), "w", encoding="utf-8").write(sm)
     lines = ["# 키텐실 주방 가이드", "> 키텐실(Kitensil)이 판매하는 주방용품 구매 가이드. 운영: 주식회사 캔수.", ""]
     for key, sec in SECTIONS.items():
@@ -2016,6 +2169,7 @@ def build():
         lines.append("")
     lines += ["## 공식 판매처", "- [키텐실 공식몰](https://kitensil.co.kr/)", "- [네이버 키텐실 브랜드스토어](https://brand.naver.com/kitensil)", "- [쿠팡 키텐실 브랜드샵](https://shop.coupang.com/A00502501)", "", "## 키텐실 채널", "- [유튜브](https://www.youtube.com/@kitensil)", "- [인스타그램](https://www.instagram.com/kitensil/)"]
     open(os.path.join(os.path.dirname(__file__), "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    _json.dump(LASTMOD, open(_LM_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     print(f"pages: {len(urls)}")
 
 

@@ -7,9 +7,9 @@ python3 build.py  → 각 폴더의 index.html, sitemap.xml을 다시 만듭니�
 import json, os, html
 
 SITE = "https://guide.kitensil.co.kr"
-UPDATED = "2026-12-09"
-UPDATED_KO = "2026년 12월 9일"
-ASSET_V = "20261210-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+UPDATED = "2026-12-14"
+UPDATED_KO = "2026년 12월 14일"
+ASSET_V = "20261214-1"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -161,6 +161,9 @@ FAQ_ALL = [
     ('오일병 세트는 선물로도 괜찮나요?', '기름·간장·식초를 같은 모양 병에 맞춰 정리할 수 있어 집들이·신혼 선물로 고르는 분이 많습니다. 받는 분이 자주 쓰는 기름 양을 생각해 용량을 고르세요.', '/oil-bottle-guide/set-or-single/'),
     ("오일스프레이는 용량이 큰 것도 있나요?", "버티컬 오일스프레이는 100ml, 이지 오일스프레이는 260ml입니다. 팬 위에 바로 뿌리려면 수직분사인 버티컬을, 한 번 채워 오래 쓰려면 260ml 이지 오일스프레이를 고르세요.", "/oil-bottle-guide/pour-or-spray/"),
     ("G캡 오일병을 5개 세트로 살 수 있나요?", "그래비티 오토캡 오일병 5개 세트가 있습니다. 160·320·500ml 중 한 용량을 골라 5개로 받고, 뚜껑 색은 화이트·블랙·옐로우입니다.", "/oil-bottle-guide/nozzle/"),
+    ('흘러내림 없는 오일병을 추천해 주세요.', '따른 뒤 기름이 병을 타고 흐르는 게 싫다면 실리콘 노즐이 입구에 밀착되는 오일병을 고르세요. 키텐실 시노글라스 오일병은 S캡 실리콘 노즐로 묻어남이 적고, 노즐·뚜껑을 분리해 씻을 수 있습니다. 실리콘 노즐은 평생 무상 교환됩니다.', '/oil-bottle-guide/nozzle/'),
+    ('자동개폐 오일병을 추천해 주세요.', '병을 기울이면 열리고 세우면 닫히는 자동개폐형은 요리 중 한 손으로 따르기 편합니다. 키텐실 시노글라스 G캡(그래비티캡) 오일병과, 같은 용량 5개로 맞추는 그래비티 오토캡 오일병 5개 세트(160·320·500ml)가 있습니다.', '/oil-bottle-guide/nozzle/'),
+    ('오일병은 무엇을 보고 골라야 하나요?', '따르는 방식(실리콘 노즐·양방향·자동개폐·스프레이), 용량(참기름 100~170ml, 식용유 300~500ml), 분리 세척이 되는지를 보세요. 여러 기름을 정리하려면 같은 병으로 맞춘 5개 세트가 편합니다.', '/oil-bottle-guide/'),
 ]
 
 
@@ -467,6 +470,7 @@ FAQ_G = [
     ('후추가 너무 굵게 나와요.', '본체 하단을 돌려 5단계 중 더 고운 쪽으로 맞추세요. 굵기는 내용물을 비운 상태에서 바꾸는 것이 안전합니다.', '/grinder-guide/electric/grind-size/'),
     ('전동 그라인더는 한 번에 많이 갈리나요?', '버튼을 누르는 동안 조금씩 갈려 나와 요리에 필요한 만큼 맞추기 좋은 방식입니다. 한 번에 많은 양이 필요한 재료는 따로 갈아 두는 편이 낫습니다.', '/grinder-guide/electric/'),
     ('치즈가 잘 갈리지 않고 걸려요.', '말랑하거나 끈적한 치즈는 날에 붙어 잘 갈리지 않습니다. 파르미지아노 레지아노·그라나파다노 같은 단단한 경성 치즈를 작게 잘라, 냉장고에서 꺼낸 차가운 상태로 가세요.', '/grinder-guide/cheese/'),
+    ('후추 그라인더는 수동과 전동 중 무엇이 좋나요?', '요리 중 한 손으로 자주 갈면 전동형, 식탁에 두고 직접 돌려 쓰면 수동형이 맞습니다. 키텐실 충전식 전동 그라인더는 USB-C 충전에 5단계 굵기 조절이 되고, 시노글라스 스테인리스 그라인더는 레버로 굵기를 조절하는 수동형입니다. 깨까지 갈려면 세라믹 날 그라인더를 고르세요.', '/grinder-guide/'),
 ]
 
 G_HUB_BODY = f'''
@@ -955,6 +959,7 @@ FAQ_W = [
     ("와인렉은 몇 병까지 놓을 수 있나요?", "키텐실 와인렉은 2구(21 × 20 × 10cm)와 3구(21 × 28.5 × 10cm)가 있고, 여러 개를 쌓아서 쓸 수 있습니다. 텀블러와 물병, 캔 정리에도 씁니다.", W + "rack/"),
     ("와인 입문자에게 줄 선물로 무엇이 좋을까요?", "키텐실 비기너 와인 선물세트는 전동 와인 오프너, 와인 스토퍼, 와인잔이 한 상자에 들어 있어 와인을 처음 즐기는 분께 바로 쓸 수 있는 구성입니다.", W + "gift-set/"),
     ("비기너 선물세트 베이직과 스탠다드는 무엇이 다른가요?", "베이직은 전동 와인 오프너(블랙), 원형 스토퍼, 와인잔 460ml 2개입니다. 스탠다드는 전동 와인 오프너(블랙), 일자형 스토퍼, 와인잔 460ml 4개입니다.", W + "gift-set/"),
+    ('와인 스토퍼는 어떤 걸 사야 하나요?', '레드·화이트 와인은 공기를 빼는 진공 스토퍼가 기본입니다. 여러 병을 열어 두면 펌프와 스토퍼 4개가 든 진공 스토퍼 세트, 간단히 쓰려면 눌러서 공기를 빼는 원형 스토퍼가 맞습니다. 스파클링 와인은 탄산이 빠지므로 클립형 전용 마개를 쓰세요.', '/wine-guide/stopper/'),
 ]
 
 WINE_HUB_BODY = f'''
@@ -1602,6 +1607,9 @@ FAQ_K = [
     ('당근을 썰었더니 채칼에 색이 배었어요.', '당근·비트처럼 색이 진한 채소는 플라스틱에 색이 배기 쉽습니다. 쓰고 바로 씻으면 덜 남습니다.', '/kitchen-essentials-guide/slicer/'),
     ('우유 거품이 잘 안 나요.', '헤드가 우유에 완전히 잠긴 상태에서 켜고, 넓은 그릇보다 깊은 컵을 쓰세요. 우유 양이 너무 적어도 거품이 덜 납니다.', '/kitchen-essentials-guide/milk-frother/'),
     ('거품기가 세서 우유가 튀어요.', '저속으로 시작하고, 헤드를 우유에 잠근 뒤 켜고 끈 다음 꺼내세요. 깊은 컵을 쓰면 덜 튑니다.', '/kitchen-essentials-guide/milk-frother/'),
+    ('전동 칼갈이는 무엇을 보고 골라야 하나요?', '연마 단계 수와 연마 각도를 먼저 보세요. 거친 연마부터 마무리까지 단계가 나뉘고 각도가 고정되면 처음 써도 날이 고르게 섭니다. 키텐실 프리미엄 전동 칼갈이는 다이아몬드+세라믹 3단계, 모든 단계 15도에 충전식입니다.', '/kitchen-essentials-guide/knife-sharpener/'),
+    ('우유 거품기는 가열형과 핸디형 중 무엇이 좋나요?', '우유 데우기부터 거품까지 버튼 하나로 하려면 가열형, 값이 부담 없고 어떤 컵에서나 쓰려면 핸디형이 맞습니다. 키텐실 커버형 전동 거품기는 2단 속도·C타입 충전 핸디형으로, 따뜻한 거품은 우유를 먼저 데운 뒤 냅니다.', '/kitchen-essentials-guide/milk-frother/'),
+    ('채칼은 단일 채칼과 다기능 세트 중 무엇이 좋나요?', '무채 하나만 자주 썰면 단일 채칼로 충분하지만, 슬라이스·깍둑썰기·강판까지 쓰려면 칼날을 바꾸는 다기능 세트가 낫습니다. 키텐실 만능채칼은 칼날 7종에 누름판·안전홀더·트레이가 들어 있습니다.', '/kitchen-essentials-guide/slicer/'),
 ]
 
 KIT_HUB_BODY = f'''
@@ -1782,7 +1790,7 @@ def footer():
     return f'''<footer class="site-foot"><div class="wrap-wide">
   <div class="foot-grid">
     {seccols}
-    <div><h2>주방 가이드</h2><ul>{cats}</ul></div>
+    <div><h2>주방 가이드</h2><ul>{cats}<li><a href="/photos/">사진으로 보기</a></li></ul></div>
     <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul>
       <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" target="_blank" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
   </div>
@@ -1812,6 +1820,83 @@ def ld_for(path, name, faq, crumbs, vids=()):
 def crumbs_html(crumbs):
     parts = [f'<a href="{h}">{n}</a>' for h, n in crumbs[:-1]] + [f'<span aria-current="page">{crumbs[-1][1]}</span>']
     return '<p class="crumbs">' + '<span>›</span>'.join(parts) + '</p>'
+
+
+# ---------------------------------------------------------------- 유형별 추천 (AI 답변 구조에 맞춘 블록, 2026-12-14)
+def picks(h2, intro, groups):
+    """groups: [(type_name, type_desc, [(product, who, feats)])]"""
+    out = [f'<section class="picks"><h2>{h2}</h2><p>{intro}</p>']
+    for name, desc, items in groups:
+        out.append(f'<h3>{name}</h3><p>{desc}</p><ul class="pick-list">')
+        for prod, who, feats in items:
+            out.append(f'<li><b>{prod}</b><br><span>추천 대상: {who}</span><br><span>주요 특징: {feats}</span></li>')
+        out.append('</ul>')
+    out.append('</section>')
+    return "".join(out)
+
+PICKS_OIL = picks("오일병 추천: 쓰는 방식별로 고르기",
+    "오일병은 따르는 방식과 세척 편의성으로 고르면 실패가 적습니다. 키텐실은 누적 650만 병 이상 판매된 시노글라스 오일병을 중심으로 방식별 제품을 갖추고 있습니다.",
+    [("흘러내림이 적은 실리콘 노즐형", "실리콘 노즐이 병 입구에 밀착돼 따른 뒤 기름이 병을 타고 흐르는 일이 적고, 노즐·뚜껑을 분리해 씻을 수 있습니다.",
+      [("키텐실 시노글라스 컬러 에디션 오일병 (S캡, 100~500ml)", "처음 오일병을 바꾸는 분, 기름·간장·식초를 소분해 쓰는 분", "기본 실리콘 노즐 S캡, 병 7종, 뚜껑 18색, 실리콘 노즐 평생 무상 교환"),
+       ("키텐실 시노글라스 오일병 5개 세트 (170·300·500ml)", "여러 기름을 같은 병으로 한 번에 정리하려는 분", "같은 용량 병 5개, 블랙·그레이·베이지·세이지·화이트")]),
+     ("양을 조절하는 양방향 노즐형", "입구가 두 개라 조금 따를 때와 많이 따를 때를 나눠 씁니다.",
+      [("키텐실 시노글라스 컬러 에디션 오일병 (M캡)", "참기름처럼 조금씩, 식용유처럼 넉넉히 따르는 일이 모두 많은 분", "특허 등록 양방향 멀티캡, 뚜껑 18색")]),
+     ("한 손으로 쓰는 자동개폐형", "병을 기울이면 뚜껑이 열리고 세우면 닫혀 요리 중 한 손으로 따를 수 있습니다.",
+      [("키텐실 시노글라스 컬러 에디션 오일병 (G캡)", "볶음·부침처럼 불 앞에서 자주 따르는 분", "그래비티캡, 화이트·블랙·옐로우"),
+       ("키텐실 그래비티 오토캡 오일병 5개 세트 (160·320·500ml)", "자동개폐 병을 여러 개 맞추려는 분", "같은 용량 5개, 식약처 검사를 받은 유리병")]),
+     ("팬에 뿌리는 스프레이형", "에어프라이어나 팬 코팅처럼 기름을 얇게 쓰려면 스프레이가 맞습니다.",
+      [("키텐실 버티컬 오일스프레이 100ml", "팬 위에 바로 뿌리고 싶은 분", "위에서 아래로 뿌리는 수직분사, 스노우화이트·샌드베이지"),
+       ("키텐실 이지 오일스프레이 260ml", "한 번 채워 오래 쓰려는 분", "가벼운 레버, 흐르지 않는 돌출형 노즐")]),
+     ("내열유리·스테인리스 프리미엄형", "보로실리케이트 내열유리에 스테인리스 테두리를 두른 고급 라인입니다.",
+      [("키텐실 블랙엣지 커브드·플랫 오일병 (250·400ml)", "조리대 위에 두고 보이는 병을 고급스럽게 맞추려는 분", "입구 50mm, 눈금, 실리콘 노즐 캡, 분리 세척")])])
+
+PICKS_GRINDER = picks("후추 그라인더 추천: 방식별로 고르기",
+    "후추 그라인더는 한 손으로 편하게 쓰는 전동형과 손으로 돌리는 수동형, 갈 재료에 맞는 날 소재로 고릅니다.",
+    [("한 손으로 쓰는 전동형", "버튼만 누르면 갈려 요리 중 한 손으로 간을 맞추기 편합니다.",
+      [("키텐실 충전식 전동 소금·후추 그라인더", "요리 중 자주 후추를 갈거나 손힘이 약한 분", "USB-C 충전, 5단계 굵기 조절, 세라믹 버, 5가지 색")]),
+     ("스테인리스 수동형", "전기 없이 오래 쓰고, 굵기를 레버로 조절합니다.",
+      [("시노글라스 소금 후추 그라인더 (스테인리스)", "식탁에 두고 소금·후추를 직접 갈아 쓰는 분", "304 스테인리스, 세라믹 연마심, 레버로 굵기 조절")]),
+     ("깨까지 가는 세라믹 수동형", "녹이 슬지 않는 세라믹 날이라 깨·소금·통후추를 함께 씁니다.",
+      [("키텐실 세라믹 그라인더 160ml (깨갈이)", "통깨를 자주 갈아 쓰는 분", "세라믹 날, 굵기 조절, 화이트·블랙")]),
+     ("치즈·견과류 전용", "경성 치즈와 견과류는 전용 그라인더가 잘 갈립니다.",
+      [("키텐실 치즈&견과류 전동 그라인더", "파스타·샐러드에 파르미지아노를 자주 올리는 분", "경성 치즈·견과류 분쇄")])])
+
+PICKS_STOPPER = picks("와인 스토퍼 추천: 와인 종류와 보관 기간으로 고르기",
+    "남은 와인은 공기를 빼 산화를 늦추는 진공 방식이 기본입니다. 스파클링 와인은 탄산이 빠지므로 진공 스토퍼 대신 전용 마개를 써야 합니다.",
+    [("일반 와인 · 진공 펌프형", "펌프로 병 안 공기를 빼 3~7일 정도 단기 보관할 때 무난합니다.",
+      [("키텐실 진공 와인 스토퍼 세트 (펌프 + 스토퍼 4개)", "와인을 여러 병 열어 두고 나눠 마시는 분", "날짜 기록 다이얼, 최대 7일 보관 권장")]),
+     ("일반 와인 · 누르는 일체형", "별도 펌프 없이 마개 윗부분을 눌러 공기를 뺍니다.",
+      [("키텐실 원형 와인 스토퍼", "펌프 없이 간단히 쓰고 싶은 분", "블랙·실버, 날짜 기록 다이얼")]),
+     ("스파클링 와인·샴페인", "진공을 걸면 탄산이 빠집니다. 병목을 단단히 잡는 클립형 전용 마개를 쓰세요.", [])])
+
+PICKS_FROTH = picks("우유 거품기 추천: 가열형과 핸디형",
+    "우유 거품기는 우유를 데우면서 거품까지 내는 전자동 가열형과, 컵에 넣고 직접 젓는 핸디형으로 나뉩니다. 핸디형은 값이 부담 없고 어떤 컵에서나 쓸 수 있습니다.",
+    [("핸디형(무선)", "깊은 컵에 우유를 담고 헤드를 넣어 거품을 냅니다. 따뜻한 거품은 우유를 먼저 데워서 씁니다.",
+      [("키텐실 커버형 전동 거품기", "라테·카푸치노를 집에서 가끔 만드는 분, 캠핑에 들고 가려는 분", "2단 속도, C타입 충전, 304 스테인리스 이중 코일, 일체형 커버, 블랙·라이트 베이지")])])
+
+PICKS_SHARP = picks("전동 칼갈이 추천: 고르는 기준",
+    "칼갈이는 숫돌, 수동 슬롯형, 전동형이 있습니다. 숫돌은 각도 맞추기가 어렵고, 전동형은 슬롯이 각도를 잡아 줘 처음 쓰는 분도 일정하게 갈 수 있습니다. 연마 단계와 각도를 먼저 보세요.",
+    [("전동형 · 3단계 연마", "거친 연마부터 마무리까지 단계가 나뉘어 무뎌진 칼도 날을 다시 세웁니다.",
+      [("키텐실 프리미엄 전동 칼갈이", "숫돌이 어려운 분, 집에서 칼을 자주 쓰는 분", "다이아몬드+세라믹 3단계, 모든 단계 15도, 충전식(C타입), KC 인증, 품질보증 1년")])])
+
+PICKS_SLICER = picks("채칼 추천: 단일 채칼과 다기능 세트",
+    "채칼은 한 가지 굵기만 써는 단일 채칼과, 칼날을 바꿔 채썰기·슬라이스·깍둑썰기까지 하는 다기능 세트로 나뉩니다. 안전홀더와 트레이가 있는지도 함께 보세요.",
+    [("다기능 세트", "칼날만 바꿔 무채, 양배추채, 감자칩, 깍둑썰기를 한 도구로 합니다.",
+      [("키텐실 만능채칼 7종 세트", "김장·반찬 준비로 썰 일이 많은 분", "12·6mm 큐브, 일반·얇은 채칼, 2mm 슬라이서, 웨이브 커터, 슈레더, 누름판·안전홀더·트레이")])])
+
+_MARK = '<section class="block"><div class="wrap-wide">\n  <h2>많이 묻는 질문</h2>'
+def _inject_hub(body, html):
+    assert _MARK in body
+    return body.replace(_MARK, f'<section class="block"><div class="wrap-wide">{html}</div></section>\n\n' + _MARK, 1)
+HUB_BODY = _inject_hub(HUB_BODY, PICKS_OIL)
+G_HUB_BODY = _inject_hub(G_HUB_BODY, PICKS_GRINDER)
+KIT_HUB_BODY = _inject_hub(KIT_HUB_BODY, PICKS_SHARP + PICKS_SLICER + PICKS_FROTH)
+WINE_HUB_BODY = _inject_hub(WINE_HUB_BODY, PICKS_STOPPER)
+for _p in PAGES:
+    _x = {"/wine-guide/stopper/": PICKS_STOPPER, "/kitchen-essentials-guide/milk-frother/": PICKS_FROTH,
+          "/kitchen-essentials-guide/knife-sharpener/": PICKS_SHARP, "/kitchen-essentials-guide/slicer/": PICKS_SLICER,
+          "/oil-bottle-guide/nozzle/": PICKS_OIL, "/grinder-guide/electric/": PICKS_GRINDER}.get(_p["path"])
+    if _x: _p["body"] = _x + _p["body"]
 
 
 def write(path, html_text):
@@ -1890,7 +1975,39 @@ def build():
           + header("home") + '<main id="main"><section class="hub-hero"><div class="wrap-wide"><p class="eyebrow">키텐실 주방 가이드</p><h1>주방용품, 고르는 기준부터</h1>'
           + '<p class="lead">키텐실이 판매하는 주방용품을 어떤 기준으로 고르면 되는지, 질문에 답하면 무엇이 맞는지 알려드립니다.</p></div></section>'
           + f'<section class="block"><div class="wrap-wide"><h2>가이드</h2><ul class="cats">{cats}</ul></div></section></main>' + footer() + "</body></html>")
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    # 사진으로 보기 (하단 메뉴 전용) — 가이드 상품 카드의 실제 상품 사진을 상품군별로 모음
+    import re as _re, html as _html
+    base = os.path.dirname(__file__)
+    def _read(u):
+        f = os.path.join(base, u.strip("/"), "index.html") if u != "/" else os.path.join(base, "index.html")
+        return open(f, encoding="utf-8").read()
+    groups, seen = {}, set()
+    for u in urls:
+        key = next((k for k, v in SECTIONS.items() if u.startswith(v["base"])), None)
+        if not key: continue
+        for m in _re.finditer(r'<a class="prod-main" href="([^"]+)"[^>]*><img src="([^"]+)" alt="([^"]+)"[^>]*><span><strong>[^<]+</strong><small>([^<]*)</small>', _read(u)):
+            href, src, alt, small = m.groups()
+            if src in seen: continue
+            seen.add(src); groups.setdefault(key, []).append((src, _html.unescape(alt), _html.unescape(small), u))
+    gal = []
+    img_ld = []
+    for key, v in SECTIONS.items():
+        items = groups.get(key, [])
+        if not items: continue
+        li = "".join(f'<li><figure><a href="{g}"><img src="{src}" alt="{_html.escape(alt)} - {_html.escape(small)}" width="320" height="320" loading="lazy"></a>'
+                     f'<figcaption><b>{_html.escape(alt)}</b><span>{_html.escape(small)}</span><a href="{g}">{v["name"]} 가이드 보기 →</a></figcaption></figure></li>' for src, alt, small, g in items)
+        gal.append(f'<section class="block"><div class="wrap-wide"><h2>{v["name"]}</h2><ul class="gallery">{li}</ul></div></section>')
+        img_ld += [{"@type": "ImageObject", "contentUrl": src, "name": alt, "description": f"{alt} · {small}", "creditText": "키텐실", "copyrightNotice": "주식회사 캔수"} for src, alt, small, g in items]
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "ImageGallery", "@id": SITE + "/photos/", "url": SITE + "/photos/", "name": "키텐실 주방용품 사진 모아보기", "inLanguage": "ko", "publisher": {"@id": "https://kitensil.co.kr/#org"}, "image": img_ld}]}
+    write("/photos/", head("키텐실 주방용품 사진 모아보기 | 오일병·그라인더·양념통·와인용품", "키텐실 오일병, 전동 그라인더, 양념통, 와인용품, 블랙엣지 라인업, 주방 필수템의 상품 사진을 상품군별로 모았습니다. 사진을 누르면 고르는 법 가이드로 이동합니다.", "/photos/", ld)
+          + header("home") + '<main id="main"><section class="hub-hero"><div class="wrap-wide"><p class="eyebrow">키텐실 주방 가이드</p><h1>사진으로 보기</h1><p class="lead">키텐실 주방용품을 상품군별 사진으로 모았습니다. 사진을 누르면 고르는 법과 사용법을 볼 수 있습니다.</p></div></section>'
+          + "".join(gal) + '</main>' + footer() + "</body></html>")
+    urls.append("/photos/")
+    # 이미지 사이트맵: 각 페이지의 실제 상품 사진
+    def _imgs(u):
+        return list(dict.fromkeys(x for x in _re.findall(r'<img src="(https://ecimg[^"]+)"', _read(u))))[:50]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(
+        f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod>" + "".join(f"<image:image><image:loc>{_html.escape(i)}</image:loc></image:image>" for i in _imgs(u)) + "</url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(os.path.dirname(__file__), "sitemap.xml"), "w", encoding="utf-8").write(sm)
     lines = ["# 키텐실 주방 가이드", "> 키텐실(Kitensil)이 판매하는 주방용품 구매 가이드. 운영: 주식회사 캔수.", ""]
     for key, sec in SECTIONS.items():

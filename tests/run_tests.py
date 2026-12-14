@@ -313,6 +313,11 @@ with sync_playwright() as p:
     check("이지 오일스프레이 260ml", "260ml" in tx.inner_text("main") and tx.locator('a[href*="12369758883"]').count() >= 1)
     tx.goto(f"http://127.0.0.1:{PORT}/oil-bottle-guide/nozzle/")
     check("오토캡 5개 세트 링크", tx.locator('a[href*="9769574785"]').count() >= 1)
+    ph = new_page(); ph.goto(f"http://127.0.0.1:{PORT}/photos/")
+    check("사진 모아보기: 30장 이상·캡션·가이드 링크", ph.locator(".gallery figure").count() >= 30 and ph.locator(".gallery figcaption a").count() >= 30)
+    check("사진 모아보기는 하단 메뉴에만", ph.locator('.site-foot a[href="/photos/"]').count() == 1 and ph.locator('.catbar a[href="/photos/"]').count() == 0)
+    ph.goto(f"http://127.0.0.1:{PORT}/oil-bottle-guide/")
+    check("오일병 유형별 추천 블록", ph.locator(".picks .pick-list li").count() >= 6 and "추천 대상" in ph.inner_text(".picks"))
     b.close()
 
 srv.shutdown()

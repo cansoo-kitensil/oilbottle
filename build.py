@@ -70,7 +70,7 @@ CATEGORIES = [
 
 IMGB = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/"
 CH_LABEL = {"coupang": "쿠팡", "naver": "네이버 스마트스토어", "cafe24": "공식몰"}
-PARTNER_URL = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/kitensil-2027.html#vendor"
+PARTNER_URL = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/kitensil-2027.html?v=202612141336"
 def partner_link(label="공동구매·제휴 문의", loc="footer"):
     return (f'<a href="{PARTNER_URL}" target="_blank" rel="noopener" data-partner="{loc}" '
             f'onclick="if(window.gtag)gtag(\'event\',\'partner_click\',{{location:\'{loc}\'}})">{label}</a>')

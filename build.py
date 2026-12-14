@@ -9,7 +9,7 @@ import json, os, html, re
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "__LASTMOD_ISO__"  # 페이지별 실제 변경일로 치환 (lastmod.json)
 UPDATED_KO = "__LASTMOD_KO__"
-ASSET_V = "20261214-3"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261214-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -70,6 +70,12 @@ CATEGORIES = [
 
 IMGB = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/"
 CH_LABEL = {"coupang": "쿠팡", "naver": "네이버 스마트스토어", "cafe24": "공식몰"}
+PARTNER_URL = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/kitensil-2027.html#vendor"
+def partner_link(label="공동구매·제휴 문의", loc="footer"):
+    return (f'<a href="{PARTNER_URL}" target="_blank" rel="noopener" data-partner="{loc}" '
+            f'onclick="if(window.gtag)gtag(\'event\',\'partner_click\',{{location:\'{loc}\'}})">{label}</a>')
+
+
 def prods(items):
     """items: (img, pos, name, desc, [(ch, url)])"""
     li = []
@@ -80,6 +86,7 @@ def prods(items):
                   f'<img src="{IMGB}{img}" alt="{name}" width="96" height="96" loading="lazy" style="object-position:{pos}">'
                   f'<span><strong>{name}</strong><small>{desc}</small></span></a><div class="chs">{chips}</div></li>')
     return ('<ul class="prods">' + "".join(li) + '</ul>'
+            + '<p class="partner-line">인플루언서·벤더 공동구매를 원하시면 ' + partner_link("공구 문의 →", "product_list") + '</p>'
             + '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy]");if(!a)return;'
             + 'var p={channel:a.dataset.buy,product_id:a.dataset.prod,location:"product_list"};window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:"buy_click"},p));if(window.gtag)gtag("event","buy_click",p);});</script>')
 
@@ -1882,7 +1889,7 @@ def footer():
     return f'''<footer class="site-foot"><div class="wrap-wide">
   <div class="foot-grid">
     {seccols}
-    <div><h2>주방 가이드</h2><ul>{cats}<li><a href="/photos/">사진으로 보기</a></li><li><a href="/about/">키텐실 소개</a></li><li><a href="/support/replacement-policy/">무상 교환 안내</a></li></ul></div>
+    <div><h2>주방 가이드</h2><ul>{cats}<li><a href="/photos/">사진으로 보기</a></li><li><a href="/about/">키텐실 소개</a></li><li><a href="/support/replacement-policy/">무상 교환 안내</a></li><li>{partner_link()}</li></ul></div>
     <div><h2>공식 판매처</h2><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul>
       <h2 style="margin-top:16px">키텐실 채널</h2><ul class="social">{"".join(f'<li><a href="{h}" target="_blank" rel="me noopener">키텐실 {n}</a></li>' for n, h in SOCIAL)}</ul></div>
   </div>
@@ -2147,6 +2154,7 @@ def build():
             ["오프라인 입점", "현대백화점, 신세계백화점", ""],
             ["전시", "디자인리빙페어 참가", "2025년, 2026년"]], row_head=True)
         + '<h2>공식 판매처</h2><ul class="checks">' + "".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS) + '</ul>'
+        + '<h2>공동구매·제휴 문의</h2><p>인플루언서·벤더사 공동구매와 기획전은 ' + partner_link("공동구매 파트너 제안 페이지", "about") + '에서 상품을 고르고 문의하실 수 있습니다. 공구가·수수료·샘플·일정은 개별 협의합니다.</p>'
         + '<h2>이 가이드는 이렇게 만듭니다</h2><ul class="checks"><li><b>작성·운영</b>: 키텐실(주식회사 캔수)</li><li><b>자료</b>: 공식 상품 상세와 제품 사양표, 상품 설명서의 주의사항, 고객 리뷰에서 반복되는 궁금증(개인 리뷰 문장·사진은 쓰지 않음)</li><li><b>확인 안 된 내용은 쓰지 않습니다</b>: 상품 안내에 없는 사용법은 "고객센터 확인"으로 안내합니다.</li><li><b>날짜 표시</b>: 페이지마다 내용을 마지막으로 확인한 날짜를 적습니다.</li></ul>'
         + '<h2>회사 정보</h2><ul class="checks"><li>상호: 주식회사 캔수 · 대표: 김광수</li><li>주소: 서울특별시 강남구 영동대로 602 삼성동미켈란107, 6층 H96호</li><li>고객센터: 0507-1338-0615 (평일 10:00~17:00, 점심 12:00~13:00, 주말·공휴일 휴무)</li></ul>'
         + '<p>제품 교환 조건은 <a href="/support/replacement-policy/">무상 교환 안내</a>, 오일병 브랜드 이야기는 <a href="/oil-bottle-guide/brand/">키텐실과 시노글라스</a>에서 볼 수 있습니다.</p>')

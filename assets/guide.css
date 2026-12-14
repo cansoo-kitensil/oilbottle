@@ -292,3 +292,4 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 .page-faq{margin-top:36px;padding-top:24px;border-top:1px solid #e7e1d6}.page-faq .qa-item{margin:0 0 18px}.page-faq h3{font-size:1rem;margin:0 0 6px}.page-faq p{margin:0;line-height:1.7}
 
 .partner-line{margin:10px 2px 0;font-size:13px;color:#8a8478;text-align:right}.partner-line a{color:#5b564d;text-decoration:underline;text-underline-offset:3px}
+.gnav{display:flex;align-items:center;gap:14px}.gnav-partner a{font-size:14px;color:inherit;text-decoration:none;font-weight:600;padding:6px 10px;border:1px solid #d9d3c7;border-radius:999px}.gnav-partner a:hover{background:#f3efe8}

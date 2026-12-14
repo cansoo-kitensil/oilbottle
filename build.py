@@ -9,7 +9,7 @@ import json, os, html, re
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "__LASTMOD_ISO__"  # 페이지별 실제 변경일로 치환 (lastmod.json)
 UPDATED_KO = "__LASTMOD_KO__"
-ASSET_V = "20261214-4"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261214-5"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -262,7 +262,7 @@ HUB_BODY = f'''
   {prods([
     ("product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg", "50% 50%", "키텐실 시노글라스 컬러 에디션 오일병", "병 7종 · S·M·G캡 · 뚜껑 18색", [("cafe24", P122), ("naver", NAVER_COLOR), ("coupang", COUPANG)]),
     ("product/big/20261014/e4f81aae3065dc1b8e10a6614af446c0.jpg", "50% 50%", "키텐실 버티컬 오일스프레이 100ml", "팬 위로 바로 뿌리는 수직분사", [("cafe24", P166), ("naver", "https://brand.naver.com/kitensil/products/13746451289"), ("coupang", COUPANG)]),
-    ("upload/test/oilspray/img/01.jpg", "50% 30%", "키텐실 이지 오일스프레이 260ml", "넉넉한 기본형 오일스프레이", [("naver", N_EASYSPRAY)]),
+    ("product/big/20250918/0f00071cbcb3b007fb9d75e59d47abb9.jpg", "50% 50%", "키텐실 이지 오일스프레이 260ml", "넉넉한 기본형 오일스프레이", [("naver", N_EASYSPRAY)]),
   ])}
 </div></section>
 '''
@@ -324,7 +324,7 @@ add("/oil-bottle-guide/nozzle/",
         ["G캡 · 그래비티캡", "기울이면 열리고 세우면 닫히는 뚜껑 일체형 노즐", "요리 중 한 손으로 여닫는 동작을 줄이고 싶은 분", "화이트·블랙·옐로우", "지름 55 × 57mm"]], row_head=True)
     + '<h2>자동개폐 오일병을 찾는다면</h2><p>뚜껑을 열고 닫는 일이 번거롭다면 G캡을 고르세요. 병을 기울이면 중력으로 노즐이 열리고, 세우면 다시 닫힙니다. 뚜껑 색은 화이트·블랙·옐로우 세 가지입니다.</p>'
     + '<p>G캡 병을 여러 개 맞추려면 <b>그래비티 오토캡 오일병 5개 세트</b>가 있습니다. 손에 잡기 편한 곡선 바디의 병을 160·320·500ml 중에서 골라 같은 용량 5개로 받습니다. 병은 식약처 검사를 받은 친환경 유리입니다.</p>'
-    + prods([("upload/test/oil_gcap/img/01.jpg", "50% 25%", "키텐실 그래비티 오토캡 오일병 5개 세트", "G캡 · 160·320·500ml × 5 · 화이트·블랙·옐로우", [("naver", N_AUTO)])])
+    + prods([("product/big/20240220/45718f6ae497afab09f39a0122ffdaca.png", "50% 50%", "키텐실 그래비티 오토캡 오일병 5개 세트", "G캡 · 160·320·500ml × 5 · 화이트·블랙·옐로우", [("naver", N_AUTO)])])
     + '<h2>밀폐력과 편의성, 무엇을 먼저 볼까요?</h2><ul class="checks"><li><b>밀폐력</b>: 실리콘 노즐이 뚜껑에 밀착되는 S캡 병이 G캡(오토캡)보다 밀폐력이 강합니다. 오래 두고 쓰거나 들고 다닐 병이라면 S캡이 맞습니다.</li><li><b>편의성</b>: G캡은 한 손으로 기울여 따르는 편의성에 맞춘 캡입니다. 볶음 요리처럼 불 앞에서 간장·오일을 빨리 넣어야 할 때 편하고, 식초·올리고당 같은 액체 양념에도 씁니다.</li><li><b>M캡 두 입구</b>: 한쪽은 줄기로 쪼르륵, 다른 쪽은 방울로 똑똑 떨어집니다. 트러플 오일처럼 향만 낼 만큼 조금 쓸 때 방울 쪽을 씁니다.</li></ul>'
     + '<h2>노즐 고르기가 어렵다면</h2><p>기본형인 S캡을 먼저 쓰고, 양 조절이 아쉬우면 M캡, 한 손 사용이 중요하면 G캡으로 바꾸면 됩니다. 노즐과 뚜껑은 따로 구매할 수 있는 상품도 있고, 컬러 에디션 캡은 다른 용량·모양의 시노글라스 오일병에도 호환된다고 안내합니다.</p>'
     + '<p class="note">병마다 함께 쓸 수 있는 노즐은 구매처 상품 옵션에서 확인해 주세요. 노즐 재질은 PP·PS와 실리콘입니다.</p>',
@@ -378,7 +378,7 @@ add("/oil-bottle-guide/pour-or-spray/",
         ["이런 분께", "팬 위에 바로 뿌리고 싶은 분", "한 번 채워 오래 쓰고 싶은 분"]], row_head=True)
     + '<p class="note">이지 오일스프레이 크기는 가로 75 × 세로 95 × 높이 170mm입니다. 점성이 강하거나 입자가 있는 액체는 넣지 마세요.</p>'
     + prods([("product/big/20261014/e4f81aae3065dc1b8e10a6614af446c0.jpg", "50% 50%", "키텐실 버티컬 오일스프레이 100ml", "수직분사 · 스노우화이트·샌드베이지", [("cafe24", P166), ("naver", "https://brand.naver.com/kitensil/products/13746451289"), ("coupang", COUPANG)]),
-             ("upload/test/oilspray/img/01.jpg", "50% 30%", "키텐실 이지 오일스프레이 260ml", "넉넉한 기본형 · 가벼운 레버", [("naver", N_EASYSPRAY)])]),
+             ("product/big/20250918/0f00071cbcb3b007fb9d75e59d47abb9.jpg", "50% 50%", "키텐실 이지 오일스프레이 260ml", "넉넉한 기본형 · 가벼운 레버", [("naver", N_EASYSPRAY)])]),
     [("/oil-bottle-guide/nozzle/", "따르는 오일병의 노즐 고르기"), ("/oil-bottle-guide/", "사용 방식으로 추천받기")],
     [SRC_SPRAY, SRC_EASYSPRAY, SRC_LIVE])
 
@@ -799,7 +799,7 @@ MW_HUB_BODY = f'''
   <h2>가이드에 나온 상품</h2>
   {prods([
     ("product/big/20261014/db303379ad72cc98a941830b1e7f2013.jpg", "50% 50%", "키텐실 전자레인지 멀티 쿠커", "밥·라면·찌개·달걀찜", [("cafe24", P167), ("naver", NAVER_MC), ("coupang", COUPANG)]),
-    ("upload/test/sandmaker/img/02.jpg", "50% 29%", "키텐실 미니 샌드위치 메이커", "전자레인지 3분 그릴드 샌드위치", [("naver", NAVER_SW), ("coupang", COUPANG)]),
+    ("product/big/20260411/4e370a98a91b3c94f66f69263700b2bc.jpg", "50% 50%", "키텐실 미니 샌드위치 메이커", "전자레인지 3분 그릴드 샌드위치", [("naver", NAVER_SW), ("coupang", COUPANG)]),
   ])}
 </div></section>
 '''
@@ -846,7 +846,7 @@ add("/microwave-cooking-guide/frozen-rice/",
     + '<h2>왜 냉동밥 용기를 따로 쓸까요?</h2><ul class="checks"><li>밥솥 보온을 오래 하면 밥맛이 떨어집니다. 갓 지은 밥을 소분해 얼리면 데웠을 때 맛이 더 낫습니다.</li><li>뚜껑의 스팀홀이 데울 때 수증기를 조절해 밥이 마르지 않게 돕습니다.</li><li>모양이 같아 냉동실에 차곡차곡 쌓을 수 있습니다.</li></ul>'
     + '<h2>이렇게 쓰세요</h2><ol><li>갓 지은 밥을 한 공기씩 담고 뚜껑을 닫아 냉동합니다.</li><li>먹을 때 뚜껑의 스팀홀을 열고 전자레인지에 데웁니다.</li><li>데운 뒤에는 뜨거우니 주방장갑을 끼고 꺼냅니다.</li></ol>'
     + '<h2>주의할 점</h2><ul class="checks"><li>완전 밀폐 용기가 아니라서 들고 다닐 때는 바닥이 아래, 뚜껑이 위로 가게 두세요.</li><li>처음 쓰기 전에 세척하고, 철수세미 같은 강한 연마제는 쓰지 마세요.</li><li>직화용으로 쓰지 말고 화기에 가까이 두지 마세요.</li></ul>'
-    + prods([("upload/test/steamlock/img/01.jpg", "50% 30%", "키텐실 스팀락 냉동밥 보관용기 10p", "350ml × 10 · 스팀홀 · -20~120℃", [("naver", N_STEAM)])]),
+    + prods([("upload/test/steamlock/img/01.jpg", "50% 16%", "키텐실 스팀락 냉동밥 보관용기 10p", "350ml × 10 · 스팀홀 · -20~120℃", [("naver", N_STEAM)])]),
     [("/microwave-cooking-guide/single-household/", "1인 가구·자취 조리"), ("/microwave-cooking-guide/multi-cooker/", "멀티 쿠커로 밥 짓기"), ("/microwave-cooking-guide/", "내게 맞는 조리도구 추천받기")],
     [SRC_STEAM], section="microwave", faq_src=FAQ_MW, label="냉동밥 용기")
 
@@ -1297,7 +1297,7 @@ SPICE_HUB_BODY = f'''
     ("product/big/20230407/16f8b3f4038f90fafe4f7a6deaa21376.jpg", "50% 50%", "키텐실 트라이탄·유리 양념통", "트라이탄 200·350·500ml · 유리 170·270ml", [("cafe24", P20), ("naver", N_TRI)]),
     ("product/big/20260506/f0215ec704f8743bcd3dd5109dfdf075.jpg", "50% 50%", "블랙엣지 내열유리 쌀통 1100ml", "쌀 약 1kg · 4.8cm 실리콘 노즐 · 5단 분리 세척", [("cafe24", P100), ("naver", N_RICE)]),
     ("product/big/20240807/615a30fc951dc2772dc03482a72cc557.jpg", "50% 50%", "블랙엣지 에어아웃 글래스(원두)", "진공 밀폐 · 네이버 900ml · 공식몰 900·1300·2000ml", [("cafe24", P111), ("naver", N_AIR)]),
-    ("upload/test/oil_camping/img/03.jpg", "50% 0%", "키텐실 캠핑 양념통 세트", "100ml 8개 + 하드케이스 가방", [("naver", N_CAMP), ("coupang", COUPANG)]),
+    ("product/big/20241004/b16b0ff44f545d0e47271011afff85d2.jpg", "50% 50%", "키텐실 캠핑 양념통 세트", "100ml 8개 + 하드케이스 가방", [("naver", N_CAMP), ("coupang", COUPANG)]),
   ])}
 </div></section>
 '''
@@ -1400,8 +1400,8 @@ add(S + "sauce-bottle/",
     + '<h2>공통 특징</h2><ul class="checks"><li><b>묻어남 없는 고정캡</b>: 짠 뒤 소스가 깔끔하게 끊기고, 노즐 캡을 열어 둔 채 고정할 수 있습니다.</li><li><b>소프트 바디</b>: 손힘이 약해도 눌러 짜기 쉽습니다.</li><li><b>넓은 주입구</b>: 소스를 옮겨 담고 씻기 편합니다.</li><li><b>막힘 없이</b>: 어떤 소스도 끝까지 짜 쓰기 좋게 설계했다고 안내합니다.</li></ul>'
     + '<h2>이렇게 쓰세요</h2><ul class="checks"><li>투웨이 8mm: 볶음밥 위 케첩, 돈가스 소스처럼 많이 뿌릴 때</li><li>투웨이 2mm: 와플·디저트 위 시럽 데코처럼 가늘게</li><li>원웨이 4mm: 마요네즈·드레싱·참깨소스를 매일 적당히</li></ul>'
     + '<p class="note">소스통은 가열 조리, 오븐·전자레인지·식기세척기에 쓰지 마세요. 소스 이름을 붙이는 스티커를 함께 살 수 있습니다.</p>'
-    + prods([("upload/test/sauce_twoway_5p/img/01.jpg", "50% 20%", "키텐실 투웨이 소스통 5P 세트", "350ml × 5 · 8mm·2mm 2단 굵기", [("naver", N_TWOWAY)]),
-             ("upload/test/sauce_oneway/img/01.jpg", "50% 20%", "키텐실 원웨이 소스통", "350ml · 4mm 노즐 · 낱개", [("naver", N_ONEWAY)])]),
+    + prods([("product/big/20240723/316201372525207829fe81f576729f96.jpg", "50% 50%", "키텐실 투웨이 소스통 5P 세트", "350ml × 5 · 8mm·2mm 2단 굵기", [("naver", N_TWOWAY)]),
+             ("product/big/20240723/531aebf8408add2e94d0862facd0b0ff.jpg", "50% 50%", "키텐실 원웨이 소스통", "350ml · 4mm 노즐 · 낱개", [("naver", N_ONEWAY)])]),
     [(S + "basic/", "양념병 용량 고르기"), ("/oil-bottle-guide/", "오일병 가이드"), (S, "내게 맞는 양념통 추천받기")],
     [SRC_S_SAUCE], section="spice", faq_src=FAQ_S, label="소스통")
 
@@ -1427,7 +1427,7 @@ add(S + "camping/",
         ["가방 재질", "PE, EVA, PP, PU, PVC, 합성수지, 스테인리스, 합금, 스틸"], ["양념병 마개", "오일용 마개, 가루 조미료용 마개"]], row_head=True)
     + '<h2>가방의 7가지 포인트</h2><ol><li>견고한 하드케이스로 양념병 보호</li><li>충격 흡수 폼 가드가 병을 하나씩 잡아 줌</li><li>숨은 플랫 핸들</li><li>부드럽게 열리는 지퍼</li><li>표면 방수 기능</li><li>텐트·타프에 거는 행거 고리</li><li>폼을 빼면 다용도 파우치</li></ol>'
     + '<h2>이렇게 챙기세요</h2><ul class="checks"><li>오일 2~3병(올리브유·참기름·들기름)과 가루 양념 5~6병으로 나누기</li><li>병마다 이름 스티커를 붙여 텐트 안에서도 바로 찾기</li></ul><p class="note">양념병 구성 예시는 참고용입니다.</p>'
-    + prods([("upload/test/oil_camping/img/03.jpg", "50% 0%", "키텐실 캠핑 양념통 세트", "100ml 8개 + 하드케이스 가방 · 아이보리·블랙", [("naver", N_CAMP), ("coupang", COUPANG)]),
+    + prods([("product/big/20241004/b16b0ff44f545d0e47271011afff85d2.jpg", "50% 50%", "키텐실 캠핑 양념통 세트", "100ml 8개 + 하드케이스 가방 · 아이보리·블랙", [("naver", N_CAMP), ("coupang", COUPANG)]),
              ("product/big/20240524/a95e54c6e6affa16241fc5e784bc7270.jpg", "50% 50%", "시노글라스 캠핑 미니 오일병 100ml", "낱개·2p·4p · 베이지·블랙 · 조미료 뚜껑", [("cafe24", P103)])]),
     [(S + "basic/", "기본 양념병"), (S, "내게 맞는 양념통 추천받기")],
     [SRC_S_CAMP], section="spice", faq_src=FAQ_S, label="캠핑 양념통")
@@ -1667,7 +1667,7 @@ K = "/kitchen-essentials-guide/"
 P153, P149 = CF + "153", CF + "149"
 N_SHARP, N_SLICER, N_FROTH = (NB + i for i in ("13093827547", "13664998045", "13626285684"))
 IMG_KIT = W_IMG + "20260715/1d80e20d5872769ced50d0ce14d90344.jpg"
-IMG_SHARP = "upload/test/elec_knife_shapener/img/01.jpg"
+IMG_SHARP = "product/big/20260212/e9363c3631e300b4558be31b22f8473a.jpg"
 SRC_K_SHARP = "키텐실 프리미엄 전동칼갈이 상품 상세와 제품 사양"
 SRC_K_SLICER = "키텐실 만능채칼 7종 세트 상품 상세와 제품 사양"
 SRC_K_FROTH = "키텐실 커버형 전동 거품기 상품 상세와 제품 사양"
@@ -1765,7 +1765,7 @@ KIT_HUB_BODY = f'''
 <section class="block"><div class="wrap-wide">
   <h2>가이드에 나온 상품</h2>
   {prods([
-    (IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP), ("coupang", COUPANG)]),
+    (IMG_SHARP, "50% 50%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP), ("coupang", COUPANG)]),
     ("product/big/20260715/1d80e20d5872769ced50d0ce14d90344.jpg", "50% 50%", "키텐실 만능채칼 7종 세트", "교체형 칼날 7종 · 큐브 썰기", [("cafe24", P153), ("naver", N_SLICER)]),
     ("product/big/20261116/8a65d03748223d1253984247048a71ef.jpg", "50% 50%", "키텐실 커버형 전동 거품기", "2단 속도 · C타입 충전 · 블랙/라이트 베이지", [("cafe24", P149), ("naver", N_FROTH)]),
   ])}
@@ -1783,7 +1783,7 @@ add(K + "knife-sharpener/",
     + '<h2>이렇게 쓰세요</h2><ol><li>전원을 켭니다. 작동 후 약 1초 뒤에 연마석이 돌기 시작하는 안전 설계입니다.</li><li>칼날을 슬롯에 넣고 손잡이 쪽에서 칼끝까지 사용자 쪽으로 당깁니다. 바깥쪽으로 밀지 않습니다.</li><li>각 단계의 왼쪽·오른쪽 슬롯을 번갈아 쓰며, 일정한 힘과 속도를 유지합니다.</li></ol>'
     + '<h2>주의사항</h2><ul class="checks"><li>연마 중 칼을 비틀지 마세요.</li><li>연마 슬롯 외 다른 부분에 손을 넣지 마세요.</li><li>젖은 손으로 쓰거나 물에 닿지 않게 하세요.</li><li>충전 중에는 쓰지 마세요. 동봉된 C타입 케이블이나 5V 정격 충전기를 쓰고, 고속 충전기는 권장하지 않습니다.</li><li>어린이 손이 닿지 않는 곳에 보관하세요.</li></ul>'
     + '<p class="note">톱니칼·가위 연마는 상품 안내에 없으니 고객센터(0507-1338-0615)에 먼저 문의해 주세요.</p>'
-    + prods([(IMG_SHARP, "50% 20%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP), ("coupang", COUPANG)])]),
+    + prods([(IMG_SHARP, "50% 50%", "키텐실 프리미엄 전동 칼갈이", "3단계 연마 · 15도 · 충전식", [("naver", N_SHARP), ("coupang", COUPANG)])]),
     [(K + "slicer/", "만능 채칼 7종"), (K, "내게 맞는 주방 도구 추천받기")],
     [SRC_K_SHARP], section="kitchen", faq_src=FAQ_K, label="전동 칼갈이")
 
@@ -1868,6 +1868,7 @@ def header(active):
   <div class="wrap-wide" style="display:flex;align-items:center;justify-content:space-between;height:52px">
     <a class="logo" href="/">Kitensil<span>주방 가이드</span></a>
     <nav class="gnav" aria-label="구매처">
+      <span class="gnav-partner">{partner_link("공구 문의", "header")}</span>
       <details class="shopmenu"><summary>구매처</summary><ul>{"".join(f'<li><a href="{h}" target="_blank" rel="noopener">{n}</a></li>' for n, h in SHOPS)}</ul></details>
     </nav>
   </div>
@@ -2123,7 +2124,7 @@ def build():
                 ("오일병 vs 오일스프레이", "/oil-bottle-guide/pour-or-spray/"), ("전동 vs 수동 후추 그라인더", "/grinder-guide/manual/"),
                 ("진공 펌프 vs 원형 와인 스토퍼", "/wine-guide/stopper/"), ("투웨이 vs 원웨이 소스통", "/spice-jar-guide/sauce-bottle/")]) + '</ul></div></section>'
           + f'<section class="block"><div class="wrap-wide"><h2>제품별 가이드</h2><ul class="cats">{cats}</ul>'
-          + '<p class="note" style="margin-top:16px">이 가이드는 키텐실(주식회사 캔수)이 공식 상품 사양을 바탕으로 만듭니다. <a href="/about/">키텐실 소개와 작성 기준</a> · <a href="/support/replacement-policy/">무상 교환 안내</a> · <a href="/photos/">사진으로 보기</a></p></div></section></main>' + footer() + "</body></html>")
+          + '<p class="note" style="margin-top:16px">이 가이드는 키텐실(주식회사 캔수)이 공식 상품 사양을 바탕으로 만듭니다. <a href="/about/">키텐실 소개와 작성 기준</a> · <a href="/support/replacement-policy/">무상 교환 안내</a> · <a href="/photos/">사진으로 보기</a> · ' + partner_link("공동구매·제휴 문의", "home") + '</p></div></section></main>' + footer() + "</body></html>")
     # ---- 브랜드 소개·무상 교환 안내 (섹션 밖 단독 페이지)
     def _simple(path, title, desc, h1, lead, body, kind="AboutPage"):
         ld = {"@context": "https://schema.org", "@graph": [

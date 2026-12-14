@@ -908,6 +908,7 @@ add("/microwave-cooking-guide/faq/",
 # ---------------------------------------------------------------- 템플릿
 def head(title, desc, path, ld, og_img=IMG_COLOR, robots="index,follow,max-image-preview:large"):
     v = "".join(f'<meta name="{k}" content="{c}">\n' for k, c in VERIFY.items() if c)
+    v += '<link rel="alternate" type="application/rss+xml" title="키텐실 주방 가이드" href="https://guide.kitensil.co.kr/rss.xml">\n'
     return f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -2206,6 +2207,24 @@ def build():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(
         f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u, [0, TODAY])[1]}</lastmod>" + "".join(f"<image:image><image:loc>{_html.escape(i)}</image:loc></image:image>" for i in _imgs(u)) + "</url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(os.path.dirname(__file__), "sitemap.xml"), "w", encoding="utf-8").write(sm)
+    # RSS (네이버 서치어드바이저 제출용)
+    from email.utils import format_datetime as _fd
+    import datetime as _dt
+    def _meta(u):
+        h = _read(u)
+        t = _re.search(r"<title>(.*?)</title>", h, _re.S)
+        d = _re.search(r'<meta name="description" content="([^"]*)"', h)
+        return (_html.unescape(t.group(1)).strip() if t else u, _html.unescape(d.group(1)) if d else "")
+    items = []
+    for u in urls:
+        dt = _dt.datetime.strptime(LASTMOD.get(u, [0, TODAY])[1], "%Y-%m-%d").replace(hour=9, tzinfo=_dt.timezone(_dt.timedelta(hours=9)))
+        t, d = _meta(u)
+        items.append((dt, f"<item><title>{_html.escape(t)}</title><link>{SITE}{u}</link><guid>{SITE}{u}</guid><description>{_html.escape(d)}</description><pubDate>{_fd(dt)}</pubDate></item>"))
+    items.sort(key=lambda x: x[0], reverse=True)
+    rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>키텐실 주방 가이드</title>'
+           f'<link>{SITE}/</link><description>키텐실 오일병·그라인더·양념통·와인용품 고르는 법과 사용법</description><language>ko</language>'
+           f'<lastBuildDate>{_fd(items[0][0])}</lastBuildDate>' + "".join(x[1] for x in items) + "</channel></rss>\n")
+    open(os.path.join(os.path.dirname(__file__), "rss.xml"), "w", encoding="utf-8").write(rss)
     lines = ["# 키텐실 주방 가이드", "> 키텐실(Kitensil)이 판매하는 주방용품 구매 가이드. 운영: 주식회사 캔수.", ""]
     for key, sec in SECTIONS.items():
         lines += [f"## {sec['name']} 가이드", f"- [{sec['title']}]({SITE}{sec['base']}): {hubs[key]['desc']}"]

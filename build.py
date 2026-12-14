@@ -9,7 +9,7 @@ import json, os, html, re
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "__LASTMOD_ISO__"  # 페이지별 실제 변경일로 치환 (lastmod.json)
 UPDATED_KO = "__LASTMOD_KO__"
-ASSET_V = "20261214-5"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261214-6"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -947,6 +947,7 @@ NAVER_OPENER = "https://brand.naver.com/kitensil/products/6156282067"
 NAVER_STOPPER = "https://brand.naver.com/kitensil/products/6506111627"
 NAVER_GLASS = "https://brand.naver.com/kitensil/products/9564805912"
 CP_GLASS = "https://www.coupang.com/vp/products/9181347449?vendorItemId=94045210982"
+CP_STOPPER4 = "https://www.coupang.com/vp/products/9618173370?vendorItemId=91586783505"
 CP_STOPPER = "https://www.coupang.com/vp/products/9775361491?vendorItemId=96180083613"
 CP_OPENER_BK = "https://www.coupang.com/vp/products/8883318543?vendorItemId=94012079697"
 NAVER_STOPPER4 = "https://brand.naver.com/kitensil/products/6506223555"
@@ -1053,7 +1054,7 @@ WINE_HUB_BODY = f'''
   {prods([
     ("product/big/20230407/76af42b8219b0ab80b4ffdeb9b5d93e0.jpg", "50% 50%", "키텐실 전동 와인 오프너", "약 6초 오픈 · 호일 커터 · 일반형·고급형", [("coupang", CP_OPENER_BK), ("naver", NAVER_OPENER), ("cafe24", P22)]),
     ("product/big/20230407/ddeaa24a8b6c5f0bd674366c7c94d7ad.jpg", "50% 50%", "키텐실 원형 와인 스토퍼", "눌러서 진공 · 날짜 다이얼 · 블랙·실버", [("coupang", CP_STOPPER), ("naver", NAVER_STOPPER), ("cafe24", P23)]),
-    ("product/big/20230407/02955f0606e86ad6f6346e6bc2776510.jpg", "50% 50%", "키텐실 진공 와인 스토퍼 세트", "진공 펌프 1 + 스토퍼 4 · 날짜 표시", [("cafe24", P24), ("naver", NAVER_STOPPER4)]),
+    ("product/big/20230407/02955f0606e86ad6f6346e6bc2776510.jpg", "50% 50%", "키텐실 진공 와인 스토퍼 세트", "진공 펌프 1 + 스토퍼 4 · 날짜 표시", [("coupang", CP_STOPPER4), ("naver", NAVER_STOPPER4), ("cafe24", P24)]),
     ("product/big/20231204/286de67c6990029c61918443cf6a7d80.jpg", "50% 50%", "키텐실 클레어 와인잔 2P", "350ml · 무연 유리", [("coupang", CP_GLASS), ("naver", NAVER_GLASS), ("cafe24", P86)]),
     ("product/big/20230407/721e5528c53c10c3037d17ebf843b684.jpg", "50% 50%", "키텐실 와인렉", "2구·3구 · 쌓아서 정리", [("cafe24", P28), ("naver", NAVER_RACK)]),
     ("product/big/20231207/ece25bbfa5941f36360f57bb7f04593f.png", "50% 50%", "키텐실 비기너 와인 선물세트", "오프너 · 스토퍼 · 와인잔 베이직/스탠다드", [("cafe24", P88)]),
@@ -1092,7 +1093,7 @@ add("/wine-guide/stopper/",
     + '<h2>원형 스토퍼 쓰는 법</h2><ol><li>와인병 입구에 스토퍼를 끼웁니다.</li><li>다이얼 숫자를 돌려 보관 시작 날짜를 표시합니다.</li><li>스토퍼 윗부분을 여러 번 눌러 공기를 빼냅니다.</li><li>다시 열 때는 스토퍼를 좌우로 움직이며 위로 당깁니다.</li></ol>'
     + '<h2>진공 스토퍼 세트 쓰는 법</h2><ol><li>와인병 입구에 실리콘 스토퍼를 끼웁니다.</li><li>스토퍼 위에 진공 펌프를 맞추고 살짝 눌러 줍니다.</li><li>펌프 손잡이를 위로 당겼다 내리기를 10~15회 합니다. 당길 때 저항이 커지고 손잡이가 빠르게 돌아오면 진공이 된 것입니다.</li><li>스토퍼 옆면 링을 돌려 보관 시작 날짜를 표시합니다.</li><li>다시 열 때는 스토퍼 윗부분의 플라스틱 팁을 옆으로 살짝 밀어 공기를 넣은 뒤 당겨 뺍니다.</li></ol>'
     + '<h2>세척과 건조</h2><ol><li>약 40도 미만의 따뜻한 물에 잠길 정도로 5분쯤 담가 둡니다.</li><li>물속에서 펌핑을 여러 번 합니다.</li><li>물을 두세 번 갈아 주며 반복합니다.</li><li>물에서 꺼내 물기를 털고, 펌핑을 몇 번 해서 안쪽 물기를 빼냅니다.</li><li>바람이 잘 통하는 곳에 거꾸로 세워 완전히 말립니다.</li></ol><p class="note">원형 스토퍼 세척 안내 기준입니다.</p>'
-    + prods([("product/big/20230407/ddeaa24a8b6c5f0bd674366c7c94d7ad.jpg", "50% 50%", "키텐실 원형 와인 스토퍼", "눌러서 진공 · 날짜 다이얼 · 블랙·실버", [("coupang", CP_STOPPER), ("naver", NAVER_STOPPER), ("cafe24", P23)]), ("product/big/20230407/02955f0606e86ad6f6346e6bc2776510.jpg", "50% 50%", "키텐실 진공 와인 스토퍼 세트", "진공 펌프 1 + 스토퍼 4 · 날짜 표시", [("cafe24", P24), ("naver", NAVER_STOPPER4)])]),
+    + prods([("product/big/20230407/ddeaa24a8b6c5f0bd674366c7c94d7ad.jpg", "50% 50%", "키텐실 원형 와인 스토퍼", "눌러서 진공 · 날짜 다이얼 · 블랙·실버", [("coupang", CP_STOPPER), ("naver", NAVER_STOPPER), ("cafe24", P23)]), ("product/big/20230407/02955f0606e86ad6f6346e6bc2776510.jpg", "50% 50%", "키텐실 진공 와인 스토퍼 세트", "진공 펌프 1 + 스토퍼 4 · 날짜 표시", [("coupang", CP_STOPPER4), ("naver", NAVER_STOPPER4), ("cafe24", P24)])]),
     [("/wine-guide/leftover-wine/", "남은 와인 보관법"), ("/wine-guide/opener/", "전동 와인 오프너"), ("/wine-guide/", "내게 맞는 와인용품 추천받기")],
     [SRC_W_STOP, SRC_W_SET], section="wine", faq_src=FAQ_W, label="와인 스토퍼")
 

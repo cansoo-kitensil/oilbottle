@@ -1,0 +1,14 @@
+상품ID,상품명,채널,검증 대상 URL,판매자(확인값),실제 구성,확인일,상태,남은 확인
+color,키텐실 by 시노글라스 컬러 에디션 오일병,공식몰,https://kitensil.co.kr/product/detail.html?product_no=122,주식회사 캔수(키텐실 공식몰),"병 7종·S/M/G캡·뚜껑 14색 옵션(18색 중 스카이·샌드·우드·네이비 미등록), G캡 3색",2026-12-08,verified,4색 옵션 추가 여부
+color,키텐실 by 시노글라스 컬러 에디션 오일병,네이버,,,,,none,컬러 에디션 네이버 URL 필요
+color,키텐실 by 시노글라스 컬러 에디션 오일병,쿠팡,,,,,none,"URL + itemId·vendorItemId 필요"
+scap100,키텐실 by 시노글라스 S-CAP 오일병 100ml,네이버,https://brand.naver.com/kitensil/products/11213809751,키텐실 브랜드스토어(화면 확인),100ml · S캡 · 3400원(화면),2026-12-08,provided,"옵션(병 타입·노즐·색) 확인, PC·모바일 링크 열기"
+scap100,키텐실 by 시노글라스 S-CAP 오일병 100ml,공식몰,,,,,none,공식몰 판매 여부
+scap100,키텐실 by 시노글라스 S-CAP 오일병 100ml,쿠팡,,,,,none,URL 필요
+set170,키텐실 시노글라스 오일병 170ml 5p세트,네이버,https://brand.naver.com/kitensil/products/6395665272,키텐실 브랜드스토어(상품리스트 v4),"170ml × 5개, 블랙·그레이·베이지·세이지·화이트",2026-12-08,provided,도착 페이지 구성 대조
+set300,키텐실 시노글라스 오일병 300ml 5개세트,네이버,https://brand.naver.com/kitensil/products/6395649778,키텐실 브랜드스토어(상품리스트 v4),"300ml × 5개, 블랙·그레이·베이지·세이지·화이트",2026-12-08,provided,도착 페이지 구성 대조
+set500,키텐실 시노글라스 오일병 500ml 5개세트,네이버,https://brand.naver.com/kitensil/products/6563109123,키텐실 브랜드스토어(상품리스트 v4),"500ml × 5개, 블랙·그레이·베이지·세이지·화이트",2026-12-08,provided,도착 페이지 구성 대조
+set170·300·500,5개 세트,공식몰·쿠팡,,,,,none,URL 필요
+spray,키텐실 버티컬 오일스프레이 100ml,공식몰,https://kitensil.co.kr/product/detail.html?product_no=166,주식회사 캔수(키텐실 공식몰),"100ml, 스노우화이트·샌드베이지",2026-12-08,verified,
+spray,키텐실 수직 하향분사 오일스프레이 100ml,네이버,https://brand.naver.com/kitensil/products/13746451289,키텐실 브랜드스토어(상품리스트 v4),"100ml, 스노우화이트·샌드베이지",2026-12-08,provided,도착 페이지 구성 대조
+spray,키텐실 버티컬 오일스프레이 100ml,쿠팡,,,,,none,URL 필요

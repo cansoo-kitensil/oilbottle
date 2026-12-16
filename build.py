@@ -9,7 +9,7 @@ import json, os, html, re
 SITE = "https://guide.kitensil.co.kr"
 UPDATED = "__LASTMOD_ISO__"  # 페이지별 실제 변경일로 치환 (lastmod.json)
 UPDATED_KO = "__LASTMOD_KO__"
-ASSET_V = "20261214-6"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
+ASSET_V = "20261216-1"  # CSS·JS 수정 시 바꾸면 방문자 브라우저 캐시를 새로 받음
 FONT = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
 IMG_COLOR = "https://ecimg.cafe24img.com/pg290b06376675042/kitensil/web/product/big/20241211/f3c4d5e5e51769a7d4135823095dfbff.jpg"
 P122 = "https://kitensil.co.kr/product/detail.html?product_no=122"
@@ -1057,7 +1057,7 @@ WINE_HUB_BODY = f'''
     ("product/big/20230407/76af42b8219b0ab80b4ffdeb9b5d93e0.jpg", "50% 50%", "키텐실 전동 와인 오프너", "약 6초 오픈 · 호일 커터 · 일반형·고급형", [("coupang", CP_OPENER_BK), ("naver", NAVER_OPENER), ("cafe24", P22)]),
     ("product/big/20230407/ddeaa24a8b6c5f0bd674366c7c94d7ad.jpg", "50% 50%", "키텐실 원형 와인 스토퍼", "눌러서 진공 · 날짜 다이얼 · 블랙·실버", [("coupang", CP_STOPPER), ("naver", NAVER_STOPPER), ("cafe24", P23)]),
     ("product/big/20230407/02955f0606e86ad6f6346e6bc2776510.jpg", "50% 50%", "키텐실 진공 와인 스토퍼 세트", "진공 펌프 1 + 스토퍼 4 · 날짜 표시", [("coupang", CP_STOPPER4), ("naver", NAVER_STOPPER4), ("cafe24", P24)]),
-    ("product/big/20231204/286de67c6990029c61918443cf6a7d80.jpg", "50% 50%", "키텐실 클레어 와인잔 2P", "350ml · 무연 유리", [("coupang", CP_GLASS), ("naver", NAVER_GLASS), ("cafe24", P86)]),
+    ("product/big/20231204/286de67c6990029c61918443cf6a7d80.jpg", "50% 50%", "키텐실 클레어 와인잔 2P", "350ml · 무연 유리", [("coupang", CP_GLASS), ("naver", NAVER_GLASS)]),
     ("product/big/20230407/721e5528c53c10c3037d17ebf843b684.jpg", "50% 50%", "키텐실 와인렉", "2구·3구 · 쌓아서 정리", [("cafe24", P28), ("naver", NAVER_RACK)]),
     ("product/big/20231207/ece25bbfa5941f36360f57bb7f04593f.png", "50% 50%", "키텐실 비기너 와인 선물세트", "오프너 · 스토퍼 · 와인잔 베이직/스탠다드", [("cafe24", P88)]),
   ])}
@@ -1122,7 +1122,7 @@ add("/wine-guide/glass/",
         ["용량", "350ml · 2개입"], ["크기", "밑면 지름 7.5cm · 높이 21.5cm"], ["재질", "유리 (무연, Lead free)"], ["제조국", "중국"]], row_head=True)
     + '<h2>이런 점을 보고 골랐어요</h2><ul class="checks"><li><b>입에 닿는 부분</b>: 얇게 마감해 입술에 부드럽게 닿습니다.</li><li><b>손잡이</b>: 얇고 긴 손잡이라 손의 온기가 와인에 덜 전해집니다.</li><li><b>투명도와 광택</b>: 와인 색을 또렷하게 볼 수 있습니다.</li><li><b>볼 모양</b>: 위로 갈수록 좁아지는 모양으로 향을 모아 줍니다.</li><li><b>맑은 소리</b>: 잔을 부딪칠 때 맑게 울립니다.</li></ul>'
     + '<p class="note">유리 제품은 택배를 받으면 바로 파손 여부를 확인해 주세요.</p>'
-    + prods([("product/big/20231204/286de67c6990029c61918443cf6a7d80.jpg", "50% 50%", "키텐실 클레어 와인잔 2P", "350ml · 무연 유리", [("coupang", CP_GLASS), ("naver", NAVER_GLASS), ("cafe24", P86)])]),
+    + prods([("product/big/20231204/286de67c6990029c61918443cf6a7d80.jpg", "50% 50%", "키텐실 클레어 와인잔 2P", "350ml · 무연 유리", [("coupang", CP_GLASS), ("naver", NAVER_GLASS)])]),
     [("/wine-guide/gift-set/", "와인잔이 든 선물세트"), ("/wine-guide/opener/", "전동 와인 오프너")],
     [SRC_W_GLASS], section="wine", faq_src=FAQ_W, label="와인잔")
 

@@ -57,6 +57,11 @@
       "source": "/blackedge-guide/gift-set/",
       "destination": "/blackedge-guide/",
       "permanent": true
+    },
+    {
+      "source": "/wine-guide/gift-set/",
+      "destination": "/wine-guide/",
+      "permanent": true
     }
   ]
 }
